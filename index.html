@@ -552,6 +552,71 @@
     body.meme-ghost main {
       animation: memeGhostFade 1.8s ease-in-out infinite;
     }
+    /* Beautiful Global Winter Mode */
+    body.winter-mode {
+      background-color: #031021 !important;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(125, 211, 252, 0.36), transparent 46%),
+        radial-gradient(circle at 82% 8%, rgba(56, 189, 248, 0.28), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(186, 230, 253, 0.20), transparent 52%),
+        linear-gradient(180deg, #041429 0%, #071e3d 55%, #031021 100%) !important;
+    }
+    body.winter-mode .panel, body.winter-mode .case-card {
+      border-color: rgba(186, 230, 253, 0.48) !important;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.28), inset 0 1px 14px rgba(224, 242, 254, 0.22) !important;
+    }
+    body.winter-mode header .panel::after {
+      content: '❄️ ❅ ❄️';
+      position: absolute;
+      right: 14px;
+      top: 2px;
+      font-size: 9px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    @keyframes winterSnowFall {
+      0% { transform: translateY(-25px) translateX(0px) rotate(0deg); opacity: 0.9; }
+      50% { transform: translateY(52vh) translateX(18px) rotate(180deg); opacity: 0.95; }
+      100% { transform: translateY(106vh) translateX(-14px) rotate(360deg); opacity: 0.2; }
+    }
+    .winter-snowflake {
+      position: fixed;
+      top: -25px;
+      z-index: 9980;
+      pointer-events: none;
+      color: #e0f2fe;
+      text-shadow: 0 0 10px rgba(125, 211, 252, 0.9);
+      animation: winterSnowFall linear infinite;
+    }
+
+    /* Clickable Coin Rain (+0.1 BFF per click!) */
+    @keyframes coinRainDrop {
+      0% { transform: translateY(-55px) rotate(0deg); opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(108vh) rotate(360deg); opacity: 0; }
+    }
+    .coin-rain-item {
+      position: fixed;
+      top: -55px;
+      z-index: 9992;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 30%, #fef08a 0%, #f59e0b 65%, #b45309 100%);
+      border: 2px solid #fef9c3;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 12px;
+      box-shadow: 0 0 20px rgba(251, 191, 36, 0.85);
+      animation: coinRainDrop linear forwards;
+      transition: transform 0.08s ease;
+    }
+    .coin-rain-item:active { transform: scale(1.25); }
     .plane-fly-away {
       animation: planeFlyAway 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -733,7 +798,7 @@
       </button>
 
       <!-- Scrollable Nav Tabs (NO Лотерея, NO Розыгрыши) -->
-      <nav class="order-3 lg:order-2 w-full lg:w-auto flex-1 min-w-0 flex items-center gap-1 overflow-x-auto no-scrollbar pt-1.5 lg:pt-0.5 pb-0.5 border-t border-white/10 lg:border-t-0">
+      <nav class="order-3 lg:order-2 basis-full lg:basis-auto lg:flex-1 min-w-0 flex items-center gap-1 overflow-x-auto no-scrollbar pt-2 lg:pt-0.5 pb-0.5 border-t border-sky-400/20 lg:border-t-0">
         <button type="button" data-page="home" class="nav-pill active px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
           <span>🏠</span><span>Главное</span>
         </button>
@@ -760,7 +825,7 @@
       </nav>
 
       <!-- Right Controls -->
-      <div class="order-2 lg:order-3 flex items-center gap-1.5 shrink-0">
+      <div class="order-2 lg:order-3 flex items-center gap-1 sm:gap-1.5 shrink-0">
         <div class="flex items-center gap-1.5 bg-[#112442] border border-white/10 rounded-xl pl-2.5 pr-1 py-1">
           <span class="bff-coin bff-coin-lg"></span>
           <span id="headerBalance" class="text-xs font-extrabold text-white tabular-nums">0.0</span>
@@ -886,7 +951,7 @@
               <span class="text-purple-300">98% RTP</span><br />ЛУЧШИЙ ДРОП
             </h1>
             <p class="text-xs sm:text-sm text-slate-200 mt-2.5 leading-relaxed">
-              Выбивай <b>Dragon West (4000 <span class="bff-coin"></span> • 3.6B)</b>, <b>Dragon East (3350 <span class="bff-coin"></span> • 3B)</b> и <b>Kitsune (1300 <span class="bff-coin"></span> • 600M)</b>, фарми энергию на Ферме и выводи призы через 30 дней!
+              Выбивай <b>Dragon West (4000 <span class="bff-coin"></span> • 3.6B)</b>, <b>Dragon East (3350 <span class="bff-coin"></span> • 3B)</b> и <b>Kitsune (1300 <span class="bff-coin"></span> • 600M)</b>, фарми энергию на Ферме и выводи призы примерно через 20 дней!
             </p>
             <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mt-4">
               <button
@@ -1448,7 +1513,7 @@
                 <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-lg">⚓</div>
                 <div>
                   <div class="text-sm font-black uppercase text-white">Вывод в Roblox</div>
-                  <div class="text-[11px] text-slate-400">От 75 BFF • обработка 30 дн.</div>
+                  <div class="text-[11px] text-slate-400">От 75 BFF • выдача ~20 дн.</div>
                 </div>
               </div>
               <button id="openDepositFromProfileBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-[10px] font-black text-emerald-200 transition shrink-0">🍏 Внести</button>
@@ -1900,6 +1965,16 @@
         <button id="closeAdminBtn" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white font-bold">✕</button>
       </div>
 
+      <!-- Удобные 4 вкладки админ-панели -->
+      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-black/55 border border-white/10">
+        <button type="button" data-adm-tab="players" class="py-2 rounded-xl text-[10.5px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition">👤 Игроки</button>
+        <button type="button" data-adm-tab="economy" class="py-2 rounded-xl text-[10.5px] font-extrabold text-slate-300 hover:text-white transition">💰 Баланс</button>
+        <button type="button" data-adm-tab="events" class="py-2 rounded-xl text-[10.5px] font-extrabold text-slate-300 hover:text-white transition">❄️ Ивенты</button>
+        <button type="button" data-adm-tab="requests" class="py-2 rounded-xl text-[10.5px] font-extrabold text-slate-300 hover:text-white transition">📋 Заявки</button>
+      </div>
+
+      <!-- TAB 1: ИГРОКИ (Статистика, BFF, Кейсы, Подкрутка шансов, Обнуление, Рассылка) -->
+      <div data-adm-section="players" class="flex flex-col gap-3">
       <!-- 0. Статистика игроков в боте -->
       <div class="grid grid-cols-2 gap-2">
         <div class="rounded-2xl p-3 bg-black/45 border border-sky-400/25 flex flex-col">
@@ -1954,6 +2029,26 @@
         </div>
       </div>
 
+      <!-- 0.8 Регулировка шансов игроку на ВСЁ (по @юзу или ID) -->
+      <div class="rounded-2xl p-3.5 bg-black/45 border border-cyan-400/35 flex flex-col gap-2">
+        <div class="text-xs font-black uppercase text-cyan-300">🎯 Регулировка шансов игроку (на всё)</div>
+        <div class="grid grid-cols-12 gap-1.5">
+          <input id="admLuckTargetInput" type="text" maxlength="36" placeholder="@юз / ID (пусто = себе)" class="col-span-7 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+          <select id="admLuckMultSelect" class="col-span-5 px-2 py-2 rounded-xl bg-[#071324] border border-cyan-400/30 text-xs font-black text-cyan-200 outline-none">
+            <option value="0.2">×0.2 (Слив)</option>
+            <option value="0.5">×0.5 (Невезение)</option>
+            <option value="1" selected>×1.0 (Обычный)</option>
+            <option value="2">×2.0 (Удача)</option>
+            <option value="3.5">×3.5 (Мега-удача)</option>
+            <option value="5">×5.0 (Джекпот)</option>
+          </select>
+        </div>
+        <button id="admSetLuckBtn" type="button" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase">🎯 Применить шанс (кейсы, апгрейд, рейс)</button>
+      </div>
+      </div>
+
+      <!-- TAB 2: БАЛАНС, ФРУКТЫ И ПРОМОКОДЫ -->
+      <div data-adm-section="economy" class="hidden flex-col gap-3">
       <!-- 1. Баланс -->
       <div class="rounded-2xl p-3.5 bg-black/45 border border-amber-400/25 flex flex-col gap-2.5">
         <div class="text-xs font-black uppercase text-amber-300">💰 Управление балансом</div>
@@ -1993,11 +2088,17 @@
         </div>
       </div>
 
+      </div>
+
+      <!-- TAB 3: ИВЕНТЫ, ЗИМА, МОНЕТНЫЙ ДОЖДЬ И МЕМЫ -->
+      <div data-adm-section="events" class="hidden flex-col gap-3">
       <!-- 4. Быстрые инструменты -->
       <div class="rounded-2xl p-3.5 bg-black/45 border border-white/10 flex flex-col gap-2">
-        <div class="text-xs font-black uppercase text-slate-200">⚡ Быстрые действия</div>
+        <div class="text-xs font-black uppercase text-slate-200">⚡ Глобальные ивенты и управление</div>
         <div class="grid grid-cols-2 gap-2">
           <button id="admPrivacyModeBtn" type="button" class="col-span-2 py-2.5 rounded-xl bg-[#102340] hover:bg-indigo-600/80 border border-indigo-400/40 text-xs font-black text-indigo-200 transition">🕵️ Режим приватности: ВЫКЛ</button>
+          <button id="admWinterModeBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-sky-500/85 to-cyan-400/85 hover:brightness-110 border border-sky-200/40 text-xs font-black text-slate-950 shadow">❄️ Зимний режим</button>
+          <button id="admCoinRainBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 border border-amber-200/40 text-xs font-black text-slate-950 shadow">🪙 Монетный дождь</button>
           <button id="admDiscoModeBtn" type="button" class="py-2 rounded-xl bg-gradient-to-r from-fuchsia-600/80 to-cyan-500/80 hover:brightness-110 text-xs font-black text-white">🕺 Режим Дискотеки</button>
           <button id="admCycleEventBtn" type="button" class="py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/35 text-xs font-bold text-cyan-200">💎 Сменить ивент клика</button>
           <button id="admAddRefsBtn" type="button" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white">👥 +5 рефералов</button>
@@ -2030,10 +2131,15 @@
         </div>
       </div>
 
+      </div>
+
+      <!-- TAB 4: ЗАЯВКИ -->
+      <div data-adm-section="requests" class="hidden flex-col gap-3">
       <!-- 5. Управление заявками на вывод/внесение -->
       <div class="rounded-2xl p-3.5 bg-black/45 border border-emerald-400/25 flex flex-col gap-2">
         <div class="text-xs font-black uppercase text-emerald-300">📋 Заявки на вывод и внесение</div>
-        <div id="admRequestsList" class="flex flex-col gap-1.5 max-h-40 overflow-y-auto text-xs"></div>
+        <div id="admRequestsList" class="flex flex-col gap-1.5 max-h-56 overflow-y-auto text-xs"></div>
+      </div>
       </div>
     </div>
   </div>
@@ -2043,7 +2149,7 @@
     <div class="panel rounded-3xl max-w-lg w-full p-5 border border-sky-400/40 shadow-2xl flex flex-col gap-3 max-h-[90vh] my-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-base font-black text-white">📤 Вывод фрукта или скина (от 75 BFF)</h3>
+          <h3 class="text-base font-black text-white">📤 Вывод из инвентаря (от 75 BFF • ~20 дн.)</h3>
           <div id="wdPickerBudgetInfo" class="text-[11px] text-slate-300 mt-0.5">Выбери предмет, введи ник и напиши поддержке</div>
         </div>
         <button id="closeWithdrawPickerBtn" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white font-bold">✕</button>
@@ -2056,7 +2162,7 @@
           <div class="min-w-0 flex-1">
             <div class="text-[10px] font-black uppercase tracking-wider text-orange-300">Выбранный предмет на вывод</div>
             <div id="wdSelectedName" class="text-sm font-black text-white truncate">Выбери предмет ниже</div>
-            <div id="wdSelectedMeta" class="text-[11px] text-slate-300 mt-0.5">Минимальный вывод — от 75 BFF</div>
+            <div id="wdSelectedMeta" class="text-[11px] text-slate-300 mt-0.5">Только фрукты и скины из твоего инвентаря (от 75 BFF)</div>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-1.5 mt-2.5 pt-2 border-t border-white/10 text-center text-[10px] font-bold text-slate-300">
@@ -2072,7 +2178,7 @@
       </div>
       <div class="flex flex-col sm:flex-row gap-2">
         <input id="wdPickerSearchInput" type="text" placeholder="🔍 Поиск фрукта или скина..." class="flex-1 px-3 py-2 rounded-xl bg-black/45 border border-white/10 text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-sky-400" />
-        <button id="wdPickAffordableOnlyBtn" type="button" class="px-3 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-[11px] font-black text-slate-200 whitespace-nowrap transition">✅ На что хватает</button>
+        <span class="px-3 py-2 rounded-xl border border-emerald-400/35 bg-emerald-500/15 text-[11px] font-black text-emerald-200 whitespace-nowrap text-center">🎒 Только инвентарь</span>
       </div>
       <div id="wdPickerList" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 overflow-y-auto p-1 rounded-2xl bg-black/30 border border-white/5 max-h-48"></div>
       <input id="wdPickerRobloxNick" type="text" placeholder="Твой ник в Roblox (например: ProPirate_777)..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-orange-400/30 text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-orange-400" />
@@ -2099,7 +2205,7 @@
   <script>
     const MAX_ENERGY = 100;
     const ENERGY_REGEN_MS = 60 * 1000; // 1 клик в минуту
-    const WITHDRAW_DELAY_MS = 30 * 24 * 60 * 60 * 1000; // 30 дней
+    const WITHDRAW_DELAY_MS = 20 * 24 * 60 * 60 * 1000; // 20 дней
     const FREE_CASE_COOLDOWN_MS = 12 * 60 * 60 * 1000; // 12 часов
 
     // Все 44 фрукта Blox Fruits по английскому тир-листу 2026 (Dragon West = 4000, Kitsune = 1300)
@@ -2631,6 +2737,103 @@
       });
     }
 
+    let currentWinterMode = false;
+    function applyGlobalWinterMode(on) {
+      const flag = !!on;
+      if (flag === currentWinterMode) return;
+      currentWinterMode = flag;
+      document.body.classList.toggle('winter-mode', flag);
+      document.querySelectorAll('.winter-snowflake').forEach(el => el.remove());
+      const wBtn = document.getElementById('admWinterModeBtn');
+      if (wBtn) wBtn.textContent = flag ? '❄️ Зима: ВКЛ (у всех)' : '❄️ Зимний режим';
+      if (flag) {
+        const flakes = ['❄', '❅', '❆', '✦'];
+        for (let i = 0; i < 28; i++) {
+          const sf = document.createElement('div');
+          sf.className = 'winter-snowflake';
+          sf.textContent = flakes[i % flakes.length];
+          sf.style.left = `${(i * 3.6 + Math.random() * 3) % 98}vw`;
+          sf.style.fontSize = `${10 + Math.random() * 14}px`;
+          sf.style.opacity = `${0.45 + Math.random() * 0.5}`;
+          sf.style.animationDuration = `${4.5 + Math.random() * 5.5}s`;
+          sf.style.animationDelay = `${Math.random() * 4.5}s`;
+          document.body.appendChild(sf);
+        }
+      }
+    }
+
+    let activeCoinRainTimer = null;
+    function startCoinRainEvent(rainObj) {
+      if (!rainObj || !rainObj.id) return;
+      const rid = String(rainObj.id);
+      if (!Array.isArray(state.playedRainIds)) state.playedRainIds = [];
+      if (state.playedRainIds.includes(rid)) return;
+      const age = Date.now() - Number(rainObj.ts || 0);
+      const dur = Number(rainObj.duration || 25000);
+      if (age > dur + 5000) return;
+
+      state.playedRainIds.unshift(rid);
+      if (state.playedRainIds.length > 20) state.playedRainIds.length = 20;
+      saveState();
+
+      const remMs = Math.max(5000, dur - Math.max(0, age));
+      let caughtCount = 0;
+      let banner = document.getElementById('coinRainBanner');
+      if (!banner) {
+        banner = document.createElement('div');
+        banner.id = 'coinRainBanner';
+        banner.className = 'fixed top-16 left-1/2 -translate-x-1/2 z-[9995] px-4 py-2 rounded-2xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-400 text-slate-950 font-black text-xs shadow-[0_0_28px_rgba(251,191,36,0.85)] border border-amber-200 whitespace-nowrap';
+        document.body.appendChild(banner);
+      }
+      const endAt = Date.now() + remMs;
+      const updateBanner = () => {
+        const sec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+        banner.textContent = `🪙 МОНЕТНЫЙ ДОЖДЬ (${sec}с) • Поймано: +${(caughtCount * 0.1).toFixed(1)} BFF`;
+      };
+      updateBanner();
+      showToast('🪙 МОНЕТНЫЙ ДОЖДЬ! Кликай по летящим монетам (+0.1 BFF каждая)!');
+
+      const spawnCoin = () => {
+        const c = document.createElement('button');
+        c.type = 'button';
+        c.className = 'coin-rain-item';
+        c.textContent = '🪙 +0.1';
+        c.style.left = `${6 + Math.random() * 78}vw`;
+        const fallSec = 2.6 + Math.random() * 2.0;
+        c.style.animationDuration = `${fallSec}s`;
+        c.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (c.dataset.caught) return;
+          c.dataset.caught = '1';
+          caughtCount++;
+          state.balanceTenths = Math.round((state.balanceTenths + 1) * 1000) / 1000;
+          saveState();
+          renderGlobalHeader();
+          playTone(880 + Math.min(400, caughtCount * 18), 0.05, 'triangle', 0.05);
+          updateBanner();
+          c.remove();
+        });
+        document.body.appendChild(c);
+        setTimeout(() => { if (c.parentNode) c.remove(); }, fallSec * 1000 + 200);
+      };
+
+      if (activeCoinRainTimer) clearInterval(activeCoinRainTimer);
+      activeCoinRainTimer = setInterval(() => {
+        updateBanner();
+        if (Date.now() >= endAt) {
+          clearInterval(activeCoinRainTimer);
+          activeCoinRainTimer = null;
+          setTimeout(() => {
+            if (banner && banner.parentNode) banner.remove();
+            showToast(`🪙 Монетный дождь окончен! Ты поймал +${(caughtCount * 0.1).toFixed(1)} BFF!`);
+          }, 1200);
+          return;
+        }
+        spawnCoin();
+      }, 420);
+    }
+
     function performFullLocalWipe(newGlobalEpoch = 0, newUserEpoch = 0, silent = false) {
       const keepSound = state.soundOn;
       const keepBot = state.botUsername || '';
@@ -2651,6 +2854,8 @@
         verifiedReferrals: 0,
         adminPrivacy: false,
         giftedCases: {},
+        luckMult: 1.0,
+        playedRainIds: [],
         usedReferralCases: 0,
         lastNickCaseAt: 0,
         subChannelClicked: false,
@@ -2840,6 +3045,12 @@
           if (typeof gData.memeMode === 'string') {
             applyGlobalMemeMode(gData.memeMode);
           }
+          if (typeof gData.winterMode === 'boolean') {
+            applyGlobalWinterMode(gData.winterMode);
+          }
+          if (gData.coinRain && typeof gData.coinRain === 'object') {
+            startCoinRainEvent(gData.coinRain);
+          }
         }
 
         const applyGiftedCaseGrants = (obj, prefix) => {
@@ -2871,11 +3082,23 @@
         // 2a. Real-time Referral count, UID-based coin grants & UID-based case grants from Firebase!
         const myTgId = getMyNumericTgId();
         if (myTgId) {
-          const [refsObj, uidGrantsObj, uidCaseGrantsObj] = await Promise.all([
+          const [refsObj, uidGrantsObj, uidCaseGrantsObj, uidLuckObj, cloudClaims] = await Promise.all([
             cloudReq(`referrals/${myTgId}`, 'GET'),
             cloudReq(`user_grants_uid/${myTgId}`, 'GET'),
-            cloudReq(`user_case_grants_uid/${myTgId}`, 'GET')
+            cloudReq(`user_case_grants_uid/${myTgId}`, 'GET'),
+            cloudReq(`user_luck_uid/${myTgId}`, 'GET'),
+            cloudReq(`user_claims/${getMyUidKey()}`, 'GET')
           ]);
+          if (uidLuckObj && typeof uidLuckObj.mult === 'number') {
+            state.luckMult = Math.max(0.1, Math.min(10, uidLuckObj.mult));
+          }
+          if (cloudClaims && typeof cloudClaims === 'object') {
+            let claimsUpdated = false;
+            if (Number(cloudClaims.usedRef || 0) > (state.usedReferralCases || 0)) { state.usedReferralCases = Number(cloudClaims.usedRef); claimsUpdated = true; }
+            if (Number(cloudClaims.lastSubAt || 0) > (state.lastFreeCaseAt || 0)) { state.lastFreeCaseAt = Number(cloudClaims.lastSubAt); claimsUpdated = true; }
+            if (Number(cloudClaims.lastNickAt || 0) > (state.lastNickCaseAt || 0)) { state.lastNickCaseAt = Number(cloudClaims.lastNickAt); claimsUpdated = true; }
+            if (claimsUpdated) { saveState(); if (state.activePage === 'bonus') renderBonus(); }
+          }
           if (refsObj && typeof refsObj === 'object') {
             const cloudRefCount = Object.keys(refsObj).length;
             if (cloudRefCount > (state.verifiedReferrals || 0)) {
@@ -2915,11 +3138,15 @@
         // 2b. Per-user reset, coin grants & case grants by @username
         const myUname = getMyCleanUsername();
         if (myUname) {
-          const [uEpochRaw, grantsObj, uCaseGrantsObj] = await Promise.all([
+          const [uEpochRaw, grantsObj, uCaseGrantsObj, uLuckObj] = await Promise.all([
             cloudReq(`user_resets/${myUname}`, 'GET'),
             cloudReq(`user_grants/${myUname}`, 'GET'),
-            cloudReq(`user_case_grants/${myUname}`, 'GET')
+            cloudReq(`user_case_grants/${myUname}`, 'GET'),
+            cloudReq(`user_luck/${myUname}`, 'GET')
           ]);
+          if (uLuckObj && typeof uLuckObj.mult === 'number') {
+            state.luckMult = Math.max(0.1, Math.min(10, uLuckObj.mult));
+          }
           applyGiftedCaseGrants(uCaseGrantsObj, 'ncase');
           const uEpoch = Number(uEpochRaw || 0);
           if (uEpoch > (state.lastUserResetEpoch || 0)) {
@@ -3012,7 +3239,7 @@
             // If a battle I'm participating in just started in Firebase -> auto-launch it for ME with exact same drops & winner!
             if (rr.status === 'running' && Array.isArray(rr.dropsByPlayer)) {
               const ageMs = now - Number(rr.startedAt || rr.ts || 0);
-              if (amIn && !isBattleCodePlayed(rr.code) && ageMs < 3 * 60 * 1000 && !battleRunning && !battleToAutoStart) {
+              if (amIn && !isBattleCodePlayed(rr.code) && ageMs < 35 * 1000 && !battleRunning && !battleToAutoStart) {
                 battleToAutoStart = {
                   room: normRoom,
                   cloudResult: {
@@ -3740,9 +3967,31 @@
       updateCaseSpinButton();
     }
 
+    function cloudSaveUserClaims() {
+      if (!getCloudBase()) return;
+      const uid = getMyUidKey();
+      cloudReq(`user_claims/${uid}`, 'PUT', {
+        usedRef: Number(state.usedReferralCases || 0),
+        lastSubAt: Number(state.lastFreeCaseAt || 0),
+        lastNickAt: Number(state.lastNickCaseAt || 0),
+        ts: Date.now()
+      });
+    }
+
     function openCaseModal(caseId, isFree = false, freeType = 'sub') {
+      if (isSpinning) { showToast('⏳ Дождись окончания прокрута!'); return; }
       const c = CASES.find(x => x.id === caseId) || CASES[0];
-      activeCaseObj = { ...c, isFree, freeType };
+      // Re-verify free eligibility right on open so cached buttons can never dupe free/ref cases!
+      let verifiedFree = !!isFree;
+      if (verifiedFree && freeType === 'ref') {
+        const availRef = Math.max(0, (state.verifiedReferrals || 0) - (state.usedReferralCases || 0));
+        if (availRef <= 0) verifiedFree = false;
+      } else if (verifiedFree && freeType === 'sub') {
+        if (!state.subChannelClicked || ((state.lastFreeCaseAt || 0) + FREE_CASE_COOLDOWN_MS) > Date.now()) verifiedFree = false;
+      } else if (verifiedFree && freeType === 'nick') {
+        if (!checkBotTagInNick().ok || ((state.lastNickCaseAt || 0) + FREE_CASE_COOLDOWN_MS) > Date.now()) verifiedFree = false;
+      }
+      activeCaseObj = { ...c, isFree: verifiedFree, freeType, freeConsumed: !verifiedFree };
       if (isFree) caseMultiplier = 1;
       pendingDropsList = [];
       isSpinning = false;
@@ -3754,7 +4003,9 @@
 
     function getPoolChances(pool, is5050 = false, isMagnet = false, isSink = false, priceTenths = 0) {
       if (is5050 && pool.length === 2) {
-        return [{ id: pool[0], chance: 60 }, { id: pool[1], chance: 40 }];
+        const luckM = Math.max(0.1, Math.min(10, Number((state && state.luckMult) || 1)));
+        const winC = Math.max(5, Math.min(92, 40 * luckM));
+        return [{ id: pool[0], chance: 100 - winC }, { id: pool[1], chance: winC }];
       }
       const price = Math.max(10, Number(priceTenths || 0));
       if (price > 10) {
@@ -3782,7 +4033,12 @@
             const maxSafeWinFrac = Math.max(0.005, (maxRtpVal - avgLoseVal) / (avgWinVal - avgLoseVal));
             winPct = Math.min(desiredWinPct, maxSafeWinFrac * 100);
           }
-          winPct = Math.max(0.5, Math.min(40, winPct));
+          const luckM = Math.max(0.1, Math.min(10, Number((state && state.luckMult) || 1)));
+          if (luckM !== 1) {
+            winPct = Math.max(0.2, Math.min(92, winPct * luckM));
+          } else {
+            winPct = Math.max(0.5, Math.min(40, winPct));
+          }
           const losePct = 100 - winPct;
 
           const chanceMap = {};
@@ -3813,6 +4069,10 @@
 
     function runCaseSpin() {
       if (!activeCaseObj || isSpinning) return;
+      if (pendingDropsList && pendingDropsList.length > 0) {
+        showToast('🎒 Сначала забери или продай текущий дроп!');
+        return;
+      }
       const giftedCnt = (state.giftedCases && state.giftedCases[activeCaseObj.id]) ? state.giftedCases[activeCaseObj.id] : 0;
       const usingGift = !activeCaseObj.isFree && giftedCnt > 0;
       const count = (activeCaseObj.isFree || usingGift) ? 1 : caseMultiplier;
@@ -3865,6 +4125,7 @@
         activeCaseObj.isFree = false;
         activeCaseObj.freeConsumed = true;
         saveState();
+        cloudSaveUserClaims();
         renderBonus();
       }
       if (!state.caseCounts) state.caseCounts = {};
@@ -4470,6 +4731,7 @@
       if (!spectating) {
         room.myPaid = false;
         markBattleCodePlayed(room.code);
+        saveState();
       }
       waitingBattles = waitingBattles.filter(r => r.code !== room.code);
       activeLobbyCode = null;
@@ -6945,7 +7207,8 @@
             renderGlobalHeader();
 
             // Напряжённый баланс Рейса (без слома экономики)
-            const r = Math.random();
+            const luckF = Math.max(0.1, Math.min(10, Number((state && state.luckMult) || 1)));
+            const r = Math.min(0.999, Math.pow(Math.random(), 1 / luckF));
             if (r < 0.22) flightState.crashAt = 1.01 + Math.random() * 0.07;
             else if (r < 0.72) flightState.crashAt = 1.09 + Math.random() * 0.44;
             else if (r < 0.93) flightState.crashAt = 1.54 + Math.random() * 1.65;
@@ -7721,19 +7984,39 @@
           const f = getFruit(w.fruitId);
           const left = w.payoutAt - now;
           const ready = left <= 0;
+          const createdStr = formatDateRu(w.createdAt || now);
           return `
-            <div class="rounded-xl bg-black/40 border ${ready ? 'border-emerald-400/50' : 'border-white/10'} p-2.5">
+            <div class="rounded-xl bg-black/40 border ${ready ? 'border-emerald-400/50' : 'border-sky-400/25'} p-2.5 flex flex-col gap-1">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold text-white truncate">${f.name}</span>
+                <div class="flex items-center gap-2 min-w-0">
+                  <div class="w-7 h-7 shrink-0">${renderFruitCube(f)}</div>
+                  <span class="text-xs font-extrabold text-white truncate">${f.name}</span>
+                </div>
                 <span class="text-[10px] font-bold text-slate-400 shrink-0">${w.robloxNick}</span>
               </div>
-              <div class="text-[11px] font-bold mt-1 ${ready ? 'text-emerald-300' : 'text-amber-300'}">
-                ${ready ? '✅ Готово к выдаче!' : `⏳ Через ${formatRemaining(left)} (до ${formatDateRu(w.payoutAt)})`}
+              <div class="text-[10px] text-slate-400">📅 Дата заявки: <b class="text-slate-200">${createdStr}</b></div>
+              <div class="text-[11px] font-bold ${ready ? 'text-emerald-300' : 'text-amber-300'}">
+                ${ready ? '✅ Готово к выдаче!' : `⏳ Примерно через ${formatRemaining(left)} (до ${formatDateRu(w.payoutAt)})`}
               </div>
-              <a href="https://t.me/Blox_fruitsfarm_balans?text=${encodeURIComponent(`Привет! Хочу получить вывод в Blox Fruits Farm:\n📤 Предмет: ${f.name} (${fmt(f.priceTenths)} BFF)\n🎮 Ник в Roblox: ${w.robloxNick}`)}" target="_blank" rel="noopener" class="mt-1.5 inline-block px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-[10px] font-black text-sky-200 transition">💬 Написать поддержке</a>
+              <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5 mt-0.5">
+                <a href="https://t.me/Blox_fruitsfarm_balans?text=${encodeURIComponent(`Привет! Хочу получить вывод в Blox Fruits Farm:\n📤 Предмет: ${f.name}\n📅 Дата заявки: ${createdStr}\n🎮 Ник в Roblox: ${w.robloxNick}`)}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-[10px] font-black text-sky-200 transition">💬 Написать поддержке</a>
+                <button type="button" data-cancel-wd="${w.uid}" class="px-2 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-[10px] font-black text-rose-300 transition">✕ Отменить вывод</button>
+              </div>
             </div>
           `;
         }).join('');
+        wList.querySelectorAll('[data-cancel-wd]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = state.withdrawals.findIndex(x => x.uid === btn.dataset.cancelWd);
+            if (idx < 0) return;
+            const [removed] = state.withdrawals.splice(idx, 1);
+            state.inventory.unshift({ uid: `inv_ret_${Date.now()}_${Math.random().toString(36).slice(2,5)}`, fruitId: removed.fruitId, acquiredAt: Date.now() });
+            saveState();
+            playTone(540, 0.08, 'triangle', 0.05);
+            showToast(`↩️ Вывод отменён — ${getFruit(removed.fruitId).name} возвращён в инвентарь!`);
+            renderProfile();
+          });
+        });
       }
     }
 
@@ -8643,29 +8926,27 @@
         const nameEl = document.getElementById('wdSelectedName');
         const metaEl = document.getElementById('wdSelectedMeta');
         const btn = document.getElementById('wdConfirmSendBtn');
+        const todayStr = formatDateRu(Date.now());
         if (!wdSelectedId) {
           if (iconEl) iconEl.innerHTML = '📤';
-          if (nameEl) nameEl.textContent = 'Выбери предмет ниже';
-          if (metaEl) metaEl.textContent = 'Минимальный вывод — от 75 BFF';
-          if (btn) btn.textContent = '💬 Вывести и написать поддержке (@Blox_fruitsfarm_balans)';
+          if (nameEl) nameEl.textContent = 'Нет выбранного предмета';
+          if (metaEl) metaEl.textContent = `Дата: ${todayStr} • Вывод только из инвентаря (от 75 BFF, ~20 дн.)`;
+          if (btn) btn.textContent = '🎒 Выбери предмет из инвентаря (от 75 BFF)';
           return;
         }
         const f = getFruit(wdSelectedId);
-        const inInv = state.inventory.some(x => x.fruitId === f.id);
-        const byCoins = state.balanceTenths >= f.priceTenths;
+        const cntInInv = state.inventory.filter(x => x.fruitId === f.id).length;
         if (iconEl) iconEl.innerHTML = renderFruitCube(f);
         if (nameEl) nameEl.textContent = f.name;
         if (metaEl) {
-          metaEl.innerHTML = inInv
-            ? `<span class="text-emerald-300 font-black">🎒 Есть в инвентаре</span> • Вывод бесплатный`
-            : (byCoins
-                ? `<span class="text-sky-300 font-black">✅ Хватает с баланса</span> • Цена: <b>${fmt(f.priceTenths)} BFF</b>`
-                : `<span class="text-rose-300 font-black">🔒 Не хватает ${fmt(f.priceTenths - state.balanceTenths)} BFF</span> (цена ${fmt(f.priceTenths)} BFF)`);
+          metaEl.innerHTML = cntInInv > 0
+            ? `<span class="text-emerald-300 font-black">🎒 В инвентаре: ${cntInInv} шт.</span> • 📅 ${todayStr} • Выдача ~20 дн.`
+            : `<span class="text-rose-300 font-black">🔒 Нет в инвентаре</span> • Вывод возможен только из инвентаря!`;
         }
         if (btn) {
-          btn.textContent = (inInv || byCoins)
+          btn.textContent = cntInInv > 0
             ? `💬 Вывести ${f.name} и написать поддержке`
-            : `🔒 Не хватает на ${f.name} (${fmt(f.priceTenths)} BFF)`;
+            : `🔒 ${f.name} отсутствует в инвентаре`;
         }
       }
 
@@ -8675,54 +8956,39 @@
         const nickInp = document.getElementById('wdPickerRobloxNick');
         const tabF = document.getElementById('wdPickTabFruits');
         const tabS = document.getElementById('wdPickTabSkins');
-        const affBtn = document.getElementById('wdPickAffordableOnlyBtn');
         const searchQ = (document.getElementById('wdPickerSearchInput')?.value || '').trim().toLowerCase();
         if (nickInp && !nickInp.value && state.robloxNick) nickInp.value = state.robloxNick;
         if (tabF && tabS) {
           tabF.className = wdPickerTab === 'fruits' ? 'py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition' : 'py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition';
           tabS.className = wdPickerTab === 'skins' ? 'py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition' : 'py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition';
         }
-        if (affBtn) {
-          affBtn.className = wdPickerAffordableOnly
-            ? 'px-3 py-2 rounded-xl border border-emerald-400 bg-emerald-500 text-[11px] font-black text-slate-950 whitespace-nowrap transition shadow'
-            : 'px-3 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-[11px] font-black text-slate-200 whitespace-nowrap transition';
-        }
-        const ownedIds = new Set(state.inventory.map(x => x.fruitId));
-        // Strictly >= 75 BFF (750 tenths) for both fruits and skins!
-        const catalog = (wdPickerTab === 'fruits' ? FRUITS : SKIN_FRUITS).filter(f => f.priceTenths >= 750);
-        const canAffordCount = catalog.filter(f => ownedIds.has(f.id) || state.balanceTenths >= f.priceTenths).length;
-        if (info) info.innerHTML = `Баланс: <b class="text-white">${fmt(state.balanceTenths)}</b> <span class="bff-coin"></span> • Доступно (от 75 BFF): <b class="text-emerald-300">${canAffordCount} из ${catalog.length}</b>`;
+        const invCounts = {};
+        state.inventory.forEach(x => { invCounts[x.fruitId] = (invCounts[x.fruitId] || 0) + 1; });
+
+        // Strictly ONLY items in user's inventory with value >= 75 BFF (NO coins withdrawal!)
+        const catalog = (wdPickerTab === 'fruits' ? FRUITS : SKIN_FRUITS).filter(f => f.priceTenths >= 750 && (invCounts[f.id] || 0) > 0);
+        if (info) info.innerHTML = `📅 Сегодня: <b class="text-white">${formatDateRu(Date.now())}</b> • В инвентаре к выводу (≥75 BFF): <b class="text-emerald-300">${catalog.length} шт.</b>`;
         if (!list) return;
         const filtered = catalog.filter(f => {
-          const ok = ownedIds.has(f.id) || state.balanceTenths >= f.priceTenths;
-          if (wdPickerAffordableOnly && !ok) return false;
           if (searchQ) {
             const hay = `${f.name || ''} ${f.ru || ''}`.toLowerCase();
             if (!hay.includes(searchQ)) return false;
           }
           return true;
-        });
-        const sorted = [...filtered].sort((a, b) => {
-          const aOk = (ownedIds.has(a.id) || state.balanceTenths >= a.priceTenths) ? 1 : 0;
-          const bOk = (ownedIds.has(b.id) || state.balanceTenths >= b.priceTenths) ? 1 : 0;
-          if (aOk !== bOk) return bOk - aOk;
-          return a.priceTenths - b.priceTenths;
-        });
-        if (!wdSelectedId || !catalog.some(x => x.id === wdSelectedId)) {
-          wdSelectedId = sorted.length ? sorted[0].id : null;
+        }).sort((a, b) => b.priceTenths - a.priceTenths);
+
+        if (!wdSelectedId || !filtered.some(x => x.id === wdSelectedId)) {
+          wdSelectedId = filtered.length ? filtered[0].id : null;
         }
-        list.innerHTML = sorted.length === 0
-          ? `<div class="col-span-full py-6 text-center text-xs text-slate-400">Ничего не найдено (минимум 75 BFF). Попробуй убрать фильтр.</div>`
-          : sorted.map(f => {
-          const inInv = ownedIds.has(f.id);
-          const byCoins = state.balanceTenths >= f.priceTenths;
-          const ok = inInv || byCoins;
+        list.innerHTML = filtered.length === 0
+          ? `<div class="col-span-full py-6 text-center text-xs text-slate-400">В инвентаре пока нет ${wdPickerTab === 'fruits' ? 'фруктов' : 'скинов'} от 75 BFF.<br/><span class="text-sky-300">Вывод за монеты закрыт — выбей предмет из кейса или купи в Магазине!</span></div>`
+          : filtered.map(f => {
           const active = f.id === wdSelectedId;
           return `
-            <button type="button" data-wd-pick-id="${f.id}" class="rounded-xl p-1.5 border transition flex flex-col items-center gap-1 text-center ${active ? 'bg-orange-500/25 border-orange-400 shadow-[0_0_12px_rgba(249,115,22,0.35)]' : (ok ? 'bg-emerald-950/30 border-emerald-400/35 hover:border-sky-400' : 'bg-[#0b182d] border-white/5 opacity-55 hover:opacity-80')}">
+            <button type="button" data-wd-pick-id="${f.id}" class="rounded-xl p-1.5 border transition flex flex-col items-center gap-1 text-center ${active ? 'bg-orange-500/25 border-orange-400 shadow-[0_0_12px_rgba(249,115,22,0.35)]' : 'bg-emerald-950/30 border-emerald-400/35 hover:border-sky-400'}">
               <div class="w-10 h-10">${renderFruitCube(f)}</div>
               <span class="text-[9.5px] font-black text-white truncate w-full">${f.name}</span>
-              <span class="text-[9px] font-extrabold ${inInv ? 'text-emerald-300' : 'text-amber-300'}">${inInv ? '🎒 Инв.' : fmt(f.priceTenths) + ' BFF'}</span>
+              <span class="text-[9px] font-extrabold text-emerald-300">🎒 ×${invCounts[f.id]}</span>
             </button>`;
         }).join('');
         list.querySelectorAll('[data-wd-pick-id]').forEach(btn => {
@@ -8736,7 +9002,7 @@
       }
 
       document.getElementById('wdConfirmSendBtn')?.addEventListener('click', () => {
-        if (!wdSelectedId) { showToast('⚠️ Сначала выбери фрукт или скин!'); return; }
+        if (!wdSelectedId) { showToast('⚠️ В инвентаре нет выбранного предмета от 75 BFF!'); return; }
         const f = getFruit(wdSelectedId);
         if (f.priceTenths < 750) { showToast('⚠️ Минимальный вывод — от 75 BFF!'); return; }
         const nick = (document.getElementById('wdPickerRobloxNick')?.value || document.getElementById('robloxNickInput')?.value || '').trim();
@@ -8746,20 +9012,18 @@
           return;
         }
         const invIdx = state.inventory.findIndex(x => x.fruitId === f.id);
-        let sourceLabel = 'с баланса';
-        if (invIdx >= 0) {
-          state.inventory.splice(invIdx, 1);
-          sourceLabel = 'из инвентаря';
-        } else if (spendCoins(f.priceTenths, false)) {
-          sourceLabel = `с баланса (${fmt(f.priceTenths)} BFF)`;
-        } else {
-          showToast(`⚠️ Не хватает ${fmt(f.priceTenths - state.balanceTenths)} BFF для вывода ${f.name}!`);
+        if (invIdx < 0) {
+          showToast('⚠️ Вывод доступен только через фрукты/скины из инвентаря!');
+          renderWithdrawPicker();
           return;
         }
+        state.inventory.splice(invIdx, 1);
         state.robloxNick = nick;
         const rInp = document.getElementById('robloxNickInput');
         if (rInp) rInp.value = nick;
         const now = Date.now();
+        const todayStr = formatDateRu(now);
+        const payoutStr = formatDateRu(now + WITHDRAW_DELAY_MS);
         state.withdrawals.unshift({
           uid: `wd_${now}_${Math.random().toString(36).slice(2,5)}`,
           fruitId: f.id,
@@ -8774,9 +9038,9 @@
         renderWithdrawPicker();
 
         const myHandle = document.getElementById('headerUsername')?.textContent || '@Farmer';
-        const msgText = `Привет! Хочу вывести предмет из Blox Fruits Farm:\n📤 Предмет: ${f.name} (${sourceLabel})\n🎮 Мой ник в Roblox: ${nick}\n🆔 Telegram: ${myHandle}`;
+        const msgText = `Привет! Хочу вывести предмет из Blox Fruits Farm:\n📤 Предмет (из инвентаря): ${f.name}\n📅 Дата заявки: ${todayStr} (выдача ~${payoutStr})\n🎮 Мой ник в Roblox: ${nick}\n🆔 Telegram: ${myHandle}`;
         const supportUrl = `https://t.me/Blox_fruitsfarm_balans?text=${encodeURIComponent(msgText)}`;
-        showToast(`💬 Заявка на вывод ${f.name} создана! Открываем чат поддержки...`);
+        showToast(`💬 Заявка на вывод ${f.name} от ${todayStr} создана! Открываем чат поддержки...`);
         if (tg && tg.openTelegramLink) tg.openTelegramLink(supportUrl);
         else window.open(supportUrl, '_blank');
       });
@@ -8907,6 +9171,63 @@
           showToast(next === 'none' ? '🧼 Мемный режим выключен у всех!' : `🤡 Включён режим у всех: ${memeNames[next]}!`);
         });
       });
+      // Admin Panel 4-Tab Switching
+      document.querySelectorAll('[data-adm-tab]').forEach(tabBtn => {
+        tabBtn.addEventListener('click', () => {
+          const target = tabBtn.dataset.admTab;
+          document.querySelectorAll('[data-adm-tab]').forEach(b => {
+            const active = b.dataset.admTab === target;
+            b.className = active
+              ? 'py-2 rounded-xl text-[10.5px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition'
+              : 'py-2 rounded-xl text-[10.5px] font-extrabold text-slate-300 hover:text-white transition';
+          });
+          document.querySelectorAll('[data-adm-section]').forEach(sec => {
+            const show = sec.dataset.admSection === target;
+            sec.classList.toggle('hidden', !show);
+            sec.classList.toggle('flex', show);
+          });
+        });
+      });
+
+      // Admin Luck Adjustment (by @username, ID, or self)
+      document.getElementById('admSetLuckBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const rawTarget = (document.getElementById('admLuckTargetInput')?.value || '').trim().replace(/^@/, '');
+        const mult = parseFloat(document.getElementById('admLuckMultSelect')?.value || '1') || 1;
+        if (!rawTarget) {
+          state.luckMult = mult;
+          saveState();
+          showToast(`🎯 Установлен твой множитель шансов: ×${mult}`);
+          return;
+        }
+        if (document.getElementById('admLuckTargetInput')) document.getElementById('admLuckTargetInput').value = '';
+        if (!getCloudBase()) { showToast('⚠️ Нет подключения к облаку'); return; }
+        if (/^\d+$/.test(rawTarget)) {
+          cloudReq(`user_luck_uid/${rawTarget}`, 'PUT', { mult, ts: Date.now() });
+          showToast(`🎯 Шанс ×${mult} установлен игроку с ID ${rawTarget}!`);
+        } else {
+          cloudReq(`user_luck/${rawTarget.toLowerCase()}`, 'PUT', { mult, ts: Date.now() });
+          showToast(`🎯 Шанс ×${mult} установлен игроку @${rawTarget}!`);
+        }
+      });
+
+      // Global Winter Mode toggle
+      document.getElementById('admWinterModeBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const next = !currentWinterMode;
+        applyGlobalWinterMode(next);
+        cloudReq('global/winterMode', 'PUT', next);
+        showToast(next ? '❄️ Красивый Зимний режим включён у всех!' : '☀️ Зимний режим выключен у всех');
+      });
+
+      // Global Coin Rain (+0.1 BFF per clicked coin!)
+      document.getElementById('admCoinRainBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const rainObj = { id: `rain_${Date.now()}`, duration: 25000, ts: Date.now() };
+        cloudReq('global/coinRain', 'PUT', rainObj);
+        startCoinRainEvent(rainObj);
+      });
+
       document.getElementById('admMemeOffBtn')?.addEventListener('click', () => {
         if (!isAdminUser()) return;
         applyGlobalMemeMode('none');
