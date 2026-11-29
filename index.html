@@ -11,9 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #0b0a11;
-      --bg-card: #14131f;
-      --fruit-glow: rgba(56, 189, 248, 0.55);
+      --bg-main: #06101f;
+      --bg-card: #0b182d;
+      --fruit-glow: rgba(249, 115, 22, 0.65);
     }
 
     * {
@@ -35,8 +35,11 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-main);
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(139, 92, 246, 0.16), transparent 40%),
-        radial-gradient(circle at 88% 8%, rgba(34, 197, 94, 0.08), transparent 36%);
+        radial-gradient(circle at 10% 0%, rgba(14, 165, 233, 0.28), transparent 44%),
+        radial-gradient(circle at 90% 6%, rgba(249, 115, 22, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 100%, rgba(2, 132, 199, 0.18), transparent 50%),
+        repeating-linear-gradient(135deg, rgba(56, 189, 248, 0.025) 0px, rgba(56, 189, 248, 0.025) 1px, transparent 1px, transparent 28px);
+      background-attachment: fixed;
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
@@ -72,52 +75,54 @@
     }
 
     .panel {
-      background: linear-gradient(180deg, rgba(24, 23, 37, 0.95) 0%, rgba(17, 16, 27, 0.97) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.075);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+      background: linear-gradient(180deg, rgba(13, 30, 56, 0.94) 0%, rgba(8, 19, 38, 0.97) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      box-shadow: 0 12px 34px rgba(2, 8, 23, 0.58), inset 0 1px 0 rgba(125, 211, 252, 0.12);
     }
 
     .nav-pill {
       transition: all 0.18s ease;
-      color: #9ca3af;
+      color: #94a3b8;
     }
     .nav-pill:hover {
-      color: #f8fafc;
-      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.12);
     }
     .nav-pill.active {
       color: #ffffff;
-      background: rgba(139, 92, 246, 0.24);
-      border: 1px solid rgba(139, 92, 246, 0.4);
-      box-shadow: inset 0 0 14px rgba(139, 92, 246, 0.2);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.34) 0%, rgba(249, 115, 22, 0.32) 100%);
+      border: 1px solid rgba(251, 146, 60, 0.55);
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.28), inset 0 0 12px rgba(251, 146, 60, 0.22);
     }
 
     .hero-banner {
       background-size: cover;
       background-position: center right;
-      border: 1px solid rgba(168, 85, 247, 0.42);
-      box-shadow: 0 14px 44px rgba(124, 58, 237, 0.26);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 16px 46px rgba(2, 132, 199, 0.30), 0 0 28px rgba(249, 115, 22, 0.16);
     }
 
     .hero-overlay {
-      background: linear-gradient(90deg, rgba(13, 10, 26, 0.94) 0%, rgba(18, 12, 36, 0.78) 48%, rgba(15, 11, 28, 0.25) 100%);
+      background: linear-gradient(95deg, rgba(6, 16, 31, 0.96) 0%, rgba(10, 26, 52, 0.82) 50%, rgba(249, 115, 22, 0.18) 100%);
     }
 
     .neon-btn {
-      background: linear-gradient(90deg, #7c3aed 0%, #9333ea 50%, #6d28d9 100%);
-      box-shadow: 0 0 24px rgba(139, 92, 246, 0.6), inset 0 0 10px rgba(255, 255, 255, 0.25);
-      transition: transform 0.12s ease, box-shadow 0.2s ease;
+      background: linear-gradient(90deg, #0284c7 0%, #0ea5e9 30%, #f97316 78%, #ea580c 100%);
+      box-shadow: 0 0 24px rgba(249, 115, 22, 0.52), 0 0 14px rgba(14, 165, 233, 0.4), inset 0 1px 10px rgba(255, 255, 255, 0.28);
+      transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .neon-btn:hover { box-shadow: 0 0 32px rgba(168, 85, 247, 0.85); }
+    .neon-btn:hover { box-shadow: 0 0 34px rgba(251, 146, 60, 0.8), 0 0 22px rgba(56, 189, 248, 0.55); filter: brightness(1.06); }
     .neon-btn:active { transform: scale(0.97); }
 
     .case-card {
+      background: linear-gradient(180deg, rgba(13, 30, 56, 0.92) 0%, rgba(8, 19, 37, 0.98) 100%);
+      border-color: rgba(56, 189, 248, 0.22);
       transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .case-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(168, 85, 247, 0.55);
-      box-shadow: 0 14px 32px rgba(124, 58, 237, 0.22);
+      transform: translateY(-4px);
+      border-color: rgba(251, 146, 60, 0.72);
+      box-shadow: 0 16px 36px rgba(249, 115, 22, 0.26), 0 0 20px rgba(56, 189, 248, 0.22);
     }
 
     .mode-card {
@@ -136,8 +141,9 @@
       width: 210px;
       height: 210px;
       border-radius: 9999px;
-      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.14), rgba(15, 14, 24, 0.94) 72%);
-      border: 2px solid rgba(255, 255, 255, 0.16);
+      background: radial-gradient(circle at 32% 28%, rgba(56, 189, 248, 0.28), rgba(249, 115, 22, 0.16) 46%, rgba(7, 18, 36, 0.96) 76%);
+      border: 2.5px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 36px rgba(14, 165, 233, 0.35), 0 0 24px rgba(249, 115, 22, 0.25), inset 0 0 24px rgba(56, 189, 248, 0.2);
       box-shadow: 0 0 44px var(--fruit-glow), inset 0 0 26px rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
@@ -242,8 +248,9 @@
       left: 50%;
       transform: translateX(-50%);
       width: min(640px, calc(100vw - 20px));
-      background: linear-gradient(180deg, #161326 0%, #100e1c 100%);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      background: linear-gradient(180deg, #0d1f3a 0%, #071326 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 22px 60px rgba(2, 8, 23, 0.85), 0 0 28px rgba(249, 115, 22, 0.20);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78), 0 0 36px rgba(139, 92, 246, 0.2);
       z-index: 70;
     }
@@ -481,6 +488,46 @@
       border-radius: 3px;
       animation: bffConfettiFall linear forwards;
     }
+    /* Global Admin Meme Modes */
+    body.meme-upside {
+      transform: rotate(180deg);
+      transform-origin: center center;
+    }
+    body.meme-matrix {
+      filter: hue-rotate(85deg) saturate(1.9) contrast(1.18);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    }
+    body.meme-matrix::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      background: repeating-linear-gradient(0deg, rgba(16,185,129,0.09) 0px, rgba(16,185,129,0.09) 1px, transparent 1px, transparent 3px);
+    }
+    @keyframes memeQuakeAnim {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      20% { transform: translate(-2.5px, 1.5px) rotate(-0.4deg); }
+      40% { transform: translate(2.5px, -2px) rotate(0.4deg); }
+      60% { transform: translate(-2px, -1.5px) rotate(-0.3deg); }
+      80% { transform: translate(2px, 2px) rotate(0.3deg); }
+    }
+    body.meme-quake main, body.meme-quake header {
+      animation: memeQuakeAnim 0.28s linear infinite;
+    }
+    @keyframes rocketRainFall {
+      0% { transform: translateY(-40px) rotate(135deg); opacity: 0.95; }
+      100% { transform: translateY(108vh) rotate(220deg); opacity: 0.25; }
+    }
+    .meme-rocket-drop {
+      position: fixed;
+      top: -40px;
+      z-index: 9985;
+      pointer-events: none;
+      font-size: 24px;
+      animation: rocketRainFall linear infinite;
+      filter: drop-shadow(0 0 8px rgba(56,189,248,0.6));
+    }
     .plane-fly-away {
       animation: planeFlyAway 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -651,7 +698,7 @@
   </div>
 
   <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 px-2.5 pt-2.5 pb-2 bg-[#0b0a11]/90 backdrop-blur-xl">
+  <header class="sticky top-0 z-40 px-2.5 pt-2.5 pb-2 bg-[#06101f]/92 backdrop-blur-xl">
     <div class="mx-auto max-w-6xl panel rounded-2xl px-3 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 relative overflow-hidden">
       <div class="pointer-events-none absolute top-0 left-0 right-0 h-[2px] rainbow-shimmer-line opacity-85"></div>
       <!-- Brand -->
@@ -690,14 +737,14 @@
 
       <!-- Right Controls -->
       <div class="order-2 lg:order-3 flex items-center gap-1.5 shrink-0">
-        <div class="flex items-center gap-1.5 bg-[#1d1b2b] border border-white/10 rounded-xl pl-2.5 pr-1 py-1">
+        <div class="flex items-center gap-1.5 bg-[#112442] border border-white/10 rounded-xl pl-2.5 pr-1 py-1">
           <span class="bff-coin bff-coin-lg"></span>
           <span id="headerBalance" class="text-xs font-extrabold text-white tabular-nums">0.0</span>
           <button
-            id="openTopupHeaderBtn"
+            id="openTopupHeaderBtn" style="background: linear-gradient(135deg, #0ea5e9 0%, #f97316 100%);"
             type="button"
             title="Пополнить, внести фрукт и промокоды"
-            class="w-6 h-6 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-black text-xs flex items-center justify-center transition"
+            class="w-6 h-6 rounded-lg bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white font-black text-xs flex items-center justify-center transition"
           >
             +
           </button>
@@ -715,7 +762,7 @@
           id="soundToggleBtn"
           type="button"
           title="Звук"
-          class="w-8 h-8 rounded-xl bg-[#1d1b2b] border border-white/10 flex items-center justify-center text-xs hover:border-purple-400/50 transition"
+          class="w-8 h-8 rounded-xl bg-[#112442] border border-white/10 flex items-center justify-center text-xs hover:border-purple-400/50 transition"
         >
           🔊
         </button>
@@ -723,7 +770,7 @@
         <button
           type="button"
           data-page="profile"
-          class="flex items-center gap-2 bg-[#1d1b2b] hover:bg-[#252238] border border-purple-500/35 rounded-xl px-2 py-1 transition"
+          class="flex items-center gap-2 bg-[#112442] hover:bg-[#252238] border border-purple-500/35 rounded-xl px-2 py-1 transition"
         >
           <div id="headerAvatar" class="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-br from-purple-500 to-sky-400 flex items-center justify-center text-[10px] font-black text-white shrink-0">
             F
@@ -853,7 +900,7 @@
             <button type="button" data-case-cat="linear" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-white/5 text-teal-300 border border-teal-400/30 shrink-0">⚡ Линейные</button>
             <button type="button" data-case-cat="mixed" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-white/5 text-pink-300 border border-pink-400/30 shrink-0">🎁 Смешанные / PERM</button>
             <button type="button" data-case-cat="allin" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-white/5 text-orange-300 border border-orange-400/30 shrink-0">🔥 ALL-IN</button>
-            <button type="button" data-case-cat="themed" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-white/5 text-purple-300 border border-purple-400/30 shrink-0">✨ Тематические</button>
+            <button type="button" data-case-cat="themed" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-white/5 text-purple-300 border border-sky-400/35 shrink-0">✨ Тематические</button>
             <button type="button" data-case-cat="rarity" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-white/5 text-amber-300 border border-amber-400/30 shrink-0">⭐ По раритетности</button>
           </div>
         </div>
@@ -966,7 +1013,7 @@
               <div id="topClickersList" class="flex flex-col gap-2"></div>
             </div>
 
-            <div class="rounded-2xl bg-purple-500/10 border border-purple-400/25 p-3 text-[11px] text-slate-300 leading-relaxed flex flex-col gap-2">
+            <div class="rounded-2xl bg-purple-500/10 border border-sky-400/30 p-3 text-[11px] text-slate-300 leading-relaxed flex flex-col gap-2">
               <div>
                 <div class="font-extrabold text-purple-200 mb-1">💡 Как попасть в Топ-3 реальных игроков?</div>
                 Кликай по фруктам на Ферме и нажми кнопку ниже, чтобы отправить свои клики в общую таблицу лидеров бота!
@@ -974,7 +1021,7 @@
               <button
                 id="syncFarmTopBtn"
                 type="button"
-                class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black uppercase tracking-wide transition"
+                class="w-full py-2 rounded-xl bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-black uppercase tracking-wide transition"
               >
                 🔄 Сохранить клики в Топ
               </button>
@@ -996,7 +1043,7 @@
             id="shopSearchInput"
             type="text"
             placeholder="Поиск фрукта..."
-            class="px-3 py-2 rounded-xl bg-[#181725] border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-purple-400 sm:w-48"
+            class="px-3 py-2 rounded-xl bg-[#181725] border border-white/10 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-orange-400 sm:w-48"
           />
         </div>
 
@@ -1004,7 +1051,7 @@
         <div id="rarityFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
           <button type="button" data-rarity="all" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-purple-600 text-white shrink-0">Все (от Buddha)</button>
           <button type="button" data-rarity="Мифический" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/5 text-rose-300 border border-rose-400/25 shrink-0">Мифический</button>
-          <button type="button" data-rarity="Легендарный" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/5 text-purple-300 border border-purple-400/25 shrink-0">Легендарный</button>
+          <button type="button" data-rarity="Легендарный" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/5 text-purple-300 border border-sky-400/30 shrink-0">Легендарный</button>
         </div>
 
         <div id="shopGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
@@ -1095,7 +1142,7 @@
         </div>
 
         <!-- Card 2: КЕЙС ЗА ПОДПИСКУ (https://t.me/BloxFruitsFarmnovosti) -->
-        <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#141322] via-[#1c162e] to-[#241634] border border-purple-400/25 flex items-center justify-between gap-4 overflow-hidden">
+        <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#141322] via-[#1c162e] to-[#241634] border border-sky-400/30 flex items-center justify-between gap-4 overflow-hidden">
           <div class="flex flex-col gap-3 max-w-sm">
             <div>
               <h3 class="text-lg sm:text-xl font-black uppercase text-white leading-tight">Кейс за<br/>подписку</h3>
@@ -1116,7 +1163,7 @@
               <button
                 id="freeCaseBtn"
                 type="button"
-                class="px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-black uppercase tracking-wide transition disabled:opacity-40"
+                class="px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-black uppercase tracking-wide transition disabled:opacity-40"
               >
                 Открыть кейс
               </button>
@@ -1138,7 +1185,7 @@
               <button
                 id="refCaseBonusBtn"
                 type="button"
-                class="px-6 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 text-white text-xs font-black uppercase tracking-wide transition"
+                class="px-6 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-black uppercase tracking-wide transition"
               >
                 Открыть кейс
               </button>
@@ -1164,7 +1211,7 @@
                 id="nickCaseBonusBtn"
                 type="button"
                 disabled
-                class="px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 disabled:bg-white/10 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs font-black uppercase tracking-wide transition"
+                class="px-5 py-2.5 rounded-full bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 disabled:bg-white/10 disabled:text-slate-400 disabled:cursor-not-allowed text-white text-xs font-black uppercase tracking-wide transition"
               >
                 Нет юза в нике
               </button>
@@ -1270,14 +1317,14 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <!-- LEFT COLUMN: ЛУЧШИЙ ДРОП + ЛЮБИМЫЙ КЕЙС -->
           <div class="lg:col-span-4 flex flex-col gap-3">
-            <div class="rounded-3xl p-5 bg-[#141220] border border-white/10 flex flex-col items-center text-center gap-3">
+            <div class="rounded-3xl p-5 bg-[#0b182d] border border-white/10 flex flex-col items-center text-center gap-3">
               <div class="text-[11px] font-black uppercase tracking-widest text-amber-300">✦ Лучший дроп</div>
               <div id="profileBestDropBox" class="w-full rounded-2xl p-4 bg-gradient-to-b from-amber-500/12 to-black/45 border border-amber-400/20 flex flex-col items-center gap-2 min-h-[180px] justify-center">
                 <div class="text-xs text-slate-500">Открой кейс, чтобы появился лучший дроп</div>
               </div>
             </div>
 
-            <div class="rounded-3xl p-4 bg-[#141220] border border-white/10 flex items-center gap-3.5">
+            <div class="rounded-3xl p-4 bg-[#0b182d] border border-white/10 flex items-center gap-3.5">
               <div id="profileFavCaseArt" class="shrink-0"></div>
               <div class="min-w-0">
                 <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Любимый кейс</div>
@@ -1288,7 +1335,7 @@
 
           <!-- CENTER COLUMN: IDENTITY + BALANCE + РЕФЕРАЛЫ + ПРОМОКОДЫ + СТАТИСТИКА -->
           <div class="lg:col-span-4 flex flex-col gap-3">
-            <div class="rounded-3xl p-5 bg-[#141220] border border-white/10 flex flex-col items-center gap-4">
+            <div class="rounded-3xl p-5 bg-[#0b182d] border border-white/10 flex flex-col items-center gap-4">
               <!-- Top ID Bar -->
               <div class="w-full rounded-2xl px-3.5 py-2.5 bg-black/40 border border-white/10 flex items-center justify-between gap-2 text-xs">
                 <div class="truncate">
@@ -1299,7 +1346,7 @@
               </div>
 
               <!-- Big Glowing Telegram Avatar -->
-              <div id="profileAvatar" class="w-24 h-24 rounded-full bg-gradient-to-br from-purple-500 to-fuchsia-600 border-2 border-purple-400/80 shadow-[0_0_28px_rgba(168,85,247,0.45)] flex items-center justify-center text-2xl font-black text-white overflow-hidden">
+              <div id="profileAvatar" class="w-24 h-24 rounded-full bg-gradient-to-br from-sky-500 to-orange-500 border-2 border-purple-400/80 shadow-[0_0_28px_rgba(168,85,247,0.45)] flex items-center justify-center text-2xl font-black text-white overflow-hidden">
                 BF
               </div>
 
@@ -1309,23 +1356,23 @@
                   <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">Баланс</div>
                   <div id="profileBalance" class="text-xl font-black text-white tabular-nums flex items-center gap-1.5 mt-0.5">0.0 <span class="bff-coin"></span></div>
                 </div>
-                <button id="openTopupProfileBtn" type="button" class="px-4 py-2.5 rounded-full bg-purple-500 hover:bg-purple-400 text-white text-xs font-black shadow-lg transition">
+                <button id="openTopupProfileBtn" type="button" class="px-4 py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-amber-400 hover:brightness-110 text-slate-950 text-white text-xs font-black shadow-lg transition">
                   + Пополнить
                 </button>
               </div>
 
               <!-- Рефералы Row -->
-              <button id="profileRefToggleBtn" type="button" class="w-full px-4 py-3 rounded-2xl bg-[#1b182a] hover:bg-[#221e35] border border-white/10 flex items-center justify-between text-xs font-bold text-white transition">
+              <button id="profileRefToggleBtn" type="button" class="w-full px-4 py-3 rounded-2xl bg-[#10223e] hover:bg-[#221e35] border border-white/10 flex items-center justify-between text-xs font-bold text-white transition">
                 <span class="flex items-center gap-2"><span class="text-purple-400">👥</span> Рефералы <span id="profileRefCountBadge" class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 text-[10px] font-black">0</span></span>
                 <span class="text-slate-400">›</span>
               </button>
-              <div id="profileRefPanel" class="hidden w-full rounded-2xl p-3 bg-black/40 border border-purple-400/25 text-xs text-slate-300 flex-col gap-2.5">
+              <div id="profileRefPanel" class="hidden w-full rounded-2xl p-3 bg-black/40 border border-sky-400/30 text-xs text-slate-300 flex-col gap-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <span>Засчитано друзей: <b id="profileVerifiedRefs" class="text-emerald-400">0</b></span>
                   <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-black text-emerald-300">+2 BFF + 1 кейс</span>
                 </div>
                 <div class="text-[11px] text-slate-400">Приглашай друзей по своей ссылке — награда <b>+2.0 BFF</b> и <b>+1 Реферальный кейс</b> прилетают автоматически!</div>
-                <button id="profileCopyRefLinkBtn" type="button" class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-black transition shadow">
+                <button id="profileCopyRefLinkBtn" type="button" class="w-full py-2 rounded-xl bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-[11px] font-black transition shadow">
                   📋 Скопировать мою реф-ссылку
                 </button>
               </div>
@@ -1333,7 +1380,7 @@
             </div>
 
             <!-- СТАТИСТИКА АККАУНТА (exact 2x3 grid from 1000026385.jpg) -->
-            <div class="rounded-3xl p-5 bg-[#141220] border border-white/10 flex flex-col gap-4">
+            <div class="rounded-3xl p-5 bg-[#0b182d] border border-white/10 flex flex-col gap-4">
               <div class="flex items-center gap-2.5">
                 <span class="text-amber-400 text-lg">📊</span>
                 <div>
@@ -1371,7 +1418,7 @@
           </div>
 
           <!-- RIGHT COLUMN: ЗАЯВКИ НА ВЫВОД В ROBLOX (внесение фруктов перенесено в + Пополнить!) -->
-          <div class="lg:col-span-4 rounded-3xl p-5 bg-gradient-to-b from-[#161a2c] to-[#11101d] border border-amber-400/20 flex flex-col gap-3">
+          <div class="lg:col-span-4 rounded-3xl p-5 bg-gradient-to-b from-[#161a2c] to-[#081428] border border-amber-400/20 flex flex-col gap-3">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-lg">⚓</div>
@@ -1395,13 +1442,13 @@
         </div>
 
         <!-- FULL-WIDTH BOTTOM: ПРЕДМЕТЫ ПОЛЬЗОВАТЕЛЯ (1000026385.jpg) -->
-        <div class="rounded-3xl p-5 bg-[#141220] border border-white/10 flex flex-col gap-3">
+        <div class="rounded-3xl p-5 bg-[#0b182d] border border-white/10 flex flex-col gap-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
               <div class="text-xs font-black uppercase tracking-wider text-slate-300">Предметы пользователя (<span id="invCountLabel">0</span>)</div>
               <div id="invTotalCoinsBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-[11px] font-black text-amber-300 tabular-nums">Сумма: 0.0 <span class="bff-coin"></span></div>
             </div>
-            <div class="flex items-center gap-2"><button id="syncBotProfileBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-purple-600/25 hover:bg-purple-600 border border-purple-400/35 text-[11px] font-black text-white transition">💾 В бота</button><span class="px-2.5 py-1 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-[10px] font-bold text-emerald-300">🔒 Автосохранение</span></div>
+            <div class="flex items-center gap-2"><button id="syncBotProfileBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-purple-600/25 hover:bg-sky-500 border border-purple-400/35 text-[11px] font-black text-white transition">💾 В бота</button><span class="px-2.5 py-1 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-[10px] font-bold text-emerald-300">🔒 Автосохранение</span></div>
           </div>
           <div id="inventoryList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
         </div>
@@ -1438,7 +1485,7 @@
             <div class="text-xs font-extrabold uppercase text-amber-300 text-center">🎉 Твой дроп:</div>
             <div id="casePageDropsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             <div class="grid grid-cols-2 gap-2">
-              <button id="caseKeepAllBtn" type="button" class="py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black uppercase transition">
+              <button id="caseKeepAllBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-black uppercase transition">
                 🎒 В инвентарь
               </button>
               <button id="caseSellAllBtn" type="button" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase transition">
@@ -1522,7 +1569,7 @@
         <div class="text-xs text-slate-400 uppercase font-bold">Тебе выпал дроп:</div>
         <div id="caseResultName" class="text-lg font-black text-amber-300 mt-1"></div>
         <div class="grid grid-cols-2 gap-2.5 mt-3">
-          <button id="keepDropBtn" type="button" class="py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black transition">
+          <button id="keepDropBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-black transition">
             🎒 В инвентарь
           </button>
           <button id="sellDropBtn" type="button" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition">
@@ -1549,7 +1596,7 @@
         @Blox_fruitsfarm_balans
       </a>
       <div class="grid grid-cols-2 gap-2 mt-4">
-        <button id="copyAdminBtn" type="button" class="py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-extrabold transition">
+        <button id="copyAdminBtn" type="button" class="py-2 rounded-xl bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-extrabold transition">
           📋 Скопировать
         </button>
         <button id="closeSupportBtn" type="button" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">
@@ -1606,11 +1653,11 @@
         </div>
 
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" data-star-pack="10" class="star-pack-btn py-2 rounded-xl bg-white/5 hover:bg-purple-600/30 border border-white/10 text-center transition">
+          <button type="button" data-star-pack="10" class="star-pack-btn py-2 rounded-xl bg-white/5 hover:bg-sky-500/30 border border-white/10 text-center transition">
             <div class="text-xs font-black text-amber-300">10 ⭐</div>
             <div class="text-[10px] font-bold text-white">20 <span class="bff-coin"></span></div>
           </button>
-          <button type="button" data-star-pack="25" class="star-pack-btn py-2 rounded-xl bg-white/5 hover:bg-purple-600/30 border border-white/10 text-center transition">
+          <button type="button" data-star-pack="25" class="star-pack-btn py-2 rounded-xl bg-white/5 hover:bg-sky-500/30 border border-white/10 text-center transition">
             <div class="text-xs font-black text-amber-300">25 ⭐</div>
             <div class="text-[10px] font-bold text-white">50 <span class="bff-coin"></span></div>
           </button>
@@ -1618,15 +1665,15 @@
             <div class="text-xs font-black text-amber-300">50 ⭐</div>
             <div class="text-[10px] font-bold text-white">100 <span class="bff-coin"></span></div>
           </button>
-          <button type="button" data-star-pack="100" class="star-pack-btn py-2 rounded-xl bg-white/5 hover:bg-purple-600/30 border border-white/10 text-center transition">
+          <button type="button" data-star-pack="100" class="star-pack-btn py-2 rounded-xl bg-white/5 hover:bg-sky-500/30 border border-white/10 text-center transition">
             <div class="text-xs font-black text-amber-300">100 ⭐</div>
             <div class="text-[10px] font-bold text-white">200 <span class="bff-coin"></span></div>
           </button>
-          <button type="button" data-star-pack="250" class="star-pack-btn py-2 rounded-xl bg-white/5 hover:bg-purple-600/30 border border-white/10 text-center transition">
+          <button type="button" data-star-pack="250" class="star-pack-btn py-2 rounded-xl bg-white/5 hover:bg-sky-500/30 border border-white/10 text-center transition">
             <div class="text-xs font-black text-amber-300">250 ⭐</div>
             <div class="text-[10px] font-bold text-white">500 <span class="bff-coin"></span></div>
           </button>
-          <button type="button" data-star-pack="500" class="star-pack-btn py-2 rounded-xl bg-white/5 hover:bg-purple-600/30 border border-white/10 text-center transition">
+          <button type="button" data-star-pack="500" class="star-pack-btn py-2 rounded-xl bg-white/5 hover:bg-sky-500/30 border border-white/10 text-center transition">
             <div class="text-xs font-black text-amber-300">500 ⭐</div>
             <div class="text-[10px] font-bold text-white">1000 <span class="bff-coin"></span></div>
           </button>
@@ -1742,7 +1789,7 @@
         </div>
 
         <!-- Создать свой промокод -->
-        <div class="rounded-2xl p-3.5 bg-black/40 border border-purple-400/25 flex flex-col gap-2.5">
+        <div class="rounded-2xl p-3.5 bg-black/40 border border-sky-400/30 flex flex-col gap-2.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-black uppercase text-purple-200">✨ Создать свой промокод</span>
             <span id="newPromoLimitInfo" class="text-[10px] text-slate-400 font-bold">Лимит: 200</span>
@@ -1755,22 +1802,22 @@
 
           <div id="promoCoinsFields" class="flex flex-col gap-1.5">
             <label class="text-[10px] font-bold text-slate-400">Монет за активацию</label>
-            <input id="newPromoAmtInput" type="number" min="1" step="1" value="10" class="w-full px-3 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none focus:border-purple-400" />
+            <input id="newPromoAmtInput" type="number" min="1" step="1" value="10" class="w-full px-3 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none focus:border-orange-400" />
           </div>
 
           <div id="promoCaseFields" class="hidden flex-col gap-1.5">
             <label class="text-[10px] font-bold text-slate-400">Кейс за активацию</label>
-            <select id="newPromoCaseSelect" class="w-full px-3 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none focus:border-purple-400"></select>
+            <select id="newPromoCaseSelect" class="w-full px-3 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none focus:border-orange-400"></select>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[10px] font-bold text-slate-400 mb-1">Активаций</label>
-              <input id="newPromoUsesInput" type="number" min="1" max="200" value="10" class="w-full px-3 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none focus:border-purple-400" />
+              <input id="newPromoUsesInput" type="number" min="1" max="200" value="10" class="w-full px-3 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none focus:border-orange-400" />
             </div>
             <div>
               <label class="block text-[10px] font-bold text-slate-400 mb-1">Свой код (опц.)</label>
-              <input id="newPromoCodeInput" type="text" maxlength="16" placeholder="МОЙКОД" class="w-full px-3 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white placeholder-slate-500 uppercase outline-none focus:border-purple-400" />
+              <input id="newPromoCodeInput" type="text" maxlength="16" placeholder="МОЙКОД" class="w-full px-3 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white placeholder-slate-500 uppercase outline-none focus:border-orange-400" />
             </div>
           </div>
 
@@ -1822,27 +1869,41 @@
       <div class="rounded-2xl p-3.5 bg-black/45 border border-rose-500/35 flex flex-col gap-2">
         <div class="text-xs font-black uppercase text-rose-300">🎯 Обнулить игрока по @юзу</div>
         <div class="flex gap-2">
-          <input id="admResetUserInput" type="text" maxlength="36" placeholder="@username игрока..." class="flex-1 px-3 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none focus:border-rose-400" />
+          <input id="admResetUserInput" type="text" maxlength="36" placeholder="@username игрока..." class="flex-1 px-3 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none focus:border-rose-400" />
           <button id="admResetUserBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase shrink-0">🧨 Обнулить</button>
         </div>
       </div>
 
-      <!-- 0.6 Выдать монеты игроку по @юзу (через бота) -->
+      <!-- 0.6 Выдать монеты игроку по @юзу или Telegram ID -->
       <div class="rounded-2xl p-3.5 bg-black/45 border border-emerald-400/30 flex flex-col gap-2">
-        <div class="text-xs font-black uppercase text-emerald-300">💸 Выдать BFF игроку по @юзу</div>
+        <div class="text-xs font-black uppercase text-emerald-300">💸 Перевести / выдать BFF по @юзу или ID</div>
         <div class="flex gap-1.5">
-          <input id="admGiveUserNickInput" type="text" maxlength="36" placeholder="@username..." class="flex-1 px-2.5 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none" />
-          <input id="admGiveUserAmtInput" type="number" step="1" placeholder="BFF" class="w-24 px-2.5 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none" />
+          <input id="admGiveUserNickInput" type="text" maxlength="36" placeholder="@username или ID..." class="flex-1 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+          <input id="admGiveUserAmtInput" type="number" step="1" placeholder="BFF" class="w-24 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
           <button id="admGiveUserBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase shrink-0">Выдать</button>
+        </div>
+        <div class="text-[10px] text-slate-400">У кого нет @username — вводи просто цифровой Telegram ID (из Профиля).</div>
+      </div>
+
+      <!-- 0.65 Выдать бесплатные кейсы игроку (по @юзу, ID или себе) -->
+      <div class="rounded-2xl p-3.5 bg-black/45 border border-amber-400/35 flex flex-col gap-2">
+        <div class="text-xs font-black uppercase text-amber-300">🎁 Выдать кейсы игроку (по @юзу, ID или себе)</div>
+        <div class="grid grid-cols-12 gap-1.5">
+          <input id="admGiveCaseTargetInput" type="text" maxlength="36" placeholder="@юз / ID (пусто = себе)" class="col-span-8 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+          <input id="admGiveCaseQtyInput" type="number" min="1" max="20" value="1" placeholder="Шт" class="col-span-4 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white text-center outline-none" />
+        </div>
+        <div class="flex gap-1.5">
+          <select id="admGiveCaseSelect" class="flex-1 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none"></select>
+          <button id="admGiveCaseBtn" type="button" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black uppercase shrink-0">Выдать</button>
         </div>
       </div>
 
       <!-- 0.7 Рассылка всем игрокам в боте -->
-      <div class="rounded-2xl p-3.5 bg-black/45 border border-purple-400/30 flex flex-col gap-2">
+      <div class="rounded-2xl p-3.5 bg-black/45 border border-sky-400/35 flex flex-col gap-2">
         <div class="text-xs font-black uppercase text-purple-300">📣 Рассылка всем игрокам в боте</div>
         <div class="flex gap-2">
-          <input id="admBroadcastInput" type="text" maxlength="300" placeholder="Текст новости для всех..." class="flex-1 px-3 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none" />
-          <button id="admBroadcastBtn" type="button" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black uppercase shrink-0">Отправить</button>
+          <input id="admBroadcastInput" type="text" maxlength="300" placeholder="Текст новости для всех..." class="flex-1 px-3 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+          <button id="admBroadcastBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-black uppercase shrink-0">Отправить</button>
         </div>
       </div>
 
@@ -1856,17 +1917,17 @@
           <button id="admZeroBalBtn" type="button" class="py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 text-[11px] font-black text-rose-200">Обнулить</button>
         </div>
         <div class="flex gap-2">
-          <input id="admCustomCoinsInput" type="number" step="1" placeholder="Своя сумма BFF..." class="flex-1 px-3 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none" />
+          <input id="admCustomCoinsInput" type="number" step="1" placeholder="Своя сумма BFF..." class="flex-1 px-3 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
           <button id="admGiveCustomCoinsBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black uppercase">Выдать</button>
         </div>
       </div>
 
       <!-- 2. Выдача любого фрукта / перма / скина -->
-      <div class="rounded-2xl p-3.5 bg-black/45 border border-purple-400/25 flex flex-col gap-2">
+      <div class="rounded-2xl p-3.5 bg-black/45 border border-sky-400/30 flex flex-col gap-2">
         <div class="text-xs font-black uppercase text-purple-300">🍏 Выдать любой фрукт / Перм / Скин</div>
         <div class="flex gap-2">
-          <select id="admFruitSelect" class="flex-1 px-3 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none"></select>
-          <button id="admGiveFruitBtn" type="button" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black uppercase shrink-0">Выдать</button>
+          <select id="admFruitSelect" class="flex-1 px-3 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none"></select>
+          <button id="admGiveFruitBtn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-black uppercase shrink-0">Выдать</button>
         </div>
       </div>
 
@@ -1874,9 +1935,9 @@
       <div class="rounded-2xl p-3.5 bg-black/45 border border-sky-400/25 flex flex-col gap-2">
         <div class="text-xs font-black uppercase text-sky-300">🎟 Бесплатный админ-промокод</div>
         <div class="grid grid-cols-3 gap-2">
-          <input id="admPromoCodeInput" type="text" maxlength="18" placeholder="КОД (напр. VIP)" class="px-2.5 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white uppercase outline-none" />
-          <input id="admPromoAmtInput" type="number" min="1" value="500" placeholder="Монет" class="px-2.5 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none" />
-          <input id="admPromoUsesInput" type="number" min="1" value="20" placeholder="Акт." class="px-2.5 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none" />
+          <input id="admPromoCodeInput" type="text" maxlength="18" placeholder="КОД (напр. VIP)" class="px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white uppercase outline-none" />
+          <input id="admPromoAmtInput" type="number" min="1" value="500" placeholder="Монет" class="px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+          <input id="admPromoUsesInput" type="number" min="1" value="20" placeholder="Акт." class="px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
         </div>
         <button id="admCreateFreePromoBtn" type="button" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black uppercase">✨ Создать промокод бесплатно</button>
         <div class="pt-1 border-t border-white/10">
@@ -1889,6 +1950,7 @@
       <div class="rounded-2xl p-3.5 bg-black/45 border border-white/10 flex flex-col gap-2">
         <div class="text-xs font-black uppercase text-slate-200">⚡ Быстрые действия</div>
         <div class="grid grid-cols-2 gap-2">
+          <button id="admPrivacyModeBtn" type="button" class="col-span-2 py-2.5 rounded-xl bg-[#102340] hover:bg-indigo-600/80 border border-indigo-400/40 text-xs font-black text-indigo-200 transition">🕵️ Режим приватности: ВЫКЛ</button>
           <button id="admDiscoModeBtn" type="button" class="py-2 rounded-xl bg-gradient-to-r from-fuchsia-600/80 to-cyan-500/80 hover:brightness-110 text-xs font-black text-white">🕺 Режим Дискотеки</button>
           <button id="admCycleEventBtn" type="button" class="py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/35 text-xs font-bold text-cyan-200">💎 Сменить ивент клика</button>
           <button id="admAddRefsBtn" type="button" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white">👥 +5 рефералов</button>
@@ -1896,10 +1958,22 @@
           <button id="admFullEnergyBtn" type="button" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white">⚡ Энергия 100/100</button>
           <button id="admClearLiveBtn" type="button" class="py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-xs font-bold text-rose-200">🧹 Очистить LIVE</button>
         </div>
+        <div class="pt-2 border-t border-white/10 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-black uppercase text-fuchsia-300">🤡 Мемные режимы (у всех в реальном времени)</span>
+            <button id="admMemeOffBtn" type="button" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-black text-slate-200">🧼 Выкл</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-adm-meme="upside" class="py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-xs font-black text-amber-200 transition">🙃 Перевёртыш</button>
+            <button type="button" data-adm-meme="matrix" class="py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-xs font-black text-emerald-200 transition">📺 Матрица</button>
+            <button type="button" data-adm-meme="quake" class="py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 text-xs font-black text-rose-200 transition">🌋 Quake-тряска</button>
+            <button type="button" data-adm-meme="rockets" class="py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-xs font-black text-sky-200 transition">🚀 Дождь Рокетов</button>
+          </div>
+        </div>
         <div class="pt-1.5 border-t border-white/10 flex flex-col gap-1.5">
           <div class="text-[10px] font-black uppercase text-rose-300">🔐 Глобальное обнуление всех (по паролю)</div>
           <div class="flex gap-2">
-            <input id="admResetAllPassInput" type="password" maxlength="20" placeholder="Введи пароль..." class="flex-1 px-3 py-2 rounded-xl bg-[#0d0b16] border border-rose-500/35 text-xs font-bold text-white outline-none focus:border-rose-400" />
+            <input id="admResetAllPassInput" type="password" maxlength="20" placeholder="Введи пароль..." class="flex-1 px-3 py-2 rounded-xl bg-[#071324] border border-rose-500/35 text-xs font-bold text-white outline-none focus:border-rose-400" />
             <button id="admResetAllStatsBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 border border-rose-300/40 text-xs font-black uppercase text-white shadow-lg shrink-0">🧨 Сбросить всех</button>
           </div>
         </div>
@@ -2380,6 +2454,50 @@
       return localId;
     }
 
+    function isAdminPrivacyOn() {
+      return !!(isAdminUser() && state && state.adminPrivacy);
+    }
+
+    function applyAdminPrivacyUI() {
+      const priv = isAdminPrivacyOn();
+      const btn = document.getElementById('admPrivacyModeBtn');
+      if (btn) {
+        btn.textContent = priv ? '🕵️ Режим приватности: ВКЛ (Инкогнито)' : '🕵️ Режим приватности: ВЫКЛ';
+        btn.className = priv
+          ? 'col-span-2 py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/60 text-xs font-black text-emerald-200 transition shadow-[0_0_16px_rgba(16,185,129,0.25)]'
+          : 'col-span-2 py-2.5 rounded-xl bg-[#102340] hover:bg-indigo-600/80 border border-indigo-400/40 text-xs font-black text-indigo-200 transition';
+      }
+      const hUser = document.getElementById('headerUsername');
+      const hAv = document.getElementById('headerAvatar');
+      const pName = document.getElementById('profileName');
+      const pHandle = document.getElementById('profileHandle');
+      const pId = document.getElementById('profileTgId');
+      const pAv = document.getElementById('profileAvatar');
+      const tgU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+
+      if (priv) {
+        if (hUser) hUser.textContent = 'Игрок';
+        if (hAv) hAv.innerHTML = '<span class="text-xs">🕵️</span>';
+        if (pName) pName.textContent = 'Скрытый игрок';
+        if (pHandle) pHandle.textContent = '@hidden';
+        if (pId) pId.textContent = 'ID: Скрыт';
+        if (pAv) pAv.innerHTML = '<span class="text-3xl">🕵️</span>';
+      } else if (tgU) {
+        const realUname = tgU.username ? ('@' + tgU.username) : (tgU.first_name || '@Farmer');
+        if (hUser) hUser.textContent = realUname;
+        if (pName) pName.textContent = tgU.first_name || 'Игрок';
+        if (pHandle) pHandle.textContent = tgU.username ? ('@' + tgU.username) : '@Farmer';
+        if (pId) pId.textContent = tgU.id ? `ID: ${tgU.id}` : 'ID: локальный';
+        if (tgU.photo_url) {
+          if (hAv) hAv.innerHTML = `<img src="${tgU.photo_url}" class="w-full h-full object-cover" />`;
+          if (pAv) pAv.innerHTML = `<img src="${tgU.photo_url}" class="w-full h-full object-cover" />`;
+        } else {
+          if (hAv) hAv.textContent = userInitials || 'BF';
+          if (pAv) pAv.textContent = userInitials || 'BF';
+        }
+      }
+    }
+
     function getMyNumericTgId() {
       const id = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || '';
       if (id) return String(id);
@@ -2407,6 +2525,36 @@
       }
     }
 
+    let currentGlobalMemeMode = 'none';
+    function applyGlobalMemeMode(mode) {
+      const m = ['upside', 'matrix', 'quake', 'rockets'].includes(mode) ? mode : 'none';
+      if (m === currentGlobalMemeMode) return;
+      currentGlobalMemeMode = m;
+      document.body.classList.remove('meme-upside', 'meme-matrix', 'meme-quake');
+      document.querySelectorAll('.meme-rocket-drop').forEach(el => el.remove());
+
+      if (m === 'upside') document.body.classList.add('meme-upside');
+      else if (m === 'matrix') document.body.classList.add('meme-matrix');
+      else if (m === 'quake') document.body.classList.add('meme-quake');
+      else if (m === 'rockets') {
+        for (let i = 0; i < 16; i++) {
+          const r = document.createElement('div');
+          r.className = 'meme-rocket-drop';
+          r.textContent = '🚀';
+          r.style.left = `${(i * 6.4 + Math.random() * 4) % 98}vw`;
+          r.style.animationDuration = `${2.4 + Math.random() * 2.8}s`;
+          r.style.animationDelay = `${Math.random() * 2.5}s`;
+          document.body.appendChild(r);
+        }
+      }
+
+      document.querySelectorAll('[data-adm-meme]').forEach(btn => {
+        const active = btn.dataset.admMeme === m;
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-white', active);
+      });
+    }
+
     function performFullLocalWipe(newGlobalEpoch = 0, newUserEpoch = 0, silent = false) {
       const keepSound = state.soundOn;
       const keepBot = state.botUsername || '';
@@ -2425,6 +2573,8 @@
         lastGlobalResetEpoch: keepG,
         lastUserResetEpoch: keepU,
         verifiedReferrals: 0,
+        adminPrivacy: false,
+        giftedCases: {},
         usedReferralCases: 0,
         lastNickCaseAt: 0,
         subChannelClicked: false,
@@ -2463,7 +2613,7 @@
 
     let clickSyncTimer = null;
     function scheduleCloudClickSync() {
-      if (!getCloudBase()) return;
+      if (!getCloudBase() || isAdminPrivacyOn()) return;
       if (clickSyncTimer) clearTimeout(clickSyncTimer);
       clickSyncTimer = setTimeout(() => {
         const myName = (document.getElementById('headerUsername') && document.getElementById('headerUsername').textContent) || '@Farmer';
@@ -2479,7 +2629,7 @@
       if (!getCloudBase()) return;
       const key = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
       cloudReq(`live_drops/${key}`, 'PUT', {
-        player: String(player || 'Игрок').slice(0, 24),
+        player: isAdminPrivacyOn() ? 'Аноним' : String(player || 'Игрок').slice(0, 24),
         fruitId: String(fruitId || 'rocket').slice(0, 32),
         caseName: String(caseName || 'Кейс').slice(0, 28),
         ts: Date.now()
@@ -2611,14 +2761,44 @@
             const dBtn = document.getElementById('admDiscoModeBtn');
             if (dBtn) dBtn.textContent = gData.disco ? '🕺 Дискотека: ВКЛ (у всех)' : '🕺 Режим Дискотеки';
           }
+          if (typeof gData.memeMode === 'string') {
+            applyGlobalMemeMode(gData.memeMode);
+          }
         }
 
-        // 2a. Real-time Referral count & UID-based coin grants from Firebase!
+        const applyGiftedCaseGrants = (obj, prefix) => {
+          if (!obj || typeof obj !== 'object') return;
+          if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
+          if (!state.giftedCases || typeof state.giftedCases !== 'object') state.giftedCases = {};
+          let receivedNames = [];
+          Object.entries(obj).forEach(([gid, g]) => {
+            const key = `${prefix}_${gid}`;
+            if (!g || state.appliedGrantIds.includes(key)) return;
+            const cid = String(g.caseId || '');
+            const qty = Math.max(1, Math.min(50, parseInt(g.qty || '1', 10) || 1));
+            const cObj = CASES.find(c => c.id === cid);
+            if (cObj) {
+              state.giftedCases[cid] = (state.giftedCases[cid] || 0) + qty;
+              state.appliedGrantIds.push(key);
+              receivedNames.push(`${cObj.name} ×${qty}`);
+            }
+          });
+          if (receivedNames.length) {
+            saveState();
+            renderHomeCases();
+            if (activeCaseObj) updateCaseSpinButton();
+            launchConfetti(32);
+            showToast(`🎁 Тебе выдали бесплатные кейсы: ${receivedNames.join(', ')}!`);
+          }
+        };
+
+        // 2a. Real-time Referral count, UID-based coin grants & UID-based case grants from Firebase!
         const myTgId = getMyNumericTgId();
         if (myTgId) {
-          const [refsObj, uidGrantsObj] = await Promise.all([
+          const [refsObj, uidGrantsObj, uidCaseGrantsObj] = await Promise.all([
             cloudReq(`referrals/${myTgId}`, 'GET'),
-            cloudReq(`user_grants_uid/${myTgId}`, 'GET')
+            cloudReq(`user_grants_uid/${myTgId}`, 'GET'),
+            cloudReq(`user_case_grants_uid/${myTgId}`, 'GET')
           ]);
           if (refsObj && typeof refsObj === 'object') {
             const cloudRefCount = Object.keys(refsObj).length;
@@ -2632,7 +2812,7 @@
             }
           }
           if (uidGrantsObj && typeof uidGrantsObj === 'object') {
-            let addedUid = 0;
+            let addedRef = 0, addedAdm = 0;
             if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
             Object.entries(uidGrantsObj).forEach(([gid, g]) => {
               const key = `uid_${gid}`;
@@ -2641,25 +2821,30 @@
               if (amt !== 0 && !isNaN(amt)) {
                 state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + amt * 10) * 1000) / 1000);
                 state.appliedGrantIds.push(key);
-                addedUid += amt;
+                if (g.reason === 'referral') addedRef += amt;
+                else addedAdm += amt;
               }
             });
-            if (addedUid !== 0) {
+            if (addedRef !== 0 || addedAdm !== 0) {
               saveState();
               renderGlobalHeader();
               renderProfile();
-              showToast(`🎉 За приглашённого друга начислено +${addedUid} BFF!`);
+              if (addedRef !== 0) showToast(`🎉 За приглашённого друга начислено +${addedRef} BFF!`);
+              if (addedAdm !== 0) showToast(`💰 Тебе начислено ${addedAdm > 0 ? '+' : ''}${addedAdm} BFF!`);
             }
           }
+          applyGiftedCaseGrants(uidCaseGrantsObj, 'ucase');
         }
 
-        // 2b. Per-user reset & coin grants by @username
+        // 2b. Per-user reset, coin grants & case grants by @username
         const myUname = getMyCleanUsername();
         if (myUname) {
-          const [uEpochRaw, grantsObj] = await Promise.all([
+          const [uEpochRaw, grantsObj, uCaseGrantsObj] = await Promise.all([
             cloudReq(`user_resets/${myUname}`, 'GET'),
-            cloudReq(`user_grants/${myUname}`, 'GET')
+            cloudReq(`user_grants/${myUname}`, 'GET'),
+            cloudReq(`user_case_grants/${myUname}`, 'GET')
           ]);
+          applyGiftedCaseGrants(uCaseGrantsObj, 'ncase');
           const uEpoch = Number(uEpochRaw || 0);
           if (uEpoch > (state.lastUserResetEpoch || 0)) {
             performFullLocalWipe(0, uEpoch, false);
@@ -3335,7 +3520,7 @@
           <button
             type="button"
             data-open-case="${c.id}"
-            class="case-card text-left rounded-2xl p-3.5 bg-gradient-to-b from-[#1a1728] to-[#12101c] border ${cardGlow} hover:border-purple-400/70 flex flex-col justify-between gap-2 relative overflow-hidden group transition"
+            class="case-card text-left rounded-2xl p-3.5 bg-gradient-to-b from-[#1a1728] to-[#081326] border ${cardGlow} hover:border-purple-400/70 flex flex-col justify-between gap-2 relative overflow-hidden group transition"
           >
             <div class="flex items-start justify-between gap-1 min-h-[30px]">
               <div class="text-xs sm:text-[13px] font-black uppercase text-white tracking-tight leading-tight text-center w-full">
@@ -3398,10 +3583,11 @@
         btn.textContent = 'Крутим рулетку...';
         return;
       }
-      if (activeCaseObj.isFree) {
+      const giftedCnt = (state.giftedCases && state.giftedCases[activeCaseObj.id]) ? state.giftedCases[activeCaseObj.id] : 0;
+      if (activeCaseObj.isFree || giftedCnt > 0) {
         btn.disabled = false;
-        btn.className = 'neon-btn w-full py-3.5 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider text-white';
-        btn.textContent = 'Открыть бесплатно!';
+        btn.className = 'w-full py-3.5 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.4)] transition';
+        btn.textContent = giftedCnt > 0 ? `🎁 ОТКРЫТЬ БЕСПЛАТНО (выдано: ${giftedCnt} шт.)` : 'Открыть бесплатно!';
         return;
       }
       if (state.balanceTenths < totalCost) {
@@ -3551,9 +3737,16 @@
 
     function runCaseSpin() {
       if (!activeCaseObj || isSpinning) return;
-      const count = activeCaseObj.isFree ? 1 : caseMultiplier;
-      const totalCost = activeCaseObj.isFree ? 0 : activeCaseObj.priceTenths * count;
-      if (!activeCaseObj.isFree) {
+      const giftedCnt = (state.giftedCases && state.giftedCases[activeCaseObj.id]) ? state.giftedCases[activeCaseObj.id] : 0;
+      const usingGift = !activeCaseObj.isFree && giftedCnt > 0;
+      const count = (activeCaseObj.isFree || usingGift) ? 1 : caseMultiplier;
+      const totalCost = (activeCaseObj.isFree || usingGift) ? 0 : activeCaseObj.priceTenths * count;
+      if (usingGift) {
+        state.giftedCases[activeCaseObj.id] = Math.max(0, giftedCnt - 1);
+        if (state.giftedCases[activeCaseObj.id] === 0) delete state.giftedCases[activeCaseObj.id];
+        saveState();
+        renderHomeCases();
+      } else if (!activeCaseObj.isFree) {
         if (!spendCoins(totalCost)) {
           showToast('⚠️ Недостаточно монет!');
           updateCaseSpinButton();
@@ -3870,7 +4063,7 @@
 
       if (myRank > 3) {
         htmlRows += `
-          <div class="rounded-2xl p-2.5 border border-purple-400/30 bg-purple-500/10 flex items-center justify-between text-xs mt-1">
+          <div class="rounded-2xl p-2.5 border border-sky-400/35 bg-purple-500/10 flex items-center justify-between text-xs mt-1">
             <span class="font-bold text-purple-200">#${myRank} ${myName} (Ты)</span>
             <span class="font-black text-white tabular-nums">${(state.totalClicks || 0).toLocaleString('ru-RU')} кликов</span>
           </div>
@@ -3963,7 +4156,7 @@
             type="button"
             data-buy-fruit="${f.id}"
             ${state.balanceTenths < f.priceTenths ? 'disabled' : ''}
-            class="w-full py-2 rounded-xl bg-[#242136] hover:bg-purple-600 text-white text-xs font-extrabold border border-white/10 transition disabled:opacity-35"
+            class="w-full py-2 rounded-xl bg-[#242136] hover:bg-sky-500 text-white text-xs font-extrabold border border-white/10 transition disabled:opacity-35"
           >
             Купить • ${fmt(f.priceTenths)} <span class="bff-coin"></span>
           </button>
@@ -4421,7 +4614,7 @@
       const filteredCases = q ? CASES.filter(c => c.name.toLowerCase().includes(q)) : CASES;
 
       root.innerHTML = `
-        <div class="w-full max-w-2xl max-h-[90vh] rounded-3xl bg-[#141220] border border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden">
+        <div class="w-full max-w-2xl max-h-[90vh] rounded-3xl bg-[#0b182d] border border-white/10 shadow-[0_24px_80px_rgba(0,0,0,0.85)] flex flex-col overflow-hidden">
           <!-- Modal Header -->
           <div class="flex items-center justify-between px-5 py-4 border-b border-white/10">
             <h3 class="text-base font-black text-white">Создать батл</h3>
@@ -4435,7 +4628,7 @@
               <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">Игроков</div>
               <div class="grid grid-cols-4 gap-2">
                 ${[2, 3, 4, 5].map(n => `
-                  <button type="button" data-cb-players="${n}" class="py-2.5 rounded-xl border text-center transition ${d.players === n ? 'bg-purple-600/25 border-purple-400 text-white' : 'bg-[#1c1a2a] border-white/5 text-slate-300 hover:border-white/20'}">
+                  <button type="button" data-cb-players="${n}" class="py-2.5 rounded-xl border text-center transition ${d.players === n ? 'bg-purple-600/25 border-purple-400 text-white' : 'bg-[#112340] border-white/5 text-slate-300 hover:border-white/20'}">
                     <div class="text-sm font-black leading-none">${n}</div>
                     <div class="text-[10px] mt-1 tracking-widest ${d.players === n ? 'text-purple-300' : 'text-slate-500'}">${'•'.repeat(n)}</div>
                   </button>
@@ -4447,11 +4640,11 @@
             <div>
               <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">Режим</div>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-cb-mode="normal" class="p-3 rounded-xl border text-left transition ${!d.reverse ? 'bg-purple-600/20 border-purple-400 text-white' : 'bg-[#1c1a2a] border-white/5 text-slate-300'}">
+                <button type="button" data-cb-mode="normal" class="p-3 rounded-xl border text-left transition ${!d.reverse ? 'bg-purple-600/20 border-purple-400 text-white' : 'bg-[#112340] border-white/5 text-slate-300'}">
                   <div class="text-xs font-black">Обычный</div>
                   <div class="text-[10px] text-slate-400 mt-0.5">Побеждает большая сумма</div>
                 </button>
-                <button type="button" data-cb-mode="reverse" class="p-3 rounded-xl border text-left transition ${d.reverse ? 'bg-purple-600/20 border-purple-400 text-white' : 'bg-[#1c1a2a] border-white/5 text-slate-300'}">
+                <button type="button" data-cb-mode="reverse" class="p-3 rounded-xl border text-left transition ${d.reverse ? 'bg-purple-600/20 border-purple-400 text-white' : 'bg-[#112340] border-white/5 text-slate-300'}">
                   <div class="text-xs font-black">Обратный</div>
                   <div class="text-[10px] text-slate-400 mt-0.5">Побеждает меньшая сумма</div>
                 </button>
@@ -4462,11 +4655,11 @@
             <div>
               <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">Соперники</div>
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" data-cb-bots="0" class="p-3 rounded-xl border text-left transition ${!d.allowBots ? 'bg-emerald-600/20 border-emerald-400 text-white' : 'bg-[#1c1a2a] border-white/5 text-slate-300'}">
+                <button type="button" data-cb-bots="0" class="p-3 rounded-xl border text-left transition ${!d.allowBots ? 'bg-emerald-600/20 border-emerald-400 text-white' : 'bg-[#112340] border-white/5 text-slate-300'}">
                   <div class="text-xs font-black">👥 Только люди</div>
                   <div class="text-[10px] text-slate-400 mt-0.5">Без ботов • вход по коду/в списке</div>
                 </button>
-                <button type="button" data-cb-bots="1" class="p-3 rounded-xl border text-left transition ${d.allowBots ? 'bg-amber-500/20 border-amber-400 text-white' : 'bg-[#1c1a2a] border-white/5 text-slate-300'}">
+                <button type="button" data-cb-bots="1" class="p-3 rounded-xl border text-left transition ${d.allowBots ? 'bg-amber-500/20 border-amber-400 text-white' : 'bg-[#112340] border-white/5 text-slate-300'}">
                   <div class="text-xs font-black">🤖 С ботами</div>
                   <div class="text-[10px] text-slate-400 mt-0.5">Быстрый старт сразу с ботами</div>
                 </button>
@@ -4474,7 +4667,7 @@
             </div>
 
             <!-- ЗАКРЫТЫЙ БАТЛ -->
-            <button id="cbPrivateToggle" type="button" class="w-full p-3 rounded-xl bg-[#1c1a2a] border border-white/5 flex items-center gap-3 text-left">
+            <button id="cbPrivateToggle" type="button" class="w-full p-3 rounded-xl bg-[#112340] border border-white/5 flex items-center gap-3 text-left">
               <div class="w-10 h-5 rounded-full p-0.5 transition ${d.isPrivate ? 'bg-purple-500' : 'bg-white/15'} flex items-center">
                 <div class="w-4 h-4 rounded-full bg-white transition-transform ${d.isPrivate ? 'translate-x-5' : 'translate-x-0'}"></div>
               </div>
@@ -4488,15 +4681,15 @@
             <div>
               <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">⚡ Быстрый набор кейсов (1 клик)</div>
               <div class="grid grid-cols-3 gap-2">
-                <button type="button" data-cb-preset="start" class="p-2.5 rounded-xl bg-[#1c1a2a] hover:bg-purple-600/25 border border-white/10 hover:border-purple-400 text-left transition">
+                <button type="button" data-cb-preset="start" class="p-2.5 rounded-xl bg-[#112340] hover:bg-sky-500/25 border border-white/10 hover:border-purple-400 text-left transition">
                   <div class="text-[11px] font-black text-white">🔥 Старт-батл</div>
                   <div class="text-[10px] text-slate-400 mt-0.5">3 кейса • 30 BFF</div>
                 </button>
-                <button type="button" data-cb-preset="magnet" class="p-2.5 rounded-xl bg-[#1c1a2a] hover:bg-sky-500/20 border border-white/10 hover:border-sky-400 text-left transition">
+                <button type="button" data-cb-preset="magnet" class="p-2.5 rounded-xl bg-[#112340] hover:bg-sky-500/20 border border-white/10 hover:border-sky-400 text-left transition">
                   <div class="text-[11px] font-black text-white">🧲 Магнит-батл</div>
                   <div class="text-[10px] text-slate-400 mt-0.5">3 кейса • 300 BFF</div>
                 </button>
-                <button type="button" data-cb-preset="fifty" class="p-2.5 rounded-xl bg-[#1c1a2a] hover:bg-amber-500/20 border border-white/10 hover:border-amber-400 text-left transition">
+                <button type="button" data-cb-preset="fifty" class="p-2.5 rounded-xl bg-[#112340] hover:bg-amber-500/20 border border-white/10 hover:border-amber-400 text-left transition">
                   <div class="text-[11px] font-black text-white">⚖️ 50/50 батл</div>
                   <div class="text-[10px] text-slate-400 mt-0.5">2 кейса • 350 BFF</div>
                 </button>
@@ -4522,7 +4715,7 @@
             <!-- ДОБАВИТЬ КЕЙС -->
             <div>
               <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">Добавить кейс</div>
-              <input id="cbSearchInput" type="text" value="${d.search}" placeholder="Поиск кейса" class="w-full px-3.5 py-2.5 rounded-xl bg-[#100e1a] border border-white/10 text-xs text-white placeholder:text-slate-500 mb-3 outline-none focus:border-purple-400" />
+              <input id="cbSearchInput" type="text" value="${d.search}" placeholder="Поиск кейса" class="w-full px-3.5 py-2.5 rounded-xl bg-[#100e1a] border border-white/10 text-xs text-white placeholder:text-slate-500 mb-3 outline-none focus:border-orange-400" />
               <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
                 ${filteredCases.map(c => `
                   <button type="button" data-cb-add="${c.id}" class="case-card group rounded-2xl p-2 bg-[#1b1829] hover:bg-[#231f36] border border-white/5 hover:border-purple-400/50 flex flex-col items-center text-center gap-1 transition">
@@ -4538,7 +4731,7 @@
           <!-- Sticky Footer -->
           <div class="px-5 py-3.5 border-t border-white/10 bg-[#110f1b] flex items-center justify-between gap-3">
             <div class="text-xs font-bold text-slate-300">Вход: <span class="text-white font-black text-sm tabular-nums"><span class="bff-coin"></span> ${fmt(entryTenths)}</span></div>
-            <button id="cbSubmitBtn" type="button" ${selectedCases.length === 0 ? 'disabled' : ''} class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition ${selectedCases.length > 0 ? 'bg-purple-600 hover:bg-purple-500 text-white shadow-lg' : 'bg-white/10 text-slate-500 cursor-not-allowed'}">
+            <button id="cbSubmitBtn" type="button" ${selectedCases.length === 0 ? 'disabled' : ''} class="px-6 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition ${selectedCases.length > 0 ? 'bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white shadow-lg' : 'bg-white/10 text-slate-500 cursor-not-allowed'}">
               Создать
             </button>
           </div>
@@ -4740,10 +4933,10 @@
             const isWin = isRunningOrDone && activeBattleView.revealed && activeBattleView.winnerIdx === idx;
             const isEmpty = !p;
 
-            let borderCls = 'border-white/10 bg-[#12101c]/95';
-            if (isWin) borderCls = 'border-emerald-400 bg-gradient-to-b from-emerald-950/45 to-[#11101b] shadow-[0_0_28px_rgba(52,211,153,0.3)]';
-            else if (p && p.isMe) borderCls = 'border-purple-500/85 bg-gradient-to-b from-purple-950/35 to-[#11101b] shadow-[0_0_24px_rgba(168,85,247,0.22)]';
-            else if (p && p.isBot) borderCls = 'border-cyan-400/45 bg-gradient-to-b from-cyan-950/25 to-[#11101b]';
+            let borderCls = 'border-white/10 bg-[#081326]/95';
+            if (isWin) borderCls = 'border-emerald-400 bg-gradient-to-b from-emerald-950/45 to-[#081326] shadow-[0_0_28px_rgba(52,211,153,0.3)]';
+            else if (p && p.isMe) borderCls = 'border-orange-400/85 bg-gradient-to-b from-purple-950/35 to-[#081326] shadow-[0_0_24px_rgba(168,85,247,0.22)]';
+            else if (p && p.isBot) borderCls = 'border-cyan-400/45 bg-gradient-to-b from-cyan-950/25 to-[#081326]';
 
             const avHtml = isEmpty
               ? '<span class="text-base font-black text-slate-400">?</span>'
@@ -4843,7 +5036,7 @@
 
               ${!isRunningOrDone ? `
                 <!-- Blurred Battle Code Banner (1795930767585.png) -->
-                <div class="rounded-2xl px-4 py-3.5 bg-[#191628]/95 border border-dashed border-purple-400/35 flex flex-wrap items-center justify-center gap-3 shadow-lg">
+                <div class="rounded-2xl px-4 py-3.5 bg-[#0f203b]/95 border border-dashed border-purple-400/35 flex flex-wrap items-center justify-center gap-3 shadow-lg">
                   <span class="text-[11px] font-black uppercase tracking-wider text-slate-400">КОД БАТЛА</span>
                   <button id="toggleLobbyCodeBtn" type="button" class="px-3 py-1 rounded-xl bg-black/45 border border-white/10 text-sm font-black tracking-widest text-white transition ${lobbyCodeRevealed ? '' : 'blur-[5px] hover:blur-[2px]'} select-all">
                     ${roomObj.code}
@@ -4851,17 +5044,17 @@
                   <button id="toggleLobbyCodeHintBtn" type="button" class="text-[11px] font-semibold text-slate-400 hover:text-purple-300 transition">
                     ${lobbyCodeRevealed ? 'скрыть' : 'нажми, чтобы показать'}
                   </button>
-                  <button id="lobbyCopyCodeBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#252236] hover:bg-purple-600 border border-white/10 text-xs font-extrabold text-white transition">
+                  <button id="lobbyCopyCodeBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-[#142a4a] hover:bg-sky-500 border border-white/10 text-xs font-extrabold text-white transition">
                     Скопировать
                   </button>
                 </div>
 
                 <!-- 3 Centered Action Buttons (hidden for spectators) -->
                 <div class="${isSpectating ? 'hidden' : 'flex'} flex-wrap items-center justify-center gap-2">
-                  <button id="lobbyInviteFriendBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#242133] hover:bg-purple-600 border border-white/10 text-xs font-extrabold text-white transition shadow">
+                  <button id="lobbyInviteFriendBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#132847] hover:bg-sky-500 border border-white/10 text-xs font-extrabold text-white transition shadow">
                     Пригласить друга
                   </button>
-                  <button id="lobbyAddBotBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#242133] hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/30 text-xs font-extrabold text-white transition shadow">
+                  <button id="lobbyAddBotBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#132847] hover:bg-cyan-500 hover:text-slate-950 border border-cyan-400/30 text-xs font-extrabold text-white transition shadow">
                     + Позвать бота
                   </button>
                   ${(roomObj.maxPlayers - roomObj.playersList.length) >= 2 ? `
@@ -4880,12 +5073,12 @@
                   `}
                 </div>
               ` : `
-                <div class="rounded-2xl py-2.5 px-4 bg-black/45 border border-purple-400/30 text-center text-xs sm:text-sm font-black ${activeBattleView.resultCls}">
+                <div class="rounded-2xl py-2.5 px-4 bg-black/45 border border-sky-400/35 text-center text-xs sm:text-sm font-black ${activeBattleView.resultCls}">
                   ${activeBattleView.resultText}
                 </div>
                 ${activeBattleView.revealed ? `
                   <div class="flex items-center justify-center gap-2">
-                    <button id="battleAgainBtn" type="button" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black shadow-lg transition">
+                    <button id="battleAgainBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-black shadow-lg transition">
                       ⚔️ Создать новый батл
                     </button>
                     <button id="closeBattleLiveBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-xs font-bold transition">
@@ -4971,22 +5164,22 @@
                   <span class="text-sm sm:text-base font-black text-white">⚔️ Кейс-батлы</span>
                   <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-extrabold text-emerald-300">Только реальные игры</span>
                 </div>
-                <button id="openCreateBattleBtn" type="button" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-black shadow-lg transition">
+                <button id="openCreateBattleBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-black shadow-lg transition">
                   + Создать батл
                 </button>
               </div>
 
               <!-- Join by Friend Code -->
               <div class="flex gap-2">
-                <input id="joinBattleCodeInput" type="text" placeholder="Код от друга, например BF-2N-..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#151420] border border-white/10 text-xs font-bold text-white placeholder:text-slate-500 uppercase outline-none focus:border-purple-400" />
-                <button id="joinBattleCodeBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-purple-600 text-white text-xs font-black transition">Войти</button>
+                <input id="joinBattleCodeInput" type="text" placeholder="Код от друга, например BF-2N-..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0a1629] border border-white/10 text-xs font-bold text-white placeholder:text-slate-500 uppercase outline-none focus:border-orange-400" />
+                <button id="joinBattleCodeBtn" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-sky-500 text-white text-xs font-black transition">Войти</button>
               </div>
 
               <!-- ОЖИДАЮТ ИГРОКОВ -->
               <div>
                 <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2">Ожидают игроков (${waitingBattles.length})</div>
                 ${waitingBattles.length === 0 ? `
-                  <div class="rounded-2xl p-6 bg-[#151420]/70 border border-dashed border-white/10 text-center text-xs text-slate-400">
+                  <div class="rounded-2xl p-6 bg-[#0a1629]/70 border border-dashed border-white/10 text-center text-xs text-slate-400">
                     Активных комнат пока нет. Нажми <b class="text-purple-300">«+ Создать батл»</b> — откроется лобби, где можно позвать друга или добавить бота.
                   </div>
                 ` : `
@@ -4994,10 +5187,10 @@
                     ${waitingBattles.map(r => {
                       const creator = (r.playersList && r.playersList[0] && r.playersList[0].name) ? r.playersList[0].name : 'Игрок';
                       return `
-                      <div class="rounded-2xl p-4 bg-gradient-to-b from-[#1d1730] to-[#12101c] border border-purple-400/30 shadow-xl flex flex-col gap-3 relative overflow-hidden">
+                      <div class="rounded-2xl p-4 bg-gradient-to-b from-[#0e2240] to-[#081326] border border-sky-400/35 shadow-xl flex flex-col gap-3 relative overflow-hidden">
                         <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
                           <div class="flex items-center gap-2 min-w-0">
-                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-purple-500 to-fuchsia-500 flex items-center justify-center text-xs font-black text-white shadow">⚔️</div>
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-sky-500 to-orange-500 flex items-center justify-center text-xs font-black text-white shadow">⚔️</div>
                             <div class="min-w-0">
                               <div class="text-[9px] uppercase font-bold text-slate-400">Создатель лобби</div>
                               <div class="text-xs font-black text-white truncate">👤 ${creator}</div>
@@ -5010,7 +5203,7 @@
                         </div>
 
                         <div class="flex items-center gap-1.5 flex-wrap text-[10px]">
-                          <span class="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/30 text-purple-200 font-black">👥 ${r.playersList.length}/${r.maxPlayers}</span>
+                          <span class="px-2 py-0.5 rounded-full bg-purple-500/20 border border-sky-400/35 text-purple-200 font-black">👥 ${r.playersList.length}/${r.maxPlayers}</span>
                           <span class="px-2 py-0.5 rounded-full bg-white/5 text-slate-200 font-bold">📦 ${r.caseIds.length} кейс.</span>
                           ${r.reverse ? '<span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 font-bold">🔄 Обратный</span>' : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 font-bold">🔥 Обычный</span>'}
                           ${r.isPrivate ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200 font-bold">🔒</span>' : ''}
@@ -5054,7 +5247,7 @@
               <div>
                 <div class="text-[11px] font-black uppercase tracking-wider text-slate-400 mb-2">Недавние батлы (${recentBattles.length})</div>
                 ${recentBattles.length === 0 ? `
-                  <div class="rounded-2xl p-4 bg-[#151420]/55 border border-white/5 text-center text-xs text-slate-500">
+                  <div class="rounded-2xl p-4 bg-[#0a1629]/55 border border-white/5 text-center text-xs text-slate-500">
                     История пуста — здесь появятся только твои реальные завершённые батлы.
                   </div>
                 ` : `
@@ -5062,7 +5255,7 @@
                     ${recentBattles.map(h => {
                       const firstCase = CASES.find(x => x.id === h.caseIds[0]) || CASES[0];
                       return `
-                        <div class="rounded-2xl p-3 bg-[#151420] border border-white/10 flex flex-col gap-2">
+                        <div class="rounded-2xl p-3 bg-[#0a1629] border border-white/10 flex flex-col gap-2">
                           <div class="flex items-center justify-between text-[10px]">
                             <div class="flex items-center gap-1">
                               <span class="px-2 py-0.5 rounded-full bg-white/5 text-slate-300 font-bold">${h.maxPlayers} игр.</span>
@@ -5319,7 +5512,7 @@
                 { k: 'm1.5', lbl: 'x1.5' }, { k: 'm2', lbl: 'x2' }, { k: 'm5', lbl: 'x5' }, { k: 'm10', lbl: 'x10' },
                 { k: 'c30', lbl: '30%' }, { k: 'c50', lbl: '50%' }, { k: 'c75', lbl: '75%' }
               ].map(p => `
-                <button type="button" data-upg-preset="${p.k}" class="py-2 rounded-xl bg-[#1a1729] hover:bg-purple-600/35 border border-white/5 hover:border-purple-400/50 text-[11px] font-black text-slate-200 transition">${p.lbl}</button>
+                <button type="button" data-upg-preset="${p.k}" class="py-2 rounded-xl bg-[#1a1729] hover:bg-sky-500/35 border border-white/5 hover:border-purple-400/50 text-[11px] font-black text-slate-200 transition">${p.lbl}</button>
               `).join('')}
             </div>
 
@@ -5330,7 +5523,7 @@
             </div>
 
             <!-- BOTTOM TABS: МОИ ПРЕДМЕТЫ / ДОСТУПНЫЕ ЦЕЛИ -->
-            <div class="rounded-2xl bg-gradient-to-b from-[#181529] to-[#110f1d] border border-purple-400/25 overflow-hidden shadow-xl">
+            <div class="rounded-2xl bg-gradient-to-b from-[#181529] to-[#110f1d] border border-sky-400/30 overflow-hidden shadow-xl">
               <div class="grid grid-cols-2 border-b border-white/10">
                 <button type="button" data-upg-tab="my" class="py-2.5 text-xs font-black transition ${upgState.activeTab === 'my' ? 'bg-purple-600/30 text-white border-b-2 border-purple-400' : 'text-slate-400 hover:text-white'}">
                   🎒 Мои предметы (${state.inventory.length})
@@ -5592,13 +5785,13 @@
             <div id="rocketStatusLine" class="text-xs font-bold text-slate-300">${rocketState.statusText}</div>
 
             <!-- AUTO-CASHOUT CARD (1000026358.jpg) -->
-            <div class="rounded-2xl p-4 bg-[#141220] border border-white/10 flex flex-col gap-3">
+            <div class="rounded-2xl p-4 bg-[#0b182d] border border-white/10 flex flex-col gap-3">
               <div>
                 <div class="text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">Автозабор на множителе (необязательно)</div>
-                <input id="rocketAutoInput" type="number" min="1.1" step="0.1" value="${rocketState.autoCashout}" placeholder="Например: 2.5" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0c18] border border-white/10 text-xs font-bold text-white placeholder:text-slate-500 outline-none focus:border-purple-400" />
+                <input id="rocketAutoInput" type="number" min="1.1" step="0.1" value="${rocketState.autoCashout}" placeholder="Например: 2.5" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0e0c18] border border-white/10 text-xs font-bold text-white placeholder:text-slate-500 outline-none focus:border-orange-400" />
                 <div class="flex items-center gap-1.5 mt-2">
                   ${[1.5, 2, 3, 5, 10].map(v => `
-                    <button type="button" data-rocket-auto="${v}" class="px-3 py-1 rounded-full bg-[#1e1a2e] hover:bg-purple-600/35 border border-white/10 text-[11px] font-black text-slate-200 transition">x${v}</button>
+                    <button type="button" data-rocket-auto="${v}" class="px-3 py-1 rounded-full bg-[#1e1a2e] hover:bg-sky-500/35 border border-white/10 text-[11px] font-black text-slate-200 transition">x${v}</button>
                   `).join('')}
                 </div>
               </div>
@@ -5607,7 +5800,7 @@
               <div class="pt-2 border-t border-white/5">
                 <div class="flex items-center justify-between mb-2">
                   <span class="text-[11px] font-bold text-slate-300">Ставка — твои фрукты из инвентаря (до 5)</span>
-                  <button id="rocketResetBetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#201d30] hover:bg-white/10 text-[10px] font-bold text-slate-300">↺ Сбросить</button>
+                  <button id="rocketResetBetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#112442] hover:bg-white/10 text-[10px] font-bold text-slate-300">↺ Сбросить</button>
                 </div>
                 ${state.inventory.length === 0 ? `
                   <div class="text-xs text-slate-500 py-2">Инвентарь пуст — сначала выбей фрукт из кейса или купи в Магазине!</div>
@@ -5617,7 +5810,7 @@
                       const fr = getFruit(item.fruitId);
                       const sel = rocketState.selectedInvIndices.includes(idx);
                       return `
-                        <button type="button" data-rocket-inv="${idx}" class="shrink-0 w-16 rounded-xl p-1.5 border ${sel ? 'bg-purple-600/25 border-purple-400' : 'bg-[#1b182a] border-white/5'} flex flex-col items-center">
+                        <button type="button" data-rocket-inv="${idx}" class="shrink-0 w-16 rounded-xl p-1.5 border ${sel ? 'bg-purple-600/25 border-purple-400' : 'bg-[#10223e] border-white/5'} flex flex-col items-center">
                           <div class="w-10 h-10">${renderFruitCube(fr)}</div>
                           <span class="text-[9px] font-black text-white flex items-center gap-0.5 mt-0.5"><span class="bff-coin"></span>${fmt(fr.priceTenths)}</span>
                         </button>
@@ -5632,7 +5825,7 @@
                 <span class="font-black text-white tabular-nums flex items-center gap-1"><span class="bff-coin"></span> ${fmt(curStakeTenths)}</span>
               </div>
 
-              <button id="rocketActionBtn" type="button" class="w-full py-3.5 rounded-xl text-xs font-black uppercase tracking-wider transition ${rocketState.flying ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg' : (curStakeTenths > 0 ? 'bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:brightness-110 text-white shadow-lg' : 'bg-[#252236] text-slate-500')}">
+              <button id="rocketActionBtn" type="button" class="w-full py-3.5 rounded-xl text-xs font-black uppercase tracking-wider transition ${rocketState.flying ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg' : (curStakeTenths > 0 ? 'bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:brightness-110 text-white shadow-lg' : 'bg-[#142a4a] text-slate-500')}">
                 ${rocketState.flying ? (rocketState.mult >= 1.08 ? `ЗАБРАТЬ ${fmt(Math.round(rocketState.totalBetTenths * rocketState.mult))}` : 'ЖДИ 1.08x...') : 'ЗАПУСТИТЬ РАКЕТУ 🚀'}
               </button>
             </div>
@@ -5896,7 +6089,7 @@
             </div>
 
             <!-- CONTROL CARD BELOW GRID -->
-            <div class="rounded-3xl p-4 bg-[#141222] border border-white/10 shadow-xl flex flex-col gap-3">
+            <div class="rounded-3xl p-4 bg-[#0c1a30] border border-white/10 shadow-xl flex flex-col gap-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold text-slate-200 flex items-center gap-1.5"><span>💣</span> Bomb Fruits на поле</span>
                 <div class="flex items-center gap-2">
@@ -5925,12 +6118,12 @@
                   <button id="minesRandomCellBtn" type="button" class="py-3 rounded-xl text-xs font-black uppercase tracking-wider bg-gradient-to-r from-sky-500 to-indigo-600 hover:brightness-110 text-white shadow-lg transition">
                     🎲 Случайная
                   </button>
-                  <button id="minesPlayBtn" type="button" class="py-3 rounded-xl text-xs font-black uppercase tracking-wider transition ${safeOpened > 0 ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-[0_0_18px_rgba(16,185,129,0.4)]' : 'bg-[#252236] text-slate-400'}">
+                  <button id="minesPlayBtn" type="button" class="py-3 rounded-xl text-xs font-black uppercase tracking-wider transition ${safeOpened > 0 ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-[0_0_18px_rgba(16,185,129,0.4)]' : 'bg-[#142a4a] text-slate-400'}">
                     ${safeOpened > 0 ? `💰 ${fmt(curWinTenths)} BFF` : 'ОТКРОЙ КЛЕТКУ'}
                   </button>
                 </div>
               ` : `
-                <button id="minesPlayBtn" type="button" class="w-full py-3.5 rounded-xl text-xs font-black uppercase tracking-wider transition ${curBetTenths > 0 ? 'bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 hover:brightness-110 text-white shadow-[0_0_22px_rgba(99,102,241,0.45)]' : 'bg-[#252236] text-slate-400'}">
+                <button id="minesPlayBtn" type="button" class="w-full py-3.5 rounded-xl text-xs font-black uppercase tracking-wider transition ${curBetTenths > 0 ? 'bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 hover:brightness-110 text-white shadow-[0_0_22px_rgba(99,102,241,0.45)]' : 'bg-[#142a4a] text-slate-400'}">
                   ${curBetTenths > 0 ? `🍏 ИГРАТЬ (${fmt(curBetTenths)} BFF)` : 'ВЫБЕРИ ФРУКТ ДЛЯ СТАВКИ'}
                 </button>
               `}
@@ -5941,7 +6134,7 @@
                   <span class="text-[11px] font-extrabold text-slate-200">🍏 Ставка фруктами (${bfMines.selectedInvIndices.length}/5)</span>
                   <div class="flex items-center gap-1.5">
                     <button id="minesPickBestBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-[10px] font-black text-amber-200 transition">🔥 Лучший</button>
-                    <button id="minesResetBetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#201d30] hover:bg-white/10 text-[10px] font-bold text-slate-300 transition">↺ Сброс</button>
+                    <button id="minesResetBetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#112442] hover:bg-white/10 text-[10px] font-bold text-slate-300 transition">↺ Сброс</button>
                   </div>
                 </div>
                 ${sortedInvWithIdx.length === 0 ? `
@@ -5951,7 +6144,7 @@
                     ${sortedInvWithIdx.slice(0, 24).map(({ idx, fr }) => {
                       const sel = bfMines.selectedInvIndices.includes(idx);
                       return `
-                        <button type="button" data-mine-inv="${idx}" class="shrink-0 w-[72px] rounded-xl p-1.5 border transition ${sel ? 'bg-sky-500/25 border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.3)]' : 'bg-[#1b182a] border-white/5 hover:border-white/20'} flex flex-col items-center">
+                        <button type="button" data-mine-inv="${idx}" class="shrink-0 w-[72px] rounded-xl p-1.5 border transition ${sel ? 'bg-sky-500/25 border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.3)]' : 'bg-[#10223e] border-white/5 hover:border-white/20'} flex flex-col items-center">
                           <div class="w-9 h-9">${renderFruitCube(fr)}</div>
                           <span class="text-[9px] font-bold text-slate-200 truncate w-full text-center mt-0.5">${fr.name}</span>
                           <span class="text-[9px] font-black text-amber-300 flex items-center gap-0.5"><span class="bff-coin"></span>${fmt(fr.priceTenths)}</span>
@@ -6156,7 +6349,7 @@
                 <button id="diceHelpBtn" type="button" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-xs font-black text-slate-300 flex items-center justify-center">?</button>
 
                 ${diceState.showHelp ? `
-                  <div class="w-full rounded-xl bg-black/55 border border-purple-400/30 p-2.5 text-[11px] text-slate-200 flex flex-wrap justify-center gap-3">
+                  <div class="w-full rounded-xl bg-black/55 border border-sky-400/35 p-2.5 text-[11px] text-slate-200 flex flex-wrap justify-center gap-3">
                     <span>0 совп. = <b class="text-rose-400">0x</b></span>
                     <span>1 совп. = <b class="text-sky-300">1.35x</b></span>
                     <span>2 совп. = <b class="text-emerald-300">2.6x</b></span>
@@ -6187,7 +6380,7 @@
               </div>
 
               <!-- RIGHT PANEL: Мой инвентарь (1000026359.jpg) -->
-              <div class="lg:col-span-5 rounded-3xl p-4 bg-[#141222] border border-white/10 flex flex-col justify-between gap-3">
+              <div class="lg:col-span-5 rounded-3xl p-4 bg-[#0c1a30] border border-white/10 flex flex-col justify-between gap-3">
                 <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
                   <div class="flex items-center gap-2">
                     <div class="w-8 h-8 rounded-xl bg-purple-600/30 border border-purple-400/40 flex items-center justify-center text-sm">🎒</div>
@@ -6456,12 +6649,12 @@
             </div>
 
             <!-- Controls Panel -->
-            <div class="rounded-3xl p-4 bg-[#141222] border border-white/10 shadow-xl flex flex-col gap-3">
+            <div class="rounded-3xl p-4 bg-[#0c1a30] border border-white/10 shadow-xl flex flex-col gap-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-slate-300">🪂 Авто-выход</span>
                 <div class="flex flex-wrap items-center gap-1">
                   ${['1.5', '2.0', '3.0', '5.0'].map(v => `
-                    <button type="button" data-flight-auto="${v}" class="px-2 py-1 rounded-lg text-[10px] font-black border transition ${String(flightState.autoCashout) === v ? 'bg-sky-500 text-slate-950 border-sky-300' : 'bg-[#1f1c31] text-slate-300 border-white/5 hover:bg-white/10'}">${v}x</button>
+                    <button type="button" data-flight-auto="${v}" class="px-2 py-1 rounded-lg text-[10px] font-black border transition ${String(flightState.autoCashout) === v ? 'bg-sky-500 text-slate-950 border-sky-300' : 'bg-[#102340] text-slate-300 border-white/5 hover:bg-white/10'}">${v}x</button>
                   `).join('')}
                   <input id="flightAutoInput" type="number" min="1.1" step="0.1" value="${flightState.autoCashout}" placeholder="x" class="w-14 px-2 py-1 rounded-lg bg-black/50 border border-white/15 text-xs font-black text-white text-center outline-none focus:border-sky-400" />
                 </div>
@@ -6470,16 +6663,16 @@
               ${flightState.flying ? `
                 <div class="grid ${flightState.halfTaken ? 'grid-cols-1' : 'grid-cols-2'} gap-2">
                   ${!flightState.halfTaken ? `
-                    <button id="flightHalfBtn" type="button" class="py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider transition ${flightState.mult >= 1.08 ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[0_0_18px_rgba(251,191,36,0.4)]' : 'bg-[#252236] text-slate-400'}">
+                    <button id="flightHalfBtn" type="button" class="py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider transition ${flightState.mult >= 1.08 ? 'bg-amber-400 hover:bg-amber-300 text-slate-950 shadow-[0_0_18px_rgba(251,191,36,0.4)]' : 'bg-[#142a4a] text-slate-400'}">
                       ${flightState.mult >= 1.08 ? `✂️ 50% (${fmt(Math.round(flightState.totalBetTenths * 0.5 * flightState.mult))})` : 'ЖДИ 1.08x'}
                     </button>
                   ` : ''}
-                  <button id="flightActionBtn" type="button" class="py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider transition ${flightState.mult >= 1.08 ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-[0_0_22px_rgba(16,185,129,0.45)]' : 'bg-[#252236] text-slate-400'}">
+                  <button id="flightActionBtn" type="button" class="py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider transition ${flightState.mult >= 1.08 ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-[0_0_22px_rgba(16,185,129,0.45)]' : 'bg-[#142a4a] text-slate-400'}">
                     ${flightState.mult >= 1.08 ? `🪂 ЗАБРАТЬ (${fmt(Math.round(flightState.totalBetTenths * flightState.mult))} BFF)` : '🛫 НАБИРАЕМ ВЫСОТУ...'}
                   </button>
                 </div>
               ` : `
-                <button id="flightActionBtn" type="button" class="w-full py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider transition ${curStakeTenths > 0 ? 'bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 hover:brightness-110 text-white shadow-[0_0_22px_rgba(56,189,248,0.45)]' : 'bg-[#252236] text-slate-400'}">
+                <button id="flightActionBtn" type="button" class="w-full py-3.5 rounded-2xl text-xs font-black uppercase tracking-wider transition ${curStakeTenths > 0 ? 'bg-gradient-to-r from-sky-500 via-indigo-500 to-purple-600 hover:brightness-110 text-white shadow-[0_0_22px_rgba(56,189,248,0.45)]' : 'bg-[#142a4a] text-slate-400'}">
                   ${curStakeTenths > 0 ? `✈️ НАЧАТЬ РЕЙС (${fmt(curStakeTenths)} BFF)` : 'ВЫБЕРИ ФРУКТ ДЛЯ РЕЙСА'}
                 </button>
               `}
@@ -6490,7 +6683,7 @@
                   <div class="flex items-center gap-1.5">
                     <button id="flightPickRandBtn" type="button" class="px-2 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/35 text-[10px] font-black text-purple-200 transition">🎲 Случайный</button>
                     <button id="flightPickBestBtn" type="button" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-[10px] font-black text-amber-200 transition">🔥 Лучший</button>
-                    <button id="flightResetBetBtn" type="button" class="px-2 py-1 rounded-lg bg-[#201d30] hover:bg-white/10 text-[10px] font-bold text-slate-300 transition">↺</button>
+                    <button id="flightResetBetBtn" type="button" class="px-2 py-1 rounded-lg bg-[#112442] hover:bg-white/10 text-[10px] font-bold text-slate-300 transition">↺</button>
                   </div>
                 </div>
                 ${sortedInvWithIdx.length === 0 ? `
@@ -6500,7 +6693,7 @@
                     ${sortedInvWithIdx.slice(0, 24).map(({ idx, fr }) => {
                       const sel = flightState.selectedInvIndices.includes(idx);
                       return `
-                        <button type="button" data-flight-inv="${idx}" class="shrink-0 w-[72px] rounded-xl p-1.5 border transition ${sel ? 'bg-sky-500/25 border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.3)]' : 'bg-[#1b182a] border-white/5 hover:border-white/20'} flex flex-col items-center">
+                        <button type="button" data-flight-inv="${idx}" class="shrink-0 w-[72px] rounded-xl p-1.5 border transition ${sel ? 'bg-sky-500/25 border-sky-400 shadow-[0_0_12px_rgba(56,189,248,0.3)]' : 'bg-[#10223e] border-white/5 hover:border-white/20'} flex flex-col items-center">
                           <div class="w-9 h-9">${renderFruitCube(fr)}</div>
                           <span class="text-[9px] font-bold text-slate-200 truncate w-full text-center mt-0.5">${fr.name}</span>
                           <span class="text-[9px] font-black text-amber-300 flex items-center gap-0.5"><span class="bff-coin"></span>${fmt(fr.priceTenths)}</span>
@@ -6848,7 +7041,7 @@
               ? acts.map(a => `<span class="px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-[10px] font-bold text-sky-200">${a.user}${a.at ? ` · ${a.at}` : ''}</span>`).join('')
               : '<span class="text-[10px] text-slate-500">Пока никто не активировал</span>';
             return `
-              <div class="rounded-xl bg-[#0d0b16] border border-sky-400/20 p-2.5 flex flex-col gap-1.5">
+              <div class="rounded-xl bg-[#071324] border border-sky-400/20 p-2.5 flex flex-col gap-1.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-1.5 min-w-0">
                     <button type="button" data-adm-copy-promo="${p.code}" class="text-xs font-black text-white tracking-wider hover:text-sky-300 truncate" title="Скопировать код">${p.code}</button>
@@ -6898,7 +7091,7 @@
           reqList.innerHTML = '<div class="text-slate-500 text-center py-2">Активных заявок нет</div>';
         } else {
           reqList.innerHTML = all.map(r => `
-            <div class="rounded-xl bg-[#0d0b16] border border-white/10 px-2.5 py-2 flex items-center justify-between gap-2">
+            <div class="rounded-xl bg-[#071324] border border-white/10 px-2.5 py-2 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="text-[11px] font-bold text-white truncate">${r.title}</div>
                 <div class="text-[9px] text-amber-300">${r.status}</div>
@@ -7112,7 +7305,7 @@
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <b class="text-amber-300 tracking-wide">${p.code}</b>
                     <span class="text-slate-200 text-[11px]">${rewardLbl}</span>
-                    <span class="px-1.5 py-0.5 rounded bg-purple-500/20 border border-purple-400/30 text-purple-200 text-[10px] font-black">Ввели: ${p.used} / ${p.maxUses}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-purple-500/20 border border-sky-400/35 text-purple-200 text-[10px] font-black">Ввели: ${p.used} / ${p.maxUses}</span>
                   </div>
                   <button type="button" data-copy-promo="${p.code}" class="text-[10px] font-black text-sky-300 hover:text-white shrink-0">📋 Копировать</button>
                 </div>
@@ -7261,6 +7454,7 @@
       if (nameEl && tgUser) nameEl.textContent = tgUser.first_name || 'Игрок';
       const handleEl = document.getElementById('profileHandle');
       if (handleEl && tgUser && tgUser.username) handleEl.textContent = '@' + tgUser.username;
+      applyAdminPrivacyUI();
 
       // Best Drop Card (1000026384.jpg)
       const bestBox = document.getElementById('profileBestDropBox');
@@ -8507,6 +8701,28 @@
         cloudReq('global/disco', 'PUT', on);
         showToast(on ? '🕺 Режим Дискотеки включён для всех!' : '🌙 Режим Дискотеки выключен у всех');
       });
+      const memeNames = {
+        upside: '🙃 Перевёртыш (вверх ногами)',
+        matrix: '📺 Матрица',
+        quake: '🌋 Quake-землетрясение',
+        rockets: '🚀 Дождь из Рокетов'
+      };
+      document.querySelectorAll('[data-adm-meme]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!isAdminUser()) return;
+          const m = btn.dataset.admMeme;
+          const next = (currentGlobalMemeMode === m) ? 'none' : m;
+          applyGlobalMemeMode(next);
+          cloudReq('global/memeMode', 'PUT', next);
+          showToast(next === 'none' ? '🧼 Мемный режим выключен у всех!' : `🤡 Включён режим у всех: ${memeNames[next]}!`);
+        });
+      });
+      document.getElementById('admMemeOffBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        applyGlobalMemeMode('none');
+        cloudReq('global/memeMode', 'PUT', 'none');
+        showToast('🧼 Все мемные режимы выключены у всех!');
+      });
       document.getElementById('admCycleEventBtn')?.addEventListener('click', () => {
         if (!isAdminUser()) return;
         adminEventOffset = (adminEventOffset + 1) % FARM_CLICK_EVENTS.length;
@@ -8514,24 +8730,72 @@
         const ev = getCurrentFarmClickEvent();
         showToast(`${ev.icon} Ивент клика: ${ev.name} (×${ev.mult})`);
       });
+      // Populate Admin Case Select (all 43 cases)
+      const admCaseSel = document.getElementById('admGiveCaseSelect');
+      if (admCaseSel && !admCaseSel.options.length) {
+        admCaseSel.innerHTML = CASES.map(c => `<option value="${c.id}">${c.name} (${fmt(c.priceTenths)} BFF)</option>`).join('');
+      }
+
+      // Admin Privacy Mode toggle
+      document.getElementById('admPrivacyModeBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        state.adminPrivacy = !state.adminPrivacy;
+        saveState();
+        applyAdminPrivacyUI();
+        renderProfile();
+        if (state.adminPrivacy && getCloudBase()) {
+          cloudReq(`leaderboard/${getMyUidKey()}`, 'DELETE');
+        }
+        showToast(state.adminPrivacy ? '🕵️ Режим приватности ВКЛ — твой юз, ID, аватар и топ скрыты!' : '👁 Режим приватности ВЫКЛ');
+      });
+
+      // Give coins by @username OR numeric Telegram ID
       document.getElementById('admGiveUserBtn')?.addEventListener('click', () => {
         if (!isAdminUser()) return;
-        const nick = (document.getElementById('admGiveUserNickInput')?.value || '').trim().replace(/^@/, '');
+        const rawTarget = (document.getElementById('admGiveUserNickInput')?.value || '').trim().replace(/^@/, '');
         const amt = parseFloat(document.getElementById('admGiveUserAmtInput')?.value || '0');
-        if (!nick || !amt || isNaN(amt)) { showToast('⚠️ Введи @username и сумму!'); return; }
+        if (!rawTarget || !amt || isNaN(amt)) { showToast('⚠️ Введи @username или Telegram ID и сумму!'); return; }
         if (document.getElementById('admGiveUserNickInput')) document.getElementById('admGiveUserNickInput').value = '';
         if (document.getElementById('admGiveUserAmtInput')) document.getElementById('admGiveUserAmtInput').value = '';
+        const isNumericId = /^\d+$/.test(rawTarget);
         if (getCloudBase()) {
           const gid = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-          cloudReq(`user_grants/${nick.toLowerCase()}/${gid}`, 'PUT', { amount: amt, ts: Date.now() });
-          showToast(`💸 Выдано ${amt > 0 ? '+' : ''}${amt} BFF игроку @${nick} (облако)!`);
+          if (isNumericId) {
+            cloudReq(`user_grants_uid/${rawTarget}/${gid}`, 'PUT', { amount: amt, reason: 'admin', ts: Date.now() });
+            showToast(`💸 Переведено ${amt > 0 ? '+' : ''}${amt} BFF игроку с ID ${rawTarget}!`);
+          } else {
+            cloudReq(`user_grants/${rawTarget.toLowerCase()}/${gid}`, 'PUT', { amount: amt, reason: 'admin', ts: Date.now() });
+            showToast(`💸 Выдано ${amt > 0 ? '+' : ''}${amt} BFF игроку @${rawTarget}!`);
+          }
         } else {
-          try {
-            if (tg && typeof tg.sendData === 'function') {
-              tg.sendData(JSON.stringify({ action: 'admin_give_user', username: nick, amount: amt }));
-            }
-          } catch (e) {}
-          showToast(`💸 Для выдачи без облака используй в боте: /give @${nick} ${amt}`);
+          showToast('⚠️ Нет подключения к облаку');
+        }
+      });
+
+      // Give free cases by @username, Telegram ID, or self
+      document.getElementById('admGiveCaseBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const rawTarget = (document.getElementById('admGiveCaseTargetInput')?.value || '').trim().replace(/^@/, '');
+        const cid = document.getElementById('admGiveCaseSelect')?.value || CASES[0].id;
+        const qty = Math.max(1, Math.min(20, parseInt(document.getElementById('admGiveCaseQtyInput')?.value || '1', 10) || 1));
+        const cObj = CASES.find(c => c.id === cid) || CASES[0];
+        if (!rawTarget) {
+          if (!state.giftedCases || typeof state.giftedCases !== 'object') state.giftedCases = {};
+          state.giftedCases[cid] = (state.giftedCases[cid] || 0) + qty;
+          saveState();
+          renderHomeCases();
+          showToast(`🎁 Выдал себе: ${cObj.name} ×${qty}!`);
+          return;
+        }
+        if (document.getElementById('admGiveCaseTargetInput')) document.getElementById('admGiveCaseTargetInput').value = '';
+        if (!getCloudBase()) { showToast('⚠️ Нет подключения к облаку'); return; }
+        const gid = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        if (/^\d+$/.test(rawTarget)) {
+          cloudReq(`user_case_grants_uid/${rawTarget}/${gid}`, 'PUT', { caseId: cid, qty, ts: Date.now() });
+          showToast(`🎁 Выдан кейс ${cObj.name} ×${qty} игроку с ID ${rawTarget}!`);
+        } else {
+          cloudReq(`user_case_grants/${rawTarget.toLowerCase()}/${gid}`, 'PUT', { caseId: cid, qty, ts: Date.now() });
+          showToast(`🎁 Выдан кейс ${cObj.name} ×${qty} игроку @${rawTarget}!`);
         }
       });
       document.getElementById('admBroadcastBtn')?.addEventListener('click', () => {
@@ -8603,6 +8867,7 @@
       renderFarmEventBanner();
       switchPage('home');
       if (getCloudBase()) {
+        applyAdminPrivacyUI();
         runCloudSyncPoll();
         setInterval(runCloudSyncPoll, 3500);
         setInterval(() => {
