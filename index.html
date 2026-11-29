@@ -24,6 +24,13 @@
 
     input { user-select: text; }
 
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-main);
@@ -33,6 +40,35 @@
       color: #f8fafc;
       min-height: 100vh;
       overflow-x: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .games-dropdown {
+        top: 108px !important;
+        max-height: calc(100vh - 122px);
+        overflow-y: auto;
+        padding: 14px !important;
+      }
+      .games-dropdown .dd-tile {
+        padding: 12px !important;
+      }
+      header .panel {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+      }
+      .nav-pill {
+        padding: 6px 9px !important;
+        font-size: 10.5px !important;
+      }
+    }
+
+    @media (max-width: 380px) {
+      header button[data-page="home"] span {
+        font-size: 12.5px !important;
+      }
+      #headerBalance {
+        font-size: 11px !important;
+      }
     }
 
     .panel {
@@ -409,6 +445,42 @@
       0%   { transform: translate(0, 0) rotate(-18deg) scale(1); opacity: 1; }
       100% { transform: translate(180px, -120px) rotate(-35deg) scale(1.35); opacity: 0; }
     }
+    @keyframes flightWindMove {
+      0% { transform: translateX(120%); opacity: 0; }
+      20% { opacity: 0.75; }
+      80% { opacity: 0.75; }
+      100% { transform: translateX(-140%); opacity: 0; }
+    }
+    @keyframes flightCabinShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-1.5px, 1px); }
+      50% { transform: translate(1.5px, -1px); }
+      75% { transform: translate(-1px, -1.5px); }
+    }
+    .flight-wind-line {
+      position: absolute;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), rgba(125,211,252,0.8), rgba(255,255,255,0));
+      pointer-events: none;
+      animation: flightWindMove 1.1s linear infinite;
+    }
+    .flight-hyper-shake {
+      animation: flightCabinShake 0.18s linear infinite;
+    }
+    @keyframes bffConfettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    .bff-confetti-piece {
+      position: fixed;
+      top: -16px;
+      z-index: 9999;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: bffConfettiFall linear forwards;
+    }
     .plane-fly-away {
       animation: planeFlyAway 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -580,17 +652,17 @@
 
   <!-- Top Navigation Header -->
   <header class="sticky top-0 z-40 px-2.5 pt-2.5 pb-2 bg-[#0b0a11]/90 backdrop-blur-xl">
-    <div class="mx-auto max-w-6xl panel rounded-2xl px-3 py-2 flex items-center justify-between gap-2 relative overflow-hidden">
+    <div class="mx-auto max-w-6xl panel rounded-2xl px-3 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 relative overflow-hidden">
       <div class="pointer-events-none absolute top-0 left-0 right-0 h-[2px] rainbow-shimmer-line opacity-85"></div>
       <!-- Brand -->
-      <button type="button" data-page="home" class="flex items-center shrink-0 text-left px-1">
+      <button type="button" data-page="home" class="order-1 flex items-center shrink-0 text-left px-1">
         <div class="leading-none">
           <span class="text-sm font-black tracking-tight text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)]">BLOX</span><span class="text-sm font-black tracking-tight text-orange-400 drop-shadow-[0_0_8px_rgba(251,146,60,0.45)]">FRUITS FARM</span>
         </div>
       </button>
 
       <!-- Scrollable Nav Tabs (NO Лотерея, NO Розыгрыши) -->
-      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-0.5">
+      <nav class="order-3 lg:order-2 w-full lg:w-auto flex-1 min-w-0 flex items-center gap-1 overflow-x-auto no-scrollbar pt-1.5 lg:pt-0.5 pb-0.5 border-t border-white/10 lg:border-t-0">
         <button type="button" data-page="home" class="nav-pill active px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
           <span>🏠</span><span>Главное</span>
         </button>
@@ -617,7 +689,7 @@
       </nav>
 
       <!-- Right Controls -->
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="order-2 lg:order-3 flex items-center gap-1.5 shrink-0">
         <div class="flex items-center gap-1.5 bg-[#1d1b2b] border border-white/10 rounded-xl pl-2.5 pr-1 py-1">
           <span class="bff-coin bff-coin-lg"></span>
           <span id="headerBalance" class="text-xs font-extrabold text-white tabular-nums">0.0</span>
@@ -1247,9 +1319,15 @@
                 <span class="flex items-center gap-2"><span class="text-purple-400">👥</span> Рефералы <span id="profileRefCountBadge" class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 text-[10px] font-black">0</span></span>
                 <span class="text-slate-400">›</span>
               </button>
-              <div id="profileRefPanel" class="hidden w-full rounded-2xl p-3 bg-black/40 border border-purple-400/25 text-xs text-slate-300 flex-col gap-2">
-                <div>Засчитано друзей (зашли в приложение): <b id="profileVerifiedRefs" class="text-emerald-400">0</b></div>
-                <div class="text-[11px] text-slate-400">Приглашай друзей через кнопку <b>👥 Рефералы</b> в боте — за каждого друга, зашедшего в веб-приложение, ты получишь +5 BFF и 1 Реферальный кейс!</div>
+              <div id="profileRefPanel" class="hidden w-full rounded-2xl p-3 bg-black/40 border border-purple-400/25 text-xs text-slate-300 flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span>Засчитано друзей: <b id="profileVerifiedRefs" class="text-emerald-400">0</b></span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-black text-emerald-300">+2 BFF + 1 кейс</span>
+                </div>
+                <div class="text-[11px] text-slate-400">Приглашай друзей по своей ссылке — награда <b>+2.0 BFF</b> и <b>+1 Реферальный кейс</b> прилетают автоматически!</div>
+                <button id="profileCopyRefLinkBtn" type="button" class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-black transition shadow">
+                  📋 Скопировать мою реф-ссылку
+                </button>
               </div>
 
             </div>
@@ -1594,30 +1672,57 @@
         </div>
       </div>
 
-      <!-- TAB 2: ВНЕСТИ ФРУКТ ЗА МОНЕТЫ (перенесено из Профиля!) -->
+      <!-- TAB 2: ВНОС ФРУКТОВ ИЗ ROBLOX (БЕЗ МОНЕТ + ПРЯМАЯ СВЯЗЬ С ПОДДЕРЖКОЙ!) -->
       <div id="topupDepositPanel" class="hidden flex-col gap-3">
-        <div class="rounded-2xl bg-emerald-500/10 border border-emerald-400/30 p-3 flex items-center gap-3">
-          <div id="depositFruitPreviewIcon" class="w-12 h-12 shrink-0 rounded-xl bg-black/40 border border-white/10 p-1"></div>
-          <div class="text-[11px] text-slate-200 leading-relaxed">
-            Внеси свой фрукт из <b>Blox Fruits (Roblox)</b> и получи монеты <b>BFF</b> на баланс.<br/><span class="text-emerald-300 font-bold">Вы должны передать их <a href="https://t.me/Blox_fruitsfarm_balans" target="_blank" rel="noopener" class="underline text-amber-300 font-black">@Blox_fruitsfarm_balans</a></span>
+        <!-- Hero Selected Fruit Card -->
+        <div class="rounded-2xl p-3.5 border border-emerald-400/35 relative overflow-hidden" style="background: radial-gradient(circle at 88% 15%, rgba(16,185,129,0.28) 0%, transparent 55%), #111622;">
+          <div class="flex items-center gap-3">
+            <div id="depositFruitPreviewIcon" class="w-14 h-14 shrink-0 rounded-2xl bg-black/45 border border-emerald-400/30 p-1.5 shadow-lg"></div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-black uppercase tracking-wider text-emerald-300">Выбранный предмет</div>
+              <div id="depositSelectedTitle" class="text-sm font-black text-white truncate">Dragon (West)</div>
+              <div class="text-[11px] text-slate-300 mt-0.5 leading-snug">
+                Передача происходит в <b>Blox Fruits (Roblox)</b> через поддержку <a href="https://t.me/Blox_fruitsfarm_balans" target="_blank" rel="noopener" class="underline text-amber-300 font-black">@Blox_fruitsfarm_balans</a>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 mt-3 pt-2.5 border-t border-white/10 text-center text-[10px] font-bold text-slate-300">
+            <div class="rounded-lg bg-black/35 py-1 px-1.5"><b class="text-emerald-300">1.</b> Выбери фрукт</div>
+            <div class="rounded-lg bg-black/35 py-1 px-1.5"><b class="text-sky-300">2.</b> Введи ник</div>
+            <div class="rounded-lg bg-black/35 py-1 px-1.5"><b class="text-amber-300">3.</b> Пиши саппорту</div>
           </div>
         </div>
-        <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Выбери фрукт для внесения</label>
-          <select id="depositFruitSelect" class="w-full px-3 py-2.5 rounded-xl bg-black/50 border border-emerald-400/25 text-xs font-bold text-white outline-none"></select>
+
+        <!-- Visual Fruit Picker with Search (NO coins shown) -->
+        <div class="flex flex-col gap-2">
+          <input id="depositFruitSearch" type="text" placeholder="🔍 Поиск фрукта..." class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-emerald-400" />
+          <div id="depositFruitGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 max-h-40 overflow-y-auto p-1 rounded-2xl bg-black/30 border border-white/5"></div>
+          <select id="depositFruitSelect" class="hidden"></select>
         </div>
-        <div class="flex items-center justify-between gap-2 bg-black/40 border border-white/10 rounded-xl px-3 py-2">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-bold text-slate-400">Шт:</span>
-            <input id="depositQtyInput" type="number" min="1" max="10" value="1" class="w-16 px-2 py-1 rounded-lg bg-black/50 border border-white/10 text-xs font-black text-white text-center" />
+
+        <!-- Roblox Nick + Quantity Stepper -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <div class="sm:col-span-7">
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Твой ник в Roblox</label>
+            <input id="depositRobloxNickInput" type="text" placeholder="Например: ProPirate_777" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-emerald-400/25 text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-emerald-400" />
           </div>
-          <div class="text-xs text-slate-300">Получишь: <b id="depositTotalCoins" class="text-white font-black">0.0</b> <span class="bff-coin"></span></div>
+          <div class="sm:col-span-5">
+            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">Количество</label>
+            <div class="flex items-center justify-between gap-1 bg-black/50 border border-white/15 rounded-xl p-1">
+              <button id="depositQtyMinusBtn" type="button" class="w-8 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-black transition">−</button>
+              <input id="depositQtyInput" type="number" min="1" max="10" value="1" class="w-10 bg-transparent text-xs font-black text-white text-center outline-none" />
+              <button id="depositQtyPlusBtn" type="button" class="w-8 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-black transition">+</button>
+            </div>
+          </div>
         </div>
-        <button id="createDepositBtn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase shadow-lg transition">
-          🍏 Создать заявку на внесение
+
+        <!-- Direct Support Submit Button -->
+        <button id="createDepositBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase shadow-[0_0_20px_rgba(16,185,129,0.35)] transition">
+          💬 Внести и написать поддержке (@Blox_fruitsfarm_balans)
         </button>
+
         <div>
-          <div class="text-[10px] font-black uppercase text-slate-400 mb-1.5">Твои заявки на внесение</div>
+          <div class="text-[10px] font-black uppercase text-slate-400 mb-1.5">Твои заявки на внос</div>
           <div id="depositList" class="flex flex-col gap-1.5 max-h-36 overflow-y-auto"></div>
         </div>
       </div>
@@ -1949,21 +2054,21 @@
 
     const CASES = [
       // 1) ЛИНЕЙНЫЕ КЕЙСЫ (от стартовых до топа)
-      { id: 'c1',  cat: 'linear', name: 'Старт Моря',         chest: 'tropical', priceTenths: 50,    heroFruit: 'blade',      pool: ['rocket', 'spin', 'spring', 'bomb', 'smoke', 'blade'] },
-      { id: 'c2',  cat: 'linear', name: 'Пиратский',          chest: 'tropical', priceTenths: 90,   heroFruit: 'flame',      pool: ['smoke', 'spike', 'blade', 'flame', 'eagle', 'sand', 'ice'] },
-      { id: 'c4',  cat: 'linear', name: 'Вулканический',      chest: 'hell',     priceTenths: 240,   heroFruit: 'magma',      pool: ['ghost', 'light', 'magma', 'quake', 'spider', 'love', 'creation', 'sound'] },
-      { id: 'c6',  cat: 'linear', name: 'Морской шторм',      chest: 'ocean',    priceTenths: 450,   heroFruit: 'phoenix',    pool: ['love', 'creation', 'sound', 'phoenix', 'blizzard', 'shadow', 'portal'] },
-      { id: 'c8',  cat: 'linear', name: 'Храм Будды',         chest: 'mythic',   priceTenths: 1150,   heroFruit: 'buddha',     pool: ['blizzard', 'shadow', 'mammoth', 'gravity', 'pain', 'spirit', 'portal', 'buddha', 'lightning'] },
+      { id: 'c1',  cat: 'linear', name: 'Старт Моря',         chest: 'tropical', priceTenths: 50,    heroFruit: 'blade',      pool: ['rocket', 'spin', 'spring', 'bomb', 'smoke', 'blade', 'ice', 'magma', 'sound'] },
+      { id: 'c2',  cat: 'linear', name: 'Пиратский',          chest: 'tropical', priceTenths: 90,   heroFruit: 'flame',      pool: ['smoke', 'spike', 'blade', 'flame', 'eagle', 'sand', 'ice', 'magma', 'sound', 'blizzard'] },
+      { id: 'c4',  cat: 'linear', name: 'Вулканический',      chest: 'hell',     priceTenths: 240,   heroFruit: 'magma',      pool: ['ghost', 'light', 'magma', 'quake', 'spider', 'love', 'creation', 'sound', 'blizzard', 'buddha', 'trex'] },
+      { id: 'c6',  cat: 'linear', name: 'Морской шторм',      chest: 'ocean',    priceTenths: 450,   heroFruit: 'phoenix',    pool: ['love', 'creation', 'sound', 'phoenix', 'blizzard', 'shadow', 'portal', 'trex', 'dough'] },
+      { id: 'c8',  cat: 'linear', name: 'Храм Будды',         chest: 'mythic',   priceTenths: 1150,   heroFruit: 'buddha',     pool: ['blizzard', 'shadow', 'mammoth', 'gravity', 'pain', 'spirit', 'portal', 'buddha', 'lightning', 'dough', 'yeti'] },
       { id: 'c12', cat: 'linear', isMagnet: true, name: 'Кибер Магнит',       chest: 'magnet',    priceTenths: 4800,  heroFruit: 'magnet',     pool: ['lightning', 'trex', 'dough', 'gas', 'yeti', 'hellfire', 'tiger', 'control', 'venom', 'magnet'] },
 
       // 2) СМЕШАННЫЕ КЕЙСЫ (PERM FRUIT BOX со всеми 44 пермами + 50/50 + миксы)
       { id: 'cperm', cat: 'mixed', isPermBox: true, name: 'PERM FRUIT BOX', chest: 'perm', priceTenths: 22500, heroFruit: 'perm_dragon_west', badge: '🌟 ВСЕ 44 ПЕРМА', pool: ALL_PERM_IDS },
       { id: 'skin1', cat: 'mixed', isSkinBox: true, name: 'КЕЙС СО СКИНАМИ', chest: 'mythic', priceTenths: 3200, heroFruit: 'skin_dragon_west', badge: '🎨 22 СКИНА', pool: ALL_SKIN_IDS },
-      { id: 'c5050',   cat: 'mixed', is5050: true, name: '50/50 MAGNET',      chest: 'hell',   priceTenths: 15500,  heroFruit: 'magnet',           badge: '⚖️ 50/50', pool: ['rocket', 'magnet'] },
-      { id: 'c5050_2', cat: 'mixed', is5050: true, name: '50/50 YETI',        chest: 'winter', priceTenths: 3400,  heroFruit: 'yeti',             badge: '⚖️ 50/50', pool: ['rocket', 'yeti'] },
-      { id: 'c5050_3', cat: 'mixed', is5050: true, name: '50/50 KITSUNE',     chest: 'mythic', priceTenths: 23500,  heroFruit: 'kitsune',          badge: '⚖️ 50/50', pool: ['rocket', 'kitsune'] },
-      { id: 'c5050_4', cat: 'mixed', is5050: true, name: '50/50 DRAGON WEST', chest: 'hell',   priceTenths: 135000, heroFruit: 'dragon_west',      badge: '⚖️ 50/50', pool: ['rocket', 'dragon_west'] },
-      { id: 'c5050_5', cat: 'mixed', is5050: true, name: '50/50 DOUGH',       chest: 'cyber',  priceTenths: 1450,   heroFruit: 'dough',            badge: '⚖️ 50/50', pool: ['rocket', 'dough'] },
+      { id: 'c5050',   cat: 'mixed', is5050: true, name: '50/50 MAGNET',      chest: 'hell',   priceTenths: 11200,  heroFruit: 'magnet',           badge: '⚖️ 50/50', pool: ['rocket', 'magnet'] },
+      { id: 'c5050_2', cat: 'mixed', is5050: true, name: '50/50 YETI',        chest: 'winter', priceTenths: 2450,  heroFruit: 'yeti',             badge: '⚖️ 50/50', pool: ['rocket', 'yeti'] },
+      { id: 'c5050_3', cat: 'mixed', is5050: true, name: '50/50 KITSUNE',     chest: 'mythic', priceTenths: 16800,  heroFruit: 'kitsune',          badge: '⚖️ 50/50', pool: ['rocket', 'kitsune'] },
+      { id: 'c5050_4', cat: 'mixed', is5050: true, name: '50/50 DRAGON WEST', chest: 'hell',   priceTenths: 100000, heroFruit: 'dragon_west',      badge: '⚖️ 50/50', pool: ['rocket', 'dragon_west'] },
+      { id: 'c5050_5', cat: 'mixed', is5050: true, name: '50/50 DOUGH',       chest: 'cyber',  priceTenths: 1050,   heroFruit: 'dough',            badge: '⚖️ 50/50', pool: ['rocket', 'dough'] },
       { id: 'c10',   cat: 'mixed', name: 'Мистика',            chest: 'cyber',    priceTenths: 850,  heroFruit: 'dough',      pool: ['phoenix', 'blizzard', 'shadow', 'portal', 'buddha', 'trex', 'dough', 'gas', 'yeti'] },
 
       // 3) ALL-IN КЕЙСЫ (4 предмета — огромный риск и джекпот!)
@@ -1975,11 +2080,11 @@
       // 4) ТЕМАТИЧЕСКИЕ КЕЙСЫ (Зимние, Океан, Ад, Тропики, Кибер)
       { id: 'w3',  cat: 'themed', name: 'Снежная буря',       chest: 'winter',   priceTenths: 1250,  heroFruit: 'yeti',       badge: '❄️ ЗИМА', pool: ['blizzard', 'shadow', 'buddha', 'portal', 'dough', 'gas', 'yeti', 'hellfire'] },
       { id: 'w4',  cat: 'themed', name: 'Зимняя Кицуне',      chest: 'winter',   priceTenths: 1650,  heroFruit: 'kitsune',    badge: '❄️ ЗИМА', pool: ['blizzard', 'dough', 'yeti', 'hellfire', 'control', 'venom', 'kitsune', 'dragon_east'] },
-      { id: 'c3',  cat: 'themed', name: 'Океанический кейс',  chest: 'ocean',    priceTenths: 160,   heroFruit: 'diamond',    pool: ['sand', 'diamond', 'dark', 'ice', 'rubber', 'ghost', 'light', 'magma'] },
+      { id: 'c3',  cat: 'themed', name: 'Океанический кейс',  chest: 'ocean',    priceTenths: 160,   heroFruit: 'diamond',    pool: ['sand', 'diamond', 'dark', 'ice', 'rubber', 'ghost', 'light', 'magma', 'sound', 'blizzard', 'buddha'] },
       { id: 'c14', cat: 'themed', name: 'Адский кейс',        chest: 'hell',     priceTenths: 8200,  heroFruit: 'hellfire',   pool: ['dough', 'gas', 'yeti', 'hellfire', 'tiger', 'control', 'venom', 'dragon_east'] },
 
       // 5) КЕЙСЫ ПО РАРИТЕТНОСТИ (Голубой -> Синий -> Фиолетовый -> Розовый -> Красный)
-      { id: 'r3',  cat: 'rarity', name: 'Фиолетовый кейс',    chest: 'cyber',    priceTenths: 580,   heroFruit: 'portal',     pool: ['creation', 'sound', 'phoenix', 'blizzard', 'shadow', 'mammoth', 'gravity', 'pain', 'portal', 'buddha'] },
+      { id: 'r3',  cat: 'rarity', name: 'Фиолетовый кейс',    chest: 'cyber',    priceTenths: 580,   heroFruit: 'portal',     pool: ['creation', 'sound', 'phoenix', 'blizzard', 'shadow', 'mammoth', 'gravity', 'pain', 'portal', 'buddha', 'trex', 'dough'] },
       { id: 'r4',  cat: 'rarity', name: 'Розовый кейс',       chest: 'mythic',   priceTenths: 3200,  heroFruit: 'yeti',       pool: ['spirit', 'lightning', 'trex', 'dough', 'gas', 'yeti', 'hellfire', 'tiger', 'control', 'venom'] },
       { id: 'r5',  cat: 'rarity', name: 'Красный кейс',       chest: 'hell',     priceTenths: 29500, heroFruit: 'dragon_west',pool: ['venom', 'magnet', 'kitsune', 'dragon_east', 'dragon_west'] },
 
@@ -2275,6 +2380,33 @@
       return localId;
     }
 
+    function getMyNumericTgId() {
+      const id = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || '';
+      if (id) return String(id);
+      try {
+        const u = new URLSearchParams(window.location.search).get('uid');
+        if (u && /^\d+$/.test(u)) return u;
+      } catch (e) {}
+      return '';
+    }
+
+    function launchConfetti(count = 36) {
+      const colors = ['#38bdf8', '#a855f7', '#fbbf24', '#34d399', '#f472b6', '#ffffff'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'bff-confetti-piece';
+        const size = 6 + Math.random() * 6;
+        el.style.width = `${size}px`;
+        el.style.height = `${size * (0.6 + Math.random() * 0.8)}px`;
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = `${1.4 + Math.random() * 1.4}s`;
+        el.style.animationDelay = `${Math.random() * 0.35}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      }
+    }
+
     function performFullLocalWipe(newGlobalEpoch = 0, newUserEpoch = 0, silent = false) {
       const keepSound = state.soundOn;
       const keepBot = state.botUsername || '';
@@ -2354,20 +2486,50 @@
       });
     }
 
-    function cloudPublishBattle(room) {
-      if (!getCloudBase() || !room || room.isPrivate) return;
+    const playedCloudBattleCodes = new Set();
+
+    function markBattleCodePlayed(code) {
+      if (!code) return;
+      playedCloudBattleCodes.add(code);
+      if (!Array.isArray(state.playedBattleCodes)) state.playedBattleCodes = [];
+      if (!state.playedBattleCodes.includes(code)) {
+        state.playedBattleCodes.unshift(code);
+        if (state.playedBattleCodes.length > 40) state.playedBattleCodes.length = 40;
+      }
+    }
+
+    function isBattleCodePlayed(code) {
+      if (!code) return false;
+      return playedCloudBattleCodes.has(code) || (Array.isArray(state.playedBattleCodes) && state.playedBattleCodes.includes(code));
+    }
+
+    function cloudPublishBattle(room, extra = null) {
+      if (!getCloudBase() || !room) return Promise.resolve(null);
       const cleanCode = String(room.code || '').replace(/[^A-Za-z0-9_-]/g, '');
-      if (!cleanCode) return;
-      cloudReq(`waiting_battles/${cleanCode}`, 'PUT', {
+      if (!cleanCode) return Promise.resolve(null);
+      const myUid = getMyUidKey();
+      const payload = {
         code: room.code,
         caseIds: room.caseIds,
         maxPlayers: room.maxPlayers,
         reverse: !!room.reverse,
+        isPrivate: !!room.isPrivate,
         entryTenths: room.entryTenths,
-        playersList: (room.playersList || []).map(p => ({ name: p.name, isBot: !!p.isBot, isMe: false })),
-        creatorUid: getMyUidKey(),
-        ts: Date.now()
-      });
+        status: (extra && extra.status) ? extra.status : (room.status || 'waiting'),
+        playersList: (room.playersList || []).map(p => ({
+          name: p.name,
+          uid: p.uid || (p.isMe ? myUid : ''),
+          isBot: !!p.isBot
+        })),
+        creatorUid: room.creatorUid || myUid,
+        ts: room.ts || Date.now()
+      };
+      if (extra) {
+        if (extra.startedAt) payload.startedAt = extra.startedAt;
+        if (extra.dropsByPlayer) payload.dropsByPlayer = extra.dropsByPlayer;
+        if (typeof extra.winnerIdx === 'number') payload.winnerIdx = extra.winnerIdx;
+      }
+      return cloudReq(`waiting_battles/${cleanCode}`, 'PUT', payload);
     }
 
     function cloudRemoveBattle(code) {
@@ -2451,7 +2613,47 @@
           }
         }
 
-        // 2. Per-user reset & coin grants by @username
+        // 2a. Real-time Referral count & UID-based coin grants from Firebase!
+        const myTgId = getMyNumericTgId();
+        if (myTgId) {
+          const [refsObj, uidGrantsObj] = await Promise.all([
+            cloudReq(`referrals/${myTgId}`, 'GET'),
+            cloudReq(`user_grants_uid/${myTgId}`, 'GET')
+          ]);
+          if (refsObj && typeof refsObj === 'object') {
+            const cloudRefCount = Object.keys(refsObj).length;
+            if (cloudRefCount > (state.verifiedReferrals || 0)) {
+              const diff = cloudRefCount - (state.verifiedReferrals || 0);
+              state.verifiedReferrals = cloudRefCount;
+              saveState();
+              renderProfile();
+              if (state.activePage === 'bonus') renderBonusPage();
+              showToast(`👥 Новый реферал засчитан (+${diff})! Открыт Реферальный кейс!`);
+            }
+          }
+          if (uidGrantsObj && typeof uidGrantsObj === 'object') {
+            let addedUid = 0;
+            if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
+            Object.entries(uidGrantsObj).forEach(([gid, g]) => {
+              const key = `uid_${gid}`;
+              if (!g || state.appliedGrantIds.includes(key)) return;
+              const amt = Number(g.amount || 0);
+              if (amt !== 0 && !isNaN(amt)) {
+                state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + amt * 10) * 1000) / 1000);
+                state.appliedGrantIds.push(key);
+                addedUid += amt;
+              }
+            });
+            if (addedUid !== 0) {
+              saveState();
+              renderGlobalHeader();
+              renderProfile();
+              showToast(`🎉 За приглашённого друга начислено +${addedUid} BFF!`);
+            }
+          }
+        }
+
+        // 2b. Per-user reset & coin grants by @username
         const myUname = getMyCleanUsername();
         if (myUname) {
           const [uEpochRaw, grantsObj] = await Promise.all([
@@ -2509,33 +2711,94 @@
           }
         }
 
-        // 5. Global Waiting Battles
-        if (wbObj && typeof wbObj === 'object') {
+        // 5. Global Waiting & Active Battles (real-time 2-4 player sync!)
+        {
           const now = Date.now();
           const myUid = getMyUidKey();
-          const remoteRooms = Object.values(wbObj)
-            .filter(r => r && r.code && Array.isArray(r.caseIds) && r.caseIds.length && (now - (r.ts || 0) < 30 * 60 * 1000))
-            .sort((a, b) => (b.ts || 0) - (a.ts || 0));
-          const localMine = waitingBattles.filter(r => r.myPaid);
-          const merged = [...localMine];
-          remoteRooms.forEach(rr => {
-            if (!merged.some(m => m.code === rr.code)) {
-              merged.push({
-                code: rr.code,
-                caseIds: rr.caseIds.filter(id => CASES.some(c => c.id === id)),
-                maxPlayers: Number(rr.maxPlayers || 2),
-                reverse: !!rr.reverse,
-                isPrivate: false,
-                allowBots: false,
-                entryTenths: Number(rr.entryTenths || 0),
-                myPaid: rr.creatorUid === myUid,
-                playersList: Array.isArray(rr.playersList) ? rr.playersList : [{ name: 'Игрок', isBot: false, isMe: false }]
-              });
+          const remoteAll = (wbObj && typeof wbObj === 'object')
+            ? Object.values(wbObj).filter(r => r && r.code && Array.isArray(r.caseIds) && r.caseIds.length && (now - (r.ts || 0) < 30 * 60 * 1000))
+            : [];
+
+          let battleToAutoStart = null;
+          let lobbyChanged = false;
+          const merged = [];
+
+          remoteAll.sort((a, b) => (b.ts || 0) - (a.ts || 0)).forEach(rr => {
+            const validCases = rr.caseIds.filter(id => CASES.some(c => c.id === id));
+            if (!validCases.length) return;
+            const pList = (Array.isArray(rr.playersList) ? rr.playersList : [{ name: 'Игрок', uid: rr.creatorUid || '', isBot: false }]).map(p => ({
+              name: p.name || 'Игрок',
+              uid: p.uid || '',
+              isBot: !!p.isBot,
+              isMe: !!(p.uid && p.uid === myUid)
+            }));
+            const amIn = pList.some(p => p.isMe) || rr.creatorUid === myUid;
+            const normRoom = {
+              code: rr.code,
+              caseIds: validCases,
+              maxPlayers: Number(rr.maxPlayers || 2),
+              reverse: !!rr.reverse,
+              isPrivate: !!rr.isPrivate,
+              allowBots: false,
+              entryTenths: Number(rr.entryTenths || 0),
+              myPaid: amIn,
+              creatorUid: rr.creatorUid || '',
+              ts: rr.ts || now,
+              status: rr.status || 'waiting',
+              playersList: pList
+            };
+
+            // If a battle I'm participating in just started in Firebase -> auto-launch it for ME with exact same drops & winner!
+            if (rr.status === 'running' && Array.isArray(rr.dropsByPlayer)) {
+              const ageMs = now - Number(rr.startedAt || rr.ts || 0);
+              if (amIn && !isBattleCodePlayed(rr.code) && ageMs < 3 * 60 * 1000 && !battleRunning && !battleToAutoStart) {
+                battleToAutoStart = {
+                  room: normRoom,
+                  cloudResult: {
+                    dropsByPlayer: rr.dropsByPlayer,
+                    winnerIdx: typeof rr.winnerIdx === 'number' ? rr.winnerIdx : 0
+                  }
+                };
+              }
+              return; // running battles don't stay in waiting list
+            }
+
+            // Show public rooms to everyone, and private rooms to their participants
+            if (!normRoom.isPrivate || amIn) {
+              const prev = waitingBattles.find(x => x.code === normRoom.code);
+              if (activeLobbyCode === normRoom.code && prev && prev.playersList.length !== normRoom.playersList.length) {
+                lobbyChanged = true;
+                if (normRoom.playersList.length > prev.playersList.length) {
+                  const newest = normRoom.playersList[normRoom.playersList.length - 1];
+                  if (newest && !newest.isMe) showToast(`👤 ${newest.name} вошёл в твой батл!`);
+                }
+              }
+              merged.push(normRoom);
             }
           });
-          waitingBattles = merged.filter(r => r.caseIds && r.caseIds.length);
-          if (state.activePage === 'games' && state.activeGame === 'battles' && !activeLobbyCode && !activeBattleView) {
-            renderGameArena();
+
+          // Keep newly created local rooms for 8 seconds while PUT is in flight
+          waitingBattles.forEach(localR => {
+            if (localR.myPaid && (now - (localR.ts || 0) < 8000) && !merged.some(m => m.code === localR.code) && !isBattleCodePlayed(localR.code)) {
+              merged.unshift(localR);
+            }
+          });
+
+          waitingBattles = merged;
+
+          if (battleToAutoStart) {
+            if (state.activePage !== 'games' || state.activeGame !== 'battles') {
+              state.activeGame = 'battles';
+              switchPage('games');
+            }
+            showToast(`⚔️ Соперник вошёл! Батл #${battleToAutoStart.room.code} начинается!`);
+            executeBattleRoom(battleToAutoStart.room, false, battleToAutoStart.cloudResult, false);
+          } else if (state.activePage === 'games' && state.activeGame === 'battles') {
+            if (lobbyChanged) {
+              renderGameArena();
+            } else if (!activeLobbyCode && !activeBattleView) {
+              renderGameArena();
+            }
           }
         }
 
@@ -3195,7 +3458,7 @@
         }).join('');
       }
 
-      const chanceMap = Object.fromEntries(getPoolChances(c.pool, !!c.is5050, !!c.isMagnet, !!c.isSink).map(x => [x.id, x.chance]));
+      const chanceMap = Object.fromEntries(getPoolChances(c.pool, !!c.is5050, !!c.isMagnet, !!c.isSink, c.priceTenths).map(x => [x.id, x.chance]));
       const sortedPool = [...c.pool].map(getFruit).sort((a, b) => b.priceTenths - a.priceTenths);
       document.getElementById('casePrizesGrid').innerHTML = sortedPool.map(f => {
         const pct = chanceMap[f.id] || 0;
@@ -3227,19 +3490,53 @@
       renderCasePage();
     }
 
-    function getPoolChances(pool, is5050 = false, isMagnet = false, isSink = false) {
+    function getPoolChances(pool, is5050 = false, isMagnet = false, isSink = false, priceTenths = 0) {
       if (is5050 && pool.length === 2) {
         return [{ id: pool[0], chance: 60 }, { id: pool[1], chance: 40 }];
       }
-      // Строгий баланс шансов: у экстрим-кейсов повышенный риск (exp=2.15), у магнитных — 1.68, у обычных — 1.48
-      const exp = isSink ? 2.15 : (isMagnet ? 1.68 : 1.48);
+      const price = Math.max(10, Number(priceTenths || 0));
+      if (price > 10) {
+        const loseIds = [];
+        const winIds = [];
+        pool.forEach(id => {
+          if (getFruit(id).priceTenths > price) winIds.push(id);
+          else loseIds.push(id);
+        });
+        if (winIds.length && loseIds.length) {
+          const loseW = loseIds.map(id => 1 / Math.pow(Math.max(10, getFruit(id).priceTenths), 0.75));
+          const loseTot = loseW.reduce((a, b) => a + b, 0);
+          const avgLoseVal = loseIds.reduce((s, id, i) => s + (loseW[i] / loseTot) * getFruit(id).priceTenths, 0);
+
+          const winExp = isSink ? 1.45 : 1.25;
+          const winW = winIds.map(id => 1 / Math.pow(Math.max(10, getFruit(id).priceTenths), winExp));
+          const winTot = winW.reduce((a, b) => a + b, 0);
+          const avgWinVal = winIds.reduce((s, id, i) => s + (winW[i] / winTot) * getFruit(id).priceTenths, 0);
+
+          // Честный шанс окупиться (до 18% в обычных, 14% в магнит, 12% в экстрим) при строгом потолке RTP <= 74%
+          const desiredWinPct = isSink ? 12 : (isMagnet ? 14 : 18);
+          const maxRtpVal = price * 0.74;
+          let winPct = desiredWinPct;
+          if (avgWinVal > avgLoseVal) {
+            const maxSafeWinFrac = Math.max(0.005, (maxRtpVal - avgLoseVal) / (avgWinVal - avgLoseVal));
+            winPct = Math.min(desiredWinPct, maxSafeWinFrac * 100);
+          }
+          winPct = Math.max(0.5, Math.min(40, winPct));
+          const losePct = 100 - winPct;
+
+          const chanceMap = {};
+          loseIds.forEach((id, i) => { chanceMap[id] = losePct * (loseW[i] / loseTot); });
+          winIds.forEach((id, i) => { chanceMap[id] = winPct * (winW[i] / winTot); });
+          return pool.map(id => ({ id, chance: chanceMap[id] }));
+        }
+      }
+      const exp = isSink ? 1.45 : (isMagnet ? 1.28 : 1.15);
       const weights = pool.map(id => 1 / Math.pow(Math.max(10, getFruit(id).priceTenths), exp));
       const total = weights.reduce((a, b) => a + b, 0);
       return pool.map((id, i) => ({ id, chance: (weights[i] / total) * 100 }));
     }
 
-    function pickWeightedFromPool(pool, is5050 = false, isMagnet = false, isSink = false) {
-      const chances = getPoolChances(pool, is5050, isMagnet, isSink);
+    function pickWeightedFromPool(pool, is5050 = false, isMagnet = false, isSink = false, priceTenths = 0) {
+      const chances = getPoolChances(pool, is5050, isMagnet, isSink, priceTenths);
       let r = Math.random() * 100;
       for (let i = 0; i < chances.length; i++) {
         r -= chances[i].chance;
@@ -3249,7 +3546,7 @@
     }
 
     function rollFruitFromCase(c) {
-      return getFruit(pickWeightedFromPool(c.pool, !!c.is5050, !!c.isMagnet, !!c.isSink));
+      return getFruit(pickWeightedFromPool(c.pool, !!c.is5050, !!c.isMagnet, !!c.isSink, c.priceTenths));
     }
 
     function runCaseSpin() {
@@ -3315,7 +3612,7 @@
       const pool = activeCaseObj.pool;
       pendingDropsList = [];
       for (let k = 0; k < count; k++) {
-        const wonF = getFruit(pickWeightedFromPool(pool, !!activeCaseObj.is5050, !!activeCaseObj.isMagnet, !!activeCaseObj.isSink));
+        const wonF = getFruit(pickWeightedFromPool(pool, !!activeCaseObj.is5050, !!activeCaseObj.isMagnet, !!activeCaseObj.isSink, activeCaseObj.priceTenths));
         pendingDropsList.push(wonF);
         if (!state.bestDrop || wonF.priceTenths > (state.bestDrop.priceTenths || 0)) {
           state.bestDrop = { fruitId: wonF.id, caseName: activeCaseObj.name, priceTenths: wonF.priceTenths };
@@ -3896,14 +4193,16 @@
       return out;
     }
 
-    function executeBattleRoom(room, spectating = false) {
+    function executeBattleRoom(room, spectating = false, cloudResult = null, publishToCloud = false) {
       if (battleRunning) return;
       clearBattleTimers();
       battleRunning = true;
       room.status = 'running';
-      if (!spectating) room.myPaid = false;
+      if (!spectating) {
+        room.myPaid = false;
+        markBattleCodePlayed(room.code);
+      }
       waitingBattles = waitingBattles.filter(r => r.code !== room.code);
-      cloudRemoveBattle(room.code);
       activeLobbyCode = null;
       if (!spectating) {
         state.gamesPlayed += 1;
@@ -3911,18 +4210,53 @@
         renderGlobalHeader();
       }
 
-      const participants = [...room.playersList];
+      const myUid = getMyUidKey();
+      const participants = (room.playersList || []).map(p => ({
+        ...p,
+        isMe: p.isMe || !!(p.uid && p.uid === myUid)
+      }));
       let botNum = participants.filter(p => p.isBot).length;
       while (participants.length < room.maxPlayers) {
         botNum += 1;
-        participants.push({ name: `Бот #${botNum}`, isBot: true, isMe: false });
+        participants.push({ name: `Бот #${botNum}`, uid: '', isBot: true, isMe: false });
       }
 
-      const totals = participants.map(p => {
-        const drops = room.caseIds.map(cid => rollFruitFromCase(CASES.find(x => x.id === cid) || CASES[0]));
+      const totals = participants.map((p, pIdx) => {
+        const drops = (cloudResult && Array.isArray(cloudResult.dropsByPlayer) && Array.isArray(cloudResult.dropsByPlayer[pIdx]))
+          ? cloudResult.dropsByPlayer[pIdx].map(fid => getFruit(fid))
+          : room.caseIds.map(cid => rollFruitFromCase(CASES.find(x => x.id === cid) || CASES[0]));
         const sumTenths = drops.reduce((a, f) => a + f.priceTenths, 0);
         return { ...p, drops, sumTenths };
       });
+
+      // Compute deterministic winnerIdx upfront so BOTH players get the exact same winner!
+      let preWinnerIdx = 0;
+      if (cloudResult && typeof cloudResult.winnerIdx === 'number' && cloudResult.winnerIdx >= 0 && cloudResult.winnerIdx < totals.length) {
+        preWinnerIdx = cloudResult.winnerIdx;
+      } else {
+        let bestVal = totals[0].sumTenths;
+        for (let i = 1; i < totals.length; i++) {
+          if (room.reverse ? (totals[i].sumTenths < bestVal) : (totals[i].sumTenths > bestVal)) {
+            bestVal = totals[i].sumTenths;
+          }
+        }
+        const tiedIndices = totals.map((t, idx) => t.sumTenths === bestVal ? idx : -1).filter(idx => idx >= 0);
+        preWinnerIdx = tiedIndices[Math.floor(Math.random() * tiedIndices.length)];
+      }
+
+      // Publish running battle + exact drops + winnerIdx to Firebase so the other player(s) see the EXACT same battle!
+      const hasOtherHuman = participants.some(p => !p.isBot && !p.isMe);
+      if (!spectating && publishToCloud && hasOtherHuman) {
+        room.playersList = participants;
+        cloudPublishBattle(room, {
+          status: 'running',
+          startedAt: Date.now(),
+          dropsByPlayer: totals.map(t => t.drops.map(f => f.id)),
+          winnerIdx: preWinnerIdx
+        });
+      } else if (!spectating && !cloudResult && !hasOtherHuman) {
+        cloudRemoveBattle(room.code);
+      }
 
       activeBattleView = {
         room,
@@ -4000,14 +4334,7 @@
             // Финал батла!
             const finishTimer = setTimeout(() => {
               if (!activeBattleView) { battleRunning = false; return; }
-              let bestVal = totals[0].sumTenths;
-              for (let i = 1; i < totals.length; i++) {
-                if (room.reverse ? (totals[i].sumTenths < bestVal) : (totals[i].sumTenths > bestVal)) {
-                  bestVal = totals[i].sumTenths;
-                }
-              }
-              const tiedIndices = totals.map((t, idx) => t.sumTenths === bestVal ? idx : -1).filter(idx => idx >= 0);
-              const bestIdx = tiedIndices[Math.floor(Math.random() * tiedIndices.length)];
+              const bestIdx = preWinnerIdx;
               const winner = totals[bestIdx];
               const myWon = winner.isMe && !activeBattleView.spectating;
               const potTenths = totals.reduce((a, p) => a + p.sumTenths, 0);
@@ -4021,7 +4348,7 @@
                 activeBattleView.resultText = `🏆 Ты победил и забрал все фрукты (${fmt(potTenths)} <span class="bff-coin"></span>)!`;
                 activeBattleView.resultCls = 'text-emerald-400';
                 playTone(880, 0.16, 'triangle', 0.08);
-                showToast(`🏆 Победа в батле! +${totals.reduce((a, p) => a + p.drops.length, 0)} фрукт(а) в инвентарь`);
+                showToast(`🏆 Победа в батле! +${totals.reduce((a, p) => a + p.drops.length, 0)} фрукт(а) в инвентарь`); launchConfetti(42);
               } else {
                 activeBattleView.resultText = `🏆 Победил ${winner.name} (${fmt(winner.sumTenths)} <span class="bff-coin"></span>)`;
                 activeBattleView.resultCls = activeBattleView.spectating ? 'text-sky-300' : 'text-rose-400';
@@ -4171,7 +4498,7 @@
                 </button>
                 <button type="button" data-cb-preset="fifty" class="p-2.5 rounded-xl bg-[#1c1a2a] hover:bg-amber-500/20 border border-white/10 hover:border-amber-400 text-left transition">
                   <div class="text-[11px] font-black text-white">⚖️ 50/50 батл</div>
-                  <div class="text-[10px] text-slate-400 mt-0.5">2 кейса • 485 BFF</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">2 кейса • 350 BFF</div>
                 </button>
               </div>
             </div>
@@ -4289,7 +4616,10 @@
           allowBots: createBattleDraft.allowBots,
           entryTenths: cost,
           myPaid: true,
-          playersList: [{ name: myName, isBot: false, isMe: true }]
+          creatorUid: getMyUidKey(),
+          ts: Date.now(),
+          status: 'waiting',
+          playersList: [{ name: myName, uid: getMyUidKey(), isBot: false, isMe: true }]
         };
         createBattleDraft.caseIds = [];
         createBattleDraft.search = '';
@@ -4335,11 +4665,36 @@
           }
         };
 
-        const cancelBattleRoom = (code) => {
-          if (battleRunning) { showToast('⏳ Батл уже запущен!'); return; }
+        const cancelBattleRoom = async (code) => {
+          if (battleRunning) { showToast('⏳ Батл уже запущен — выйти нельзя!'); return; }
           const idx = waitingBattles.findIndex(r => r.code === code);
           if (idx < 0) return;
           const r = waitingBattles[idx];
+          const myUid = getMyUidKey();
+
+          // Проверяем локально: если уже зашёл соперник — выйти и отменить НЕЛЬЗЯ!
+          const hasOtherPlayerLocal = (r.playersList || []).some(p => !p.isBot && !p.isMe && p.uid !== myUid);
+          if (hasOtherPlayerLocal || r.status === 'running') {
+            showToast('🔒 В батл уже зашёл соперник — выйти и отменить нельзя!');
+            return;
+          }
+
+          // Проверяем актуальный Firebase перед отменой (чтобы нельзя было сбежать в секунду входа соперника!)
+          const cleanCode = String(code || '').replace(/[^A-Za-z0-9_-]/g, '');
+          if (getCloudBase() && cleanCode) {
+            try {
+              const live = await cloudReq(`waiting_battles/${cleanCode}`, 'GET');
+              if (live && live.code) {
+                const liveOthers = (Array.isArray(live.playersList) ? live.playersList : []).some(p => !p.isBot && p.uid && p.uid !== myUid);
+                if (live.status === 'running' || liveOthers) {
+                  showToast('🔒 Соперник уже зашёл в батл — выйти нельзя!');
+                  runCloudSyncPoll();
+                  return;
+                }
+              }
+            } catch (e) {}
+          }
+
           cloudRemoveBattle(code);
           waitingBattles.splice(idx, 1);
           if (activeLobbyCode === code) activeLobbyCode = null;
@@ -4514,9 +4869,15 @@
                       ⚡ Заполнить ботами и СТАРТ
                     </button>
                   ` : ''}
-                  <button id="lobbyCancelBtn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-950/75 hover:bg-rose-600 border border-rose-500/40 text-xs font-extrabold text-rose-200 hover:text-white transition shadow">
-                    Отменить батл
-                  </button>
+                  ${roomObj.playersList.filter(p => !p.isBot).length <= 1 ? `
+                    <button id="lobbyCancelBtn" type="button" class="px-4 py-2.5 rounded-xl bg-rose-950/75 hover:bg-rose-600 border border-rose-500/40 text-xs font-extrabold text-rose-200 hover:text-white transition shadow">
+                      Отменить батл
+                    </button>
+                  ` : `
+                    <span class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/35 text-[11px] font-black text-amber-200">
+                      🔒 Игроки в сборе — выход закрыт
+                    </span>
+                  `}
                 </div>
               ` : `
                 <div class="rounded-2xl py-2.5 px-4 bg-black/45 border border-purple-400/30 text-center text-xs sm:text-sm font-black ${activeBattleView.resultCls}">
@@ -4534,8 +4895,8 @@
                 ` : ''}
               `}
 
-              <!-- Side-by-Side Player Columns (1795930767585.png) -->
-              <div class="grid gap-3 ${maxP >= 4 ? 'grid-cols-2 sm:grid-cols-4' : ''}" style="${maxP < 4 ? gridColsStyle : ''}">
+              <!-- Side-by-Side Player Columns (mobile-friendly: always 2 cols on phone, 3-4 on wider screens) -->
+              <div class="grid gap-2.5 sm:gap-3 grid-cols-2 ${maxP === 3 ? 'sm:grid-cols-3' : (maxP >= 4 ? 'sm:grid-cols-4' : '')}">
                 ${slotsHtml}
               </div>
             </div>
@@ -4543,6 +4904,10 @@
 
           document.getElementById('battleBackToListBtn')?.addEventListener('click', () => {
             if (battleRunning) { showToast('⏳ Дождись окончания прокрута!'); return; }
+            if (lobbyRoom && lobbyRoom.playersList.filter(p => !p.isBot).length >= 2) {
+              showToast('🔒 В лобби уже зашёл соперник — дождись старта батла!');
+              return;
+            }
             activeLobbyCode = null;
             activeBattleView = null;
             renderGameArena();
@@ -4572,12 +4937,13 @@
               if (battleRunning) return;
               if (roomObj.playersList.length >= roomObj.maxPlayers) return;
               const botIdx = roomObj.playersList.filter(p => p.isBot).length + 1;
-              roomObj.playersList.push({ name: `Бот #${botIdx}`, isBot: true, isMe: false });
+              roomObj.playersList.push({ name: `Бот #${botIdx}`, uid: '', isBot: true, isMe: false });
               playTone(680, 0.08, 'triangle', 0.06);
               if (roomObj.playersList.length >= roomObj.maxPlayers) {
                 showToast('🤖 Бот присоединился! Запускаем батл!');
-                executeBattleRoom(roomObj);
+                executeBattleRoom(roomObj, false, null, true);
               } else {
+                cloudPublishBattle(roomObj);
                 showToast(`🤖 Бот #${botIdx} зашёл в лобби (${roomObj.playersList.length}/${roomObj.maxPlayers})`);
                 renderGameArena();
               }
@@ -4586,11 +4952,11 @@
               if (battleRunning) return;
               while (roomObj.playersList.length < roomObj.maxPlayers) {
                 const botIdx = roomObj.playersList.filter(p => p.isBot).length + 1;
-                roomObj.playersList.push({ name: `Бот #${botIdx}`, isBot: true, isMe: false });
+                roomObj.playersList.push({ name: `Бот #${botIdx}`, uid: '', isBot: true, isMe: false });
               }
               playTone(760, 0.1, 'triangle', 0.07);
               showToast('⚡ Все места заполнены ботами — погнали!');
-              executeBattleRoom(roomObj);
+              executeBattleRoom(roomObj, false, null, true);
             });
             document.getElementById('lobbyCancelBtn')?.addEventListener('click', () => cancelBattleRoom(roomObj.code));
           }
@@ -4670,12 +5036,12 @@
                             <button type="button" data-join-lobby-room="${r.code}" class="col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase shadow-lg">
                               ${amIn ? '⚔️ Вернуться в лобби' : '⚔️ Войти в лобби'}
                             </button>
-                            <button type="button" data-share-room="${r.code}" class="py-2 rounded-xl bg-purple-600/85 hover:bg-purple-500 text-white text-[11px] font-black">
+                            <button type="button" data-share-room="${r.code}" class="${(amIn && r.playersList.filter(p => !p.isBot).length <= 1) ? '' : 'col-span-2'} py-2 rounded-xl bg-purple-600/85 hover:bg-purple-500 text-white text-[11px] font-black">
                               📤 Позвать
                             </button>
-                            <button type="button" data-cancel-room="${r.code}" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px] font-black">
+                            ${(amIn && r.playersList.filter(p => !p.isBot).length <= 1) ? `<button type="button" data-cancel-room="${r.code}" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 text-rose-300 text-[11px] font-black">
                               ✕ Отменить
-                            </button>
+                            </button>` : ''}
                           </div>`;
                         })()}
                       </div>`;
@@ -4723,37 +5089,98 @@
           `;
 
           document.getElementById('openCreateBattleBtn')?.addEventListener('click', openCreateBattleModal);
+          const handleJoinBattleRoom = async (code, isByCode = false) => {
+            if (battleRunning) { showToast('⏳ Дождись окончания текущего батла!'); return; }
+            const cleanCode = String(code || '').replace(/[^A-Za-z0-9_-]/g, '');
+            const myUid = getMyUidKey();
+            let room = waitingBattles.find(r => r.code === code) || null;
+
+            // Fetch live state from Firebase first so we never join a cancelled or already-started room
+            if (getCloudBase() && cleanCode) {
+              try {
+                const liveCloud = await cloudReq(`waiting_battles/${cleanCode}`, 'GET');
+                if (liveCloud && liveCloud.code && Array.isArray(liveCloud.caseIds) && liveCloud.caseIds.length) {
+                  const pList = (Array.isArray(liveCloud.playersList) ? liveCloud.playersList : []).map(p => ({
+                    name: p.name || 'Игрок',
+                    uid: p.uid || '',
+                    isBot: !!p.isBot,
+                    isMe: !!(p.uid && p.uid === myUid)
+                  }));
+                  room = {
+                    code: liveCloud.code,
+                    caseIds: liveCloud.caseIds.filter(id => CASES.some(c => c.id === id)),
+                    maxPlayers: Number(liveCloud.maxPlayers || 2),
+                    reverse: !!liveCloud.reverse,
+                    isPrivate: !!liveCloud.isPrivate,
+                    allowBots: false,
+                    entryTenths: Number(liveCloud.entryTenths || 0),
+                    myPaid: pList.some(p => p.isMe),
+                    creatorUid: liveCloud.creatorUid || '',
+                    ts: liveCloud.ts || Date.now(),
+                    status: liveCloud.status || 'waiting',
+                    playersList: pList
+                  };
+                  if (liveCloud.status === 'running') {
+                    showToast('⚠️ Этот батл уже начался!');
+                    waitingBattles = waitingBattles.filter(r => r.code !== code);
+                    renderGameArena();
+                    return;
+                  }
+                } else if (!isByCode && room && !room.myPaid) {
+                  showToast('⚠️ Комната уже закрыта или отменена');
+                  waitingBattles = waitingBattles.filter(r => r.code !== code);
+                  renderGameArena();
+                  return;
+                }
+              } catch (e) {}
+            }
+
+            if (!room && isByCode) {
+              room = decodeBattleCode(code);
+              if (!room) {
+                showToast('❌ Неверный формат кода! Попроси у друга код вида BF-2N-...');
+                return;
+              }
+            }
+            if (!room) { showToast('⚠️ Комната не найдена'); return; }
+
+            const alreadyIn = room.playersList.some(p => p.isMe || (p.uid && p.uid === myUid));
+            if (!alreadyIn) {
+              if (room.playersList.length >= room.maxPlayers || room.status === 'running') {
+                showToast('👁 Комната уже заполнена! Открыт режим наблюдения.');
+                executeBattleRoom(room, true);
+                return;
+              }
+              if (!spendCoins(room.entryTenths, false)) {
+                showToast(`⚠️ Для входа в батл нужно ${fmt(room.entryTenths)} BFF!`);
+                return;
+              }
+              room.myPaid = true;
+              room.playersList.push({ name: myName, uid: myUid, isBot: false, isMe: true });
+              if (!waitingBattles.some(r => r.code === room.code)) {
+                waitingBattles.unshift(room);
+              } else {
+                waitingBattles = waitingBattles.map(r => r.code === room.code ? room : r);
+              }
+
+              if (room.playersList.length >= room.maxPlayers) {
+                showToast(`⚔️ Ты вошёл в батл #${room.code}! Запускаем у обоих игроков!`);
+                executeBattleRoom(room, false, null, true);
+                return;
+              } else {
+                await cloudPublishBattle(room);
+                showToast(`⚔️ Ты вошёл в лобби #${room.code}! Ждём остальных игроков.`);
+              }
+            }
+            activeLobbyCode = room.code;
+            lobbyCodeRevealed = false;
+            renderGameArena();
+          };
+
           document.getElementById('joinBattleCodeBtn')?.addEventListener('click', () => {
             const code = (document.getElementById('joinBattleCodeInput').value || '').trim().toUpperCase();
             if (!code) { showToast('⚠️ Введи код комнаты от друга'); return; }
-            const localFound = waitingBattles.find(r => r.code === code);
-            if (localFound) {
-              activeLobbyCode = localFound.code;
-              lobbyCodeRevealed = false;
-              renderGameArena();
-              return;
-            }
-            const decoded = decodeBattleCode(code);
-            if (!decoded) {
-              showToast('❌ Неверный формат кода! Попроси у друга код вида BF-2N-...');
-              return;
-            }
-            if (!spendCoins(decoded.entryTenths, false)) {
-              showToast(`⚠️ Для входа нужно ${fmt(decoded.entryTenths)} BFF!`);
-              return;
-            }
-            decoded.myPaid = true;
-            decoded.playersList.push({ name: myName, isBot: false, isMe: true });
-            waitingBattles.unshift(decoded);
-            if (decoded.playersList.length >= decoded.maxPlayers) {
-              showToast(`⚔️ Ты вошёл в батл друга #${decoded.code}!`);
-              executeBattleRoom(decoded);
-            } else {
-              activeLobbyCode = decoded.code;
-              lobbyCodeRevealed = false;
-              renderGameArena();
-              showToast(`⚔️ Ты вошёл в лобби #${decoded.code}! Можешь добавить бота.`);
-            }
+            handleJoinBattleRoom(code, true);
           });
 
           arena.querySelectorAll('[data-share-room]').forEach(btn => btn.addEventListener('click', () => shareBattleByCode(btn.dataset.shareRoom)));
@@ -4766,30 +5193,7 @@
             executeBattleRoom(room, true);
           }));
           arena.querySelectorAll('[data-join-lobby-room]').forEach(btn => btn.addEventListener('click', () => {
-            const code = btn.dataset.joinLobbyRoom;
-            const room = waitingBattles.find(r => r.code === code);
-            if (!room) return;
-            const alreadyIn = room.playersList.some(p => p.isMe);
-            if (!alreadyIn) {
-              if (room.playersList.length >= room.maxPlayers || room.status === 'running') {
-                showToast('👁 Комната уже заполнена! Открыт режим наблюдения.');
-                executeBattleRoom(room, true);
-                return;
-              }
-              if (!spendCoins(room.entryTenths, false)) {
-                showToast(`⚠️ Для входа в лобби нужно ${fmt(room.entryTenths)} BFF!`);
-                return;
-              }
-              room.myPaid = true;
-              room.playersList.push({ name: myName, isBot: false, isMe: true });
-              if (room.playersList.length >= room.maxPlayers) {
-                executeBattleRoom(room, false);
-                return;
-              }
-            }
-            activeLobbyCode = room.code;
-            lobbyCodeRevealed = false;
-            renderGameArena();
+            handleJoinBattleRoom(btn.dataset.joinLobbyRoom, false);
           }));
         }
 
@@ -5459,7 +5863,7 @@
             </div>
 
             <!-- 5x5 Blox Fruits Treasure Grid -->
-            <div id="minesGrid" class="grid grid-cols-5 gap-2 p-3 rounded-3xl border border-sky-400/25 shadow-[0_12px_36px_rgba(0,0,0,0.5)]" style="background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.12), transparent 55%), linear-gradient(180deg, #0d1629 0%, #100e20 100%);">
+            <div id="minesGrid" class="grid grid-cols-5 gap-1.5 sm:gap-2 p-2 sm:p-3 rounded-3xl border border-sky-400/25 shadow-[0_12px_36px_rgba(0,0,0,0.5)]" style="background: radial-gradient(circle at 50% 0%, rgba(56,189,248,0.12), transparent 55%), linear-gradient(180deg, #0d1629 0%, #100e20 100%);">
               ${Array.from({ length: 25 }, (_, i) => {
                 const isRev = bfMines.revealed.includes(i);
                 const isMine = bfMines.mines.includes(i);
@@ -5950,17 +6354,29 @@
 
         arena.innerHTML = `
           <div class="flex flex-col gap-3.5 max-w-md mx-auto">
-            <div class="rounded-3xl px-4 py-2.5 border border-sky-400/35 flex items-center justify-between" style="background: radial-gradient(circle at 85% 20%, rgba(56,189,248,0.28) 0%, transparent 50%), linear-gradient(135deg, #0d1d38 0%, #15122b 100%);">
+            <div class="rounded-3xl px-4 py-2.5 border border-sky-400/40 flex flex-wrap items-center justify-between gap-2 shadow-lg" style="background: radial-gradient(circle at 85% 20%, rgba(56,189,248,0.32) 0%, transparent 50%), linear-gradient(135deg, #0d1d38 0%, #171232 100%);">
               <div class="flex items-center gap-2 text-sm font-black text-white">
-                <span>✈️</span><span>Рейс • Blox Airlines</span>
+                <span class="text-base">✈️</span><span>Рейс • Blox Airlines</span>
               </div>
-              <span class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/35 text-[10px] font-black text-sky-200">Успей выпрыгнуть!</span>
+              <div class="flex items-center gap-1.5">
+                <span id="flightZoneBadge" class="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-[10px] font-black text-sky-200">☁️ Облака</span>
+                ${flightState.history.length ? `<span class="px-2 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-[10px] font-black text-amber-300 tabular-nums">🏆 ${Math.max(...flightState.history).toFixed(2)}x</span>` : ''}
+              </div>
             </div>
 
             ${flightState.history.length > 0 ? `<div class="flex items-center gap-1.5 overflow-x-auto pb-1">${histPills}</div>` : ''}
 
             <!-- Pro Aviator / RobUp Night Sky Cockpit -->
             <div id="flightSkyBox" class="relative h-60 rounded-3xl overflow-hidden border transition-all duration-300 ${flightState.flewAway ? 'border-rose-500/80 shadow-[0_0_32px_rgba(244,63,94,0.35)]' : (flightState.flying ? 'border-sky-400/75 shadow-[0_0_32px_rgba(56,189,248,0.3)]' : 'border-white/10')}" style="background: radial-gradient(circle at 18% 85%, rgba(56,189,248,0.22), transparent 55%), radial-gradient(circle at 85% 12%, rgba(168,85,247,0.28), transparent 55%), linear-gradient(180deg, #060d1f 0%, #0c1733 55%, #130f26 100%);">
+              <!-- Animated Speed Wind Streaks (visible while flying!) -->
+              <div id="flightWindLayer" class="absolute inset-0 pointer-events-none overflow-hidden ${flightState.flying ? '' : 'opacity-20'}">
+                <div class="flight-wind-line" style="top:18%; width:75px; animation-duration:0.85s; animation-delay:0s;"></div>
+                <div class="flight-wind-line" style="top:38%; width:110px; animation-duration:0.65s; animation-delay:0.25s;"></div>
+                <div class="flight-wind-line" style="top:62%; width:90px; animation-duration:0.95s; animation-delay:0.5s;"></div>
+                <div class="flight-wind-line" style="top:80%; width:65px; animation-duration:0.75s; animation-delay:0.15s;"></div>
+              </div>
+              <!-- Crash Boom Flash -->
+              <div id="flightCrashFlash" class="hidden absolute inset-0 z-30 pointer-events-none bg-rose-500/35 flex items-center justify-center text-6xl animate-ping">💥</div>
               <!-- Top Cockpit Telemetry HUD -->
               <div class="absolute top-2.5 left-3 right-3 z-20 flex items-center justify-between text-[10px] font-black tracking-wide pointer-events-none">
                 <span class="px-2 py-0.5 rounded-lg bg-black/45 border border-white/10 text-sky-300 tabular-nums">ALT <b id="flightAltHud" class="text-white">${flightState.flying ? Math.round((flightState.mult - 1) * 3200) : 0}м</b></span>
@@ -5997,7 +6413,7 @@
 
               <!-- Center Multiplier + Live Potential Payout -->
               <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-10">
-                <div id="flightMultEl" class="text-5xl font-black tabular-nums tracking-tight drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)] ${flightState.flewAway ? 'text-rose-400' : (flightState.cashedOut ? 'text-emerald-400' : 'text-white')}">
+                <div id="flightMultEl" class="text-4xl sm:text-5xl font-black tabular-nums tracking-tight drop-shadow-[0_6px_24px_rgba(0,0,0,0.9)] ${flightState.flewAway ? 'text-rose-400' : (flightState.cashedOut ? 'text-emerald-400' : 'text-white')}">
                   ${flightState.mult.toFixed(2)}x
                 </div>
                 <div id="flightLiveWinPill" class="mt-1 px-3 py-0.5 rounded-full text-xs font-black tabular-nums ${flightState.flying && flightState.totalBetTenths > 0 ? 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-200' : 'hidden'}">
@@ -6041,9 +6457,9 @@
 
             <!-- Controls Panel -->
             <div class="rounded-3xl p-4 bg-[#141222] border border-white/10 shadow-xl flex flex-col gap-3">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="text-xs font-extrabold text-slate-300">🪂 Авто-выход</span>
-                <div class="flex items-center gap-1">
+                <div class="flex flex-wrap items-center gap-1">
                   ${['1.5', '2.0', '3.0', '5.0'].map(v => `
                     <button type="button" data-flight-auto="${v}" class="px-2 py-1 rounded-lg text-[10px] font-black border transition ${String(flightState.autoCashout) === v ? 'bg-sky-500 text-slate-950 border-sky-300' : 'bg-[#1f1c31] text-slate-300 border-white/5 hover:bg-white/10'}">${v}x</button>
                   `).join('')}
@@ -6072,8 +6488,9 @@
                 <div class="flex items-center justify-between gap-2 mb-2">
                   <span class="text-[11px] font-extrabold text-slate-200">🍏 Ставка фруктами (${flightState.selectedInvIndices.length}/5)</span>
                   <div class="flex items-center gap-1.5">
-                    <button id="flightPickBestBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-[10px] font-black text-amber-200 transition">🔥 Лучший</button>
-                    <button id="flightResetBetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#201d30] hover:bg-white/10 text-[10px] font-bold text-slate-300 transition">↺ Сброс</button>
+                    <button id="flightPickRandBtn" type="button" class="px-2 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/35 text-[10px] font-black text-purple-200 transition">🎲 Случайный</button>
+                    <button id="flightPickBestBtn" type="button" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-[10px] font-black text-amber-200 transition">🔥 Лучший</button>
+                    <button id="flightResetBetBtn" type="button" class="px-2 py-1 rounded-lg bg-[#201d30] hover:bg-white/10 text-[10px] font-bold text-slate-300 transition">↺</button>
                   </div>
                 </div>
                 ${sortedInvWithIdx.length === 0 ? `
@@ -6124,9 +6541,32 @@
             liveWin.classList.remove('hidden');
             liveWin.textContent = `+${fmt(Math.round(flightState.totalBetTenths * m))} BFF`;
           }
+          const zBadge = document.getElementById('flightZoneBadge');
+          const mEl = document.getElementById('flightMultEl');
           if (sky && flightState.flying) {
-            if (m >= 4.0) sky.style.borderColor = 'rgba(251,191,36,0.85)';
-            else if (m >= 2.0) sky.style.borderColor = 'rgba(168,85,247,0.85)';
+            if (m >= 10.0) {
+              sky.style.borderColor = 'rgba(250,204,21,0.95)';
+              sky.style.background = 'radial-gradient(circle at 50% 45%, rgba(250,204,21,0.38), transparent 60%), linear-gradient(180deg, #1a0b2e 0%, #3b1708 55%, #160a1e 100%)';
+              sky.classList.add('flight-hyper-shake');
+              if (zBadge) zBadge.textContent = '👑 Сверхновая';
+              if (mEl) mEl.style.color = '#fde047';
+            } else if (m >= 4.5) {
+              sky.style.borderColor = 'rgba(251,146,60,0.9)';
+              sky.style.background = 'radial-gradient(circle at 80% 18%, rgba(244,63,94,0.35), transparent 55%), radial-gradient(circle at 20% 80%, rgba(251,146,60,0.28), transparent 55%), linear-gradient(180deg, #160926 0%, #2a1036 55%, #120c24 100%)';
+              sky.classList.add('flight-hyper-shake');
+              if (zBadge) zBadge.textContent = '🔥 Гиперкосмос';
+              if (mEl) mEl.style.color = '#fbbf24';
+            } else if (m >= 2.0) {
+              sky.style.borderColor = 'rgba(168,85,247,0.88)';
+              sky.style.background = 'radial-gradient(circle at 85% 15%, rgba(168,85,247,0.36), transparent 55%), radial-gradient(circle at 18% 85%, rgba(56,189,248,0.25), transparent 55%), linear-gradient(180deg, #0b0a24 0%, #1d1142 55%, #110d24 100%)';
+              sky.classList.remove('flight-hyper-shake');
+              if (zBadge) zBadge.textContent = '🌌 Стратосфера';
+              if (mEl) mEl.style.color = '#d8b4fe';
+            } else {
+              sky.classList.remove('flight-hyper-shake');
+              if (zBadge) zBadge.textContent = '☁️ Облака';
+              if (mEl) mEl.style.color = m >= 1.4 ? '#7dd3fc' : '#ffffff';
+            }
           }
         };
         if (flightState.flying || flightState.cashedOut) updateFlightVisual(flightState.mult);
@@ -6150,6 +6590,14 @@
           }
           renderGameArena();
         }));
+        document.getElementById('flightPickRandBtn')?.addEventListener('click', () => {
+          if (flightState.flying) return;
+          if (!state.inventory.length) { showToast('🎒 Инвентарь пуст!'); return; }
+          const rIdx = Math.floor(Math.random() * state.inventory.length);
+          flightState.selectedInvIndices = [rIdx];
+          playTone(620, 0.06, 'triangle', 0.05);
+          renderGameArena();
+        });
         document.getElementById('flightPickBestBtn')?.addEventListener('click', () => {
           if (flightState.flying) return;
           if (!state.inventory.length) { showToast('🎒 Инвентарь пуст!'); return; }
@@ -6195,7 +6643,7 @@
           flightState.history.unshift(flightState.mult);
           if (flightState.history.length > 15) flightState.history.pop();
           cloudPushFlightHistory(flightState.mult);
-          playWinChime(flightState.mult >= 2.5);
+          playWinChime(flightState.mult >= 2.5); if (flightState.mult >= 2.5) launchConfetti(34);
           saveState();
           renderGlobalHeader();
           renderGameArena();
@@ -6280,7 +6728,12 @@
                 if (flightState.history.length > 15) flightState.history.pop();
                 cloudPushFlightHistory(cVal);
                 flightState.statusText = `✈️ Самолёт улетел на ${cVal.toFixed(2)}x! Ставка сгорела.`;
-                playTone(185, 0.25, 'sawtooth', 0.075);
+                playTone(185, 0.28, 'sawtooth', 0.085);
+                setTimeout(() => playTone(95, 0.22, 'square', 0.06), 70);
+                const fl = document.getElementById('flightCrashFlash');
+                if (fl) fl.classList.remove('hidden');
+                const skyEl = document.getElementById('flightSkyBox');
+                if (skyEl) skyEl.classList.remove('flight-hyper-shake');
                 const pl = document.getElementById('flightPlaneSprite');
                 if (pl) pl.classList.add('plane-fly-away');
                 setTimeout(() => renderGameArena(), 480);
@@ -6345,7 +6798,7 @@
     function switchTopupTab(tab) {
       const tabs = {
         stars:   { btn: 'topupTabStarsBtn',   panel: 'topupStarsPanel',   title: '⭐ Пополнение (Звёзды и NFT)' },
-        deposit: { btn: 'topupTabDepositBtn', panel: 'topupDepositPanel', title: '🍏 Внести фрукт за монеты' },
+        deposit: { btn: 'topupTabDepositBtn', panel: 'topupDepositPanel', title: '🍏 Внос фруктов из Roblox' },
         promo:   { btn: 'topupTabPromoBtn',   panel: 'topupPromoPanel',   title: '🎟 Промокоды Blox Fruits' }
       };
       const tTitle = document.getElementById('topupModalTitle');
@@ -6935,38 +7388,45 @@
         });
       }
 
-      // Populate deposit fruit select once
+      // Populate hidden select & visual coin-free fruit picker grid
       const depSel = document.getElementById('depositFruitSelect');
       if (depSel && !depSel.options.length) {
-        depSel.innerHTML = FRUITS.map(f =>
-          `<option value="${f.id}">${f.name} (${f.val}) — +${fmt(f.priceTenths)} 🪙</option>`
-        ).join('');
+        depSel.innerHTML = FRUITS.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+        depSel.value = 'dragon_west';
       }
+      const depNickEl = document.getElementById('depositRobloxNickInput');
+      if (depNickEl && document.activeElement !== depNickEl) {
+        depNickEl.value = state.robloxNick || '';
+      }
+      renderDepositFruitGrid();
       updateDepositPreview();
       renderProfileRightTabs();
 
       const dList = document.getElementById('depositList');
       if (dList) {
         if (!state.deposits || !state.deposits.length) {
-          dList.innerHTML = `<div class="text-xs text-slate-500 text-center py-3">Заявок на внесение пока нет.</div>`;
+          dList.innerHTML = `<div class="text-xs text-slate-500 text-center py-3">Заявок на внос пока нет.</div>`;
         } else {
           dList.innerHTML = state.deposits.map(d => {
             const f = getFruit(d.fruitId);
+            const myHandle = document.getElementById('headerUsername')?.textContent || '@Farmer';
+            const msg = encodeURIComponent(`Привет! Хочу внести фрукт в Blox Fruits Farm:\n🍏 Предмет: ${f.name} ×${d.qty}\n🎮 Мой ник в Roblox: ${d.robloxNick}\n🆔 Telegram: ${myHandle}`);
+            const supUrl = `https://t.me/Blox_fruitsfarm_balans?text=${msg}`;
             return `
-              <div class="rounded-xl bg-black/40 border border-emerald-400/25 p-2.5 flex flex-col gap-1">
+              <div class="rounded-xl bg-black/40 border border-emerald-400/25 p-2.5 flex flex-col gap-1.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 min-w-0">
-                    <div class="w-7 h-7 shrink-0">${renderFruitCube(f)}</div>
-                    <span class="text-xs font-extrabold text-white truncate">${f.name} ×${d.qty}</span>
+                    <div class="w-8 h-8 shrink-0">${renderFruitCube(f)}</div>
+                    <div class="min-w-0">
+                      <div class="text-xs font-extrabold text-white truncate">${f.name} ×${d.qty}</div>
+                      <div class="text-[10px] text-slate-400">Ник: <b class="text-slate-200">${d.robloxNick}</b></div>
+                    </div>
                   </div>
-                  <span class="text-xs font-black text-emerald-300 shrink-0">+${fmt(d.totalTenths)} <span class="bff-coin"></span></span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[9px] font-black text-emerald-300 shrink-0">Внос</span>
                 </div>
-                <div class="flex items-center justify-between text-[10px] text-slate-400">
-                  <span>Ник: <b class="text-slate-200">${d.robloxNick}</b></span>
-                  <button type="button" data-del-dep="${d.uid}" class="text-rose-400 hover:text-rose-300 font-bold">Отменить</button>
-                </div>
-                <div class="text-[10px] font-bold text-sky-300">
-                  ⏳ Передай фрукт администрации бота для зачисления монет
+                <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+                  <a href="${supUrl}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-[10px] font-black text-sky-200 transition">💬 Написать поддержке</a>
+                  <button type="button" data-del-dep="${d.uid}" class="text-[10px] text-rose-400 hover:text-rose-300 font-bold">Отменить</button>
                 </div>
               </div>
             `;
@@ -6975,7 +7435,7 @@
             btn.addEventListener('click', () => {
               state.deposits = state.deposits.filter(x => x.uid !== btn.dataset.delDep);
               saveState();
-              showToast('🗑 Заявка на внесение отменена');
+              showToast('🗑 Заявка на внос отменена');
               renderProfile();
             });
           });
@@ -7009,14 +7469,45 @@
     // ==========================================
     // NAVIGATION & TELEGRAM SYNC
     // ==========================================
+    function renderDepositFruitGrid() {
+      const grid = document.getElementById('depositFruitGrid');
+      const sel = document.getElementById('depositFruitSelect');
+      if (!grid || !sel) return;
+      const q = (document.getElementById('depositFruitSearch')?.value || '').trim().toLowerCase();
+      const curId = sel.value || 'dragon_west';
+      const list = [...FRUITS].reverse().filter(f => !q || f.name.toLowerCase().includes(q) || f.id.toLowerCase().includes(q));
+      if (!list.length) {
+        grid.innerHTML = '<div class="col-span-full text-center text-[11px] text-slate-500 py-4">Фрукт не найден</div>';
+        return;
+      }
+      grid.innerHTML = list.map(f => {
+        const active = f.id === curId;
+        return `
+          <button type="button" data-dep-fruit="${f.id}" class="rounded-xl p-1.5 border transition flex flex-col items-center gap-1 ${active ? 'bg-emerald-500/25 border-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.3)]' : 'bg-[#171526] border-white/5 hover:border-white/25'}">
+            <div class="w-9 h-9">${renderFruitCube(f)}</div>
+            <span class="text-[9.5px] font-black text-white truncate w-full text-center">${f.name}</span>
+          </button>`;
+      }).join('');
+      grid.querySelectorAll('[data-dep-fruit]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sel.value = btn.dataset.depFruit;
+          playTone(620, 0.04, 'triangle', 0.04);
+          renderDepositFruitGrid();
+          updateDepositPreview();
+        });
+      });
+    }
+
     function updateDepositPreview() {
       const sel = document.getElementById('depositFruitSelect');
       const qtyEl = document.getElementById('depositQtyInput');
-      const totEl = document.getElementById('depositTotalCoins');
-      if (!sel || !qtyEl || !totEl) return;
+      const iconBox = document.getElementById('depositFruitPreviewIcon');
+      const titleEl = document.getElementById('depositSelectedTitle');
+      if (!sel || !qtyEl) return;
       const f = getFruit(sel.value || 'dragon_west');
       const qty = Math.max(1, Math.min(10, parseInt(qtyEl.value || '1', 10) || 1));
-      totEl.textContent = `+${fmt(f.priceTenths * qty)} 🪙`;
+      if (iconBox) iconBox.innerHTML = renderFruitCube(f);
+      if (titleEl) titleEl.textContent = `${f.name} ×${qty}`;
     }
 
     function renderProfileRightTabs() {}
@@ -7512,32 +8003,56 @@
       });
 
 
-      document.getElementById('depositFruitSelect').addEventListener('change', updateDepositPreview);
-      document.getElementById('depositQtyInput').addEventListener('input', updateDepositPreview);
-      document.getElementById('createDepositBtn').addEventListener('click', () => {
-        const nick = (document.getElementById('robloxNickInput').value || '').trim();
+      document.getElementById('depositFruitSelect')?.addEventListener('change', updateDepositPreview);
+      document.getElementById('depositFruitSearch')?.addEventListener('input', renderDepositFruitGrid);
+      document.getElementById('depositQtyInput')?.addEventListener('input', updateDepositPreview);
+      document.getElementById('depositQtyMinusBtn')?.addEventListener('click', () => {
+        const el = document.getElementById('depositQtyInput');
+        if (!el) return;
+        el.value = Math.max(1, (parseInt(el.value || '1', 10) || 1) - 1);
+        updateDepositPreview();
+      });
+      document.getElementById('depositQtyPlusBtn')?.addEventListener('click', () => {
+        const el = document.getElementById('depositQtyInput');
+        if (!el) return;
+        el.value = Math.min(10, (parseInt(el.value || '1', 10) || 1) + 1);
+        updateDepositPreview();
+      });
+      document.getElementById('depositRobloxNickInput')?.addEventListener('input', (e) => {
+        state.robloxNick = e.target.value;
+        const profNick = document.getElementById('robloxNickInput');
+        if (profNick) profNick.value = e.target.value;
+        saveState();
+      });
+      document.getElementById('createDepositBtn')?.addEventListener('click', () => {
+        const depNickInput = document.getElementById('depositRobloxNickInput');
+        const nick = ((depNickInput && depNickInput.value) || state.robloxNick || '').trim();
         if (nick.length < 3) {
-          showToast('⚠️ Сначала введи свой ник в Roblox!');
-          document.getElementById('robloxNickInput').focus();
+          showToast('⚠️ Введи свой ник в Roblox (минимум 3 символа)!');
+          if (depNickInput) depNickInput.focus();
           return;
         }
         const f = getFruit(document.getElementById('depositFruitSelect').value || 'dragon_west');
         const qty = Math.max(1, Math.min(10, parseInt(document.getElementById('depositQtyInput').value || '1', 10) || 1));
-        const totalTenths = f.priceTenths * qty;
         state.robloxNick = nick;
         if (!Array.isArray(state.deposits)) state.deposits = [];
         state.deposits.unshift({
           uid: `dep_${Date.now()}`,
           fruitId: f.id,
           qty,
-          totalTenths,
           robloxNick: nick,
           createdAt: Date.now()
         });
         saveState();
         playTone(780, 0.14, 'triangle', 0.08);
-        showToast(`📥 Заявка создана: ${f.name} ×${qty} (+${fmt(totalTenths)} 🪙). Передай фрукт @Blox_fruitsfarm_balans!`);
         renderProfile();
+
+        const myHandle = document.getElementById('headerUsername')?.textContent || '@Farmer';
+        const msgText = `Привет! Хочу внести фрукт в Blox Fruits Farm:\n🍏 Предмет: ${f.name} ×${qty}\n🎮 Мой ник в Roblox: ${nick}\n🆔 Telegram: ${myHandle}`;
+        const supportUrl = `https://t.me/Blox_fruitsfarm_balans?text=${encodeURIComponent(msgText)}`;
+        showToast(`💬 Заявка создана! Открываем чат с поддержкой @Blox_fruitsfarm_balans...`);
+        if (tg && tg.openTelegramLink) tg.openTelegramLink(supportUrl);
+        else window.open(supportUrl, '_blank');
       });
 
       document.getElementById('soundToggleBtn').addEventListener('click', () => {
@@ -7623,6 +8138,16 @@
         if (!isNaN(urlRefs) && urlRefs > (state.verifiedReferrals || 0)) {
           state.verifiedReferrals = urlRefs;
           saveState();
+        }
+        const spRaw = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) ? String(tg.initDataUnsafe.start_param) : '';
+        const refFromStart = spRaw.startsWith('ref_') ? spRaw.slice(4) : '';
+        const refIdParam = (params.get('ref') || refFromStart || '').trim();
+        const myNumId = getMyNumericTgId();
+        if (refIdParam && /^\d+$/.test(refIdParam) && myNumId && refIdParam !== myNumId && !localStorage.getItem('bff_ref_confirmed_' + refIdParam)) {
+          localStorage.setItem('bff_ref_confirmed_' + refIdParam, '1');
+          const myDisp = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) ? tg.initDataUnsafe.user.first_name : 'Игрок';
+          cloudReq(`referrals/${refIdParam}/${myNumId}`, 'PUT', { uid: Number(myNumId), name: String(myDisp).slice(0, 32), ts: Date.now() });
+          cloudReq(`user_grants_uid/${refIdParam}/ref_${myNumId}`, 'PUT', { amount: 2.0, reason: 'referral', ts: Date.now() });
         }
         const urlBot = (params.get('bot') || '').replace(/^@/, '').trim();
         if (urlBot) {
@@ -7717,6 +8242,39 @@
           }, 320);
         }
       } catch (e) {}
+
+      // Copy referral link directly from Profile
+      document.getElementById('profileCopyRefLinkBtn')?.addEventListener('click', () => {
+        const myId = getMyNumericTgId();
+        const botU = state.botUsername || '';
+        if (!myId || !botU) {
+          showToast('👥 Открой раздел «Рефералы» в боте, чтобы получить свою ссылку!');
+          return;
+        }
+        const link = `https://t.me/${botU}?start=ref_${myId}`;
+        navigator.clipboard?.writeText(link).catch(() => {});
+        showToast('📋 Реферальная ссылка скопирована! Отправь её другу.');
+      });
+
+      // Quick sell junk fruits (< 2 BFF) in inventory
+      document.getElementById('invSellJunkBtn')?.addEventListener('click', () => {
+        const junk = [];
+        const keep = [];
+        state.inventory.forEach(item => {
+          const fr = getFruit(item.fruitId);
+          if (fr.priceTenths < 20) junk.push(fr.priceTenths);
+          else keep.push(item);
+        });
+        if (!junk.length) { showToast('✨ В инвентаре нет дешёвого хлама (< 2 BFF)!'); return; }
+        const sumT = junk.reduce((a, b) => a + b, 0);
+        state.inventory = keep;
+        state.balanceTenths = Math.round((state.balanceTenths + sumT) * 1000) / 1000;
+        playTone(760, 0.1, 'triangle', 0.06);
+        saveState();
+        renderGlobalHeader();
+        renderProfile();
+        showToast(`🧹 Продано ${junk.length} дешёвых фрукт(а) за +${fmt(sumT)} BFF!`);
+      });
 
       // Profile Referrals toggle
       const pRefBtn = document.getElementById('profileRefToggleBtn');
@@ -8047,6 +8605,9 @@
       if (getCloudBase()) {
         runCloudSyncPoll();
         setInterval(runCloudSyncPoll, 3500);
+        setInterval(() => {
+          if (activeLobbyCode && !battleRunning) runCloudSyncPoll();
+        }, 1800);
       }
     }
 
