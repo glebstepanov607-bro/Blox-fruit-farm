@@ -588,6 +588,120 @@
       text-shadow: 0 0 10px rgba(125, 211, 252, 0.9);
       animation: winterSnowFall linear infinite;
     }
+    /* New Year Festive Garland under Header */
+    .ny-garland {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 100%;
+      height: 10px;
+      pointer-events: none;
+      overflow: hidden;
+      margin-bottom: 2px;
+    }
+    @keyframes nyBulbBlink {
+      0%, 100% { opacity: 1; transform: scale(1.08); }
+      50% { opacity: 0.42; transform: scale(0.88); }
+    }
+    .ny-bulb {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      animation: nyBulbBlink 1.5s ease-in-out infinite;
+    }
+    .ny-bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 8px #ef4444; animation-delay: 0s; }
+    .ny-bulb:nth-child(4n+2) { background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation-delay: 0.35s; }
+    .ny-bulb:nth-child(4n+3) { background: #facc15; box-shadow: 0 0 8px #facc15; animation-delay: 0.7s; }
+    .ny-bulb:nth-child(4n+4) { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation-delay: 1.05s; }
+    @keyframes snowballFly {
+      0% { transform: translate(-20vw, 75vh) scale(0.5) rotate(0deg); opacity: 1; }
+      65% { transform: translate(45vw, 35vh) scale(1.35) rotate(320deg); opacity: 1; }
+      100% { transform: translate(55vw, 42vh) scale(2.4) rotate(420deg); opacity: 0; }
+    }
+    .ny-snowball-fx {
+      position: fixed;
+      top: 0; left: 0;
+      z-index: 9985;
+      pointer-events: none;
+      font-size: 46px;
+      filter: drop-shadow(0 0 14px rgba(186,230,253,0.95));
+      animation: snowballFly 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    /* Snow caps & icicles on EVERY case card in Winter Mode */
+    body.winter-mode .case-card {
+      position: relative;
+      overflow: visible !important;
+      background-image: linear-gradient(180deg, rgba(186, 230, 253, 0.14) 0%, rgba(11, 24, 45, 0.92) 34%, rgba(7, 17, 34, 0.96) 100%) !important;
+    }
+    body.winter-mode .case-card::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 6%;
+      right: 6%;
+      height: 11px;
+      border-radius: 9999px 9999px 10px 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 70%, rgba(186,230,253,0.7) 100%);
+      box-shadow: 0 3px 10px rgba(186, 230, 253, 0.65), inset 0 -2px 4px rgba(56, 189, 248, 0.35);
+      pointer-events: none;
+      z-index: 5;
+    }
+    body.winter-mode .case-card::after {
+      content: '❄️';
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 10px;
+      opacity: 0.72;
+      pointer-events: none;
+      z-index: 6;
+    }
+    /* Flying Santa Sleigh across the sky */
+    @keyframes santaSleighFly {
+      0% { transform: translateX(-260px) translateY(16px) rotate(-3deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateX(48vw) translateY(-10px) rotate(2deg); opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateX(115vw) translateY(8px) rotate(-2deg); opacity: 0; }
+    }
+    .santa-sleigh-flyer {
+      position: fixed;
+      top: 74px;
+      left: 0;
+      z-index: 9982;
+      pointer-events: none;
+      white-space: nowrap;
+      font-size: 26px;
+      filter: drop-shadow(0 0 14px rgba(250, 204, 21, 0.85));
+      animation: santaSleighFly 6.5s linear forwards;
+    }
+    /* Winter Frosty Profile Cards */
+    .winter-profile-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(14, 52, 92, 0.72) 0%, rgba(10, 25, 49, 0.94) 45%, rgba(7, 17, 34, 0.98) 100%) !important;
+      border-color: rgba(186, 230, 253, 0.42) !important;
+      box-shadow: 0 12px 32px rgba(2, 132, 199, 0.28), inset 0 2px 16px rgba(224, 242, 254, 0.16) !important;
+    }
+    .winter-profile-card::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: 10%;
+      right: 10%;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
+      box-shadow: 0 2px 10px rgba(186, 230, 253, 0.7);
+      pointer-events: none;
+    }
+    @keyframes treeLightsPulse {
+      0%, 100% { filter: drop-shadow(0 0 10px rgba(250,204,21,0.75)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 18px rgba(56,189,248,0.9)); transform: scale(1.03); }
+    }
+    .ny-tree-interactive {
+      animation: treeLightsPulse 2.8s ease-in-out infinite;
+      cursor: pointer;
+    }
 
     /* Clickable Coin Rain (+0.1 BFF per click!) */
     @keyframes coinRainDrop {
@@ -872,10 +986,7 @@
   </div>
 
   <!-- Top Navigation Header -->
-  <!-- Global Admin Announcement Banner -->
-  <div id="globalAnnounceBanner" class="hidden sticky top-0 z-50 w-full px-3 py-2 bg-gradient-to-r from-sky-600 via-orange-500 to-amber-500 text-slate-950 font-black text-xs text-center shadow-lg">
-    <span id="globalAnnounceText"></span>
-  </div>
+
   <!-- Global Maintenance Overlay (regular users only, admins bypass!) -->
   <div id="globalMaintenanceOverlay" class="hidden fixed inset-0 z-[9998] bg-[#06101f]/95 backdrop-blur-xl flex-col items-center justify-center p-6 text-center gap-4">
     <div class="text-6xl animate-bounce">🛠</div>
@@ -931,10 +1042,19 @@
           <button
             id="openProfileBtn"
             type="button"
-            class="flex items-center gap-1.5 bg-[#112442] hover:bg-[#173057] border border-sky-400/35 rounded-xl px-1.5 sm:px-2 py-1 transition shrink-0"
+            data-page="profile"
+            class="flex items-center gap-1.5 bg-[#112442] hover:bg-[#173057] border border-rose-400/45 rounded-xl px-1.5 sm:px-2 py-1 transition shrink-0 relative cursor-pointer"
           >
-            <div id="headerAvatar" class="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-br from-sky-500 to-orange-500 flex items-center justify-center text-[10px] font-black text-white shrink-0">
-              F
+            <div class="relative w-6 h-6 shrink-0">
+              <div id="headerAvatar" class="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-br from-sky-500 to-orange-500 flex items-center justify-center text-[10px] font-black text-white">
+                F
+              </div>
+              <!-- Красная новогодняя шапка на аватарке -->
+              <svg viewBox="0 0 64 44" class="pointer-events-none absolute -top-3 -left-1.5 w-8 h-6 drop-shadow-[0_2px_4px_rgba(0,0,0,0.65)]" style="transform: rotate(-12deg);">
+                <path d="M10 30 C16 6, 42 2, 55 18 C47 16, 42 22, 46 30 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+                <rect x="6" y="27" width="42" height="9" rx="4.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                <circle cx="55" cy="19" r="5.5" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+              </svg>
             </div>
             <div class="hidden md:block text-left leading-tight">
               <div class="text-[9px] text-slate-400">Telegram</div>
@@ -946,6 +1066,9 @@
 
       <!-- ROW 2: ALL 7 Navigation Tabs (ALWAYS visible & scrollable on every phone!) -->
       <nav class="w-full flex items-center gap-1 overflow-x-auto no-scrollbar pt-1.5 border-t border-sky-400/20" style="display:flex; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;">
+        <button id="headerAdminNavBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wide items-center gap-1 shrink-0 whitespace-nowrap bg-gradient-to-r from-rose-600 to-orange-500 border border-amber-300/60 text-white shadow-[0_0_14px_rgba(244,63,94,0.55)]">
+          <span>🛡</span><span>Админ</span>
+        </button>
         <button type="button" data-page="home" class="nav-pill active px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
           <span>🏠</span><span>Главное</span>
         </button>
@@ -969,10 +1092,16 @@
           <span>📋</span><span>Квесты</span>
           <span id="questDot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
         </button>
-        <button id="headerAdminNavBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wide items-center gap-1 shrink-0 whitespace-nowrap bg-gradient-to-r from-rose-600/80 to-orange-500/80 border border-rose-300/40 text-white shadow">
-          <span>🛡</span><span>Админ</span>
+        <button type="button" data-page="abuse" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap border border-rose-400/35 bg-rose-500/15 text-rose-200">
+          <span>🎅</span><span>Админ Абьюз</span>
         </button>
       </nav>
+      <div class="ny-garland" aria-hidden="true">
+        <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+        <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+        <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+        <span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span><span class="ny-bulb"></span>
+      </div>
     </div>
   </header>
   <!-- Floating Games Dropdown Menu (exact 1000026352.jpg style!) -->
@@ -1008,6 +1137,26 @@
         <div class="text-xs font-black uppercase text-white">Батлы</div>
         <div class="text-[10px] text-slate-300 mt-0.5">Сражайся с игроками</div>
       </button>
+      <button type="button" data-open-game="wheel" class="dd-tile rounded-2xl p-4 text-left border border-rose-400/35" style="background: radial-gradient(circle at 50% 0%, rgba(239,68,68,0.58) 0%, rgba(127,29,29,0.3) 55%, #161423 100%);">
+        <div class="text-2xl text-white mb-2">🎡</div>
+        <div class="text-xs font-black uppercase text-white">Колесо 2027</div>
+        <div class="text-[10px] text-amber-200 mt-0.5">Новогоднее до ×25</div>
+      </button>
+      <button type="button" data-open-game="tower" class="dd-tile rounded-2xl p-4 text-left border border-cyan-400/35" style="background: radial-gradient(circle at 50% 0%, rgba(14,165,233,0.58) 0%, rgba(12,74,110,0.3) 55%, #161423 100%);">
+        <div class="text-2xl text-white mb-2">🗼</div>
+        <div class="text-xs font-black uppercase text-white">Ледяная Башня</div>
+        <div class="text-[10px] text-sky-200 mt-0.5">Открывай подарки ×12.5</div>
+      </button>
+      <button type="button" data-open-game="sleigh" class="dd-tile rounded-2xl p-4 text-left border border-amber-300/45" style="background: radial-gradient(circle at 50% 0%, rgba(234,179,8,0.58) 0%, rgba(185,28,28,0.32) 55%, #161423 100%);">
+        <div class="text-2xl text-white mb-2">🛷</div>
+        <div class="text-xs font-black uppercase text-white">Сани Санты</div>
+        <div class="text-[10px] text-amber-200 mt-0.5">Лети и лови до ×15+</div>
+      </button>
+      <button type="button" data-open-game="snowball" class="dd-tile rounded-2xl p-4 text-left border border-sky-300/45" style="background: radial-gradient(circle at 50% 0%, rgba(125,211,252,0.55) 0%, rgba(30,58,138,0.35) 55%, #161423 100%);">
+        <div class="text-2xl text-white mb-2">❄️</div>
+        <div class="text-xs font-black uppercase text-white">Угадай Сугроб</div>
+        <div class="text-[10px] text-sky-100 mt-0.5">Кидай снежок до ×4.5</div>
+      </button>
     </div>
   </div>
 
@@ -1042,11 +1191,11 @@
           style="background: radial-gradient(circle at 82% 45%, rgba(168,85,247,0.38) 0%, rgba(15,23,42,0.1) 52%), radial-gradient(circle at 65% 65%, rgba(56,189,248,0.22) 0%, transparent 45%), linear-gradient(135deg, #160e2a 0%, #0d0b1a 55%, #190f30 100%);"
         >
           <div class="relative z-10 max-w-md text-center sm:text-left">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-purple-500/25 border border-purple-400/40 text-[10px] font-extrabold uppercase tracking-wider text-purple-200 mb-2.5">
-              ⚡ ВСЕ 44 ФРУКТА BLOX FRUITS • ТИР-ЛИСТ 2026
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/25 border border-sky-300/50 text-[10px] font-extrabold uppercase tracking-wider text-sky-100 mb-2.5">
+              🎄 ЗИМНЕЕ ОБНОВЛЕНИЕ 2027 • СНЕГ, ЁЛКА И САНИ САНТЫ ❄️
             </div>
             <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-none text-white drop-shadow-lg">
-              <span class="text-purple-300">98% RTP</span><br />ЛУЧШИЙ ДРОП
+              <span class="text-sky-300">❄️ НОВЫЙ ГОД</span><br />BLOX FRUITS FARM
             </h1>
             <p class="text-xs sm:text-sm text-slate-200 mt-2.5 leading-relaxed">
               Выбивай <b>Dragon West (4000 <span class="bff-coin"></span> • 3.6B)</b>, <b>Dragon East (3350 <span class="bff-coin"></span> • 3B)</b> и <b>Kitsune (1300 <span class="bff-coin"></span> • 600M)</b>, фарми энергию на Ферме и выводи призы примерно через 20 дней!
@@ -1066,7 +1215,33 @@
               >
                 🍏 Ферма (100 кликов)
               </button>
+              <button
+                id="callSantaSleighBtn"
+                type="button"
+                class="px-3.5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-red-600/80 to-amber-500/80 hover:brightness-110 text-white border border-amber-300/50 transition shadow-lg"
+              >
+                🛷 Позвать Санту!
+              </button>
             </div>
+          </div>
+          <!-- Интерактивная Новогодняя Ёлочка (кликай для магии и звона!) -->
+          <div id="nyInteractiveTree" title="Нажми на ёлочку!" class="ny-tree-interactive relative z-10 shrink-0 flex flex-col items-center select-none mt-2 sm:mt-0">
+            <svg viewBox="0 0 120 145" class="w-24 h-28 sm:w-28 sm:h-32">
+              <polygon points="60,4 65,17 79,17 68,25 72,38 60,30 48,38 52,25 41,17 55,17" fill="#facc15" stroke="#fef08a" stroke-width="1.5"/>
+              <polygon points="60,26 28,64 92,64" fill="#15803d" stroke="#86efac" stroke-width="1.5"/>
+              <polygon points="60,48 20,94 100,94" fill="#166534" stroke="#86efac" stroke-width="1.5"/>
+              <polygon points="60,72 12,124 108,124" fill="#14532d" stroke="#bae6fd" stroke-width="2"/>
+              <rect x="50" y="124" width="20" height="16" rx="3" fill="#78350f"/>
+              <!-- Снег на ветках -->
+              <path d="M28 64 Q44 58 60 63 Q76 58 92 64" fill="none" stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M20 94 Q40 88 60 93 Q80 88 100 94" fill="none" stroke="#e0f2fe" stroke-width="4" stroke-linecap="round"/>
+              <path d="M12 124 Q36 118 60 123 Q84 118 108 124" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
+              <!-- Новогодние шарики -->
+              <circle cx="52" cy="52" r="4.5" fill="#ef4444"/><circle cx="70" cy="56" r="4" fill="#38bdf8"/>
+              <circle cx="42" cy="82" r="5" fill="#facc15"/><circle cx="62" cy="78" r="4.5" fill="#ef4444"/><circle cx="80" cy="84" r="4.5" fill="#a855f7"/>
+              <circle cx="34" cy="110" r="5" fill="#38bdf8"/><circle cx="56" cy="108" r="5.5" fill="#facc15"/><circle cx="78" cy="112" r="5" fill="#ef4444"/><circle cx="92" cy="116" r="4" fill="#22c55e"/>
+            </svg>
+            <span class="px-2 py-0.5 rounded-full bg-sky-950/80 border border-sky-300/40 text-[9px] font-black text-sky-200 -mt-1">🎄 Нажми на ёлку!</span>
           </div>
 
           <div class="relative z-10 flex items-center justify-center gap-1 sm:gap-2 shrink-0">
@@ -1079,10 +1254,11 @@
         <!-- Cases Section Header & Filters -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-2.5">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-500/25 via-purple-500/25 to-cyan-500/25 border border-sky-400/35 text-xs font-black uppercase tracking-wider text-sky-100">
-            ✦ 30 Тематических Кейсов Blox Fruits
+            🎄 Новогодние и Тематические Кейсы Blox Fruits 2027
           </div>
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-            <button type="button" data-case-cat="all" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-purple-600 text-white shrink-0">Все категории</button>
+            <button type="button" data-case-cat="all" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-gradient-to-r from-rose-600 to-sky-600 text-white shrink-0">Все категории</button>
+            <button type="button" data-case-cat="newyear" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-rose-500/20 text-rose-200 border border-rose-400/45 shrink-0">🎄 Новогодние 2027</button>
             <button type="button" data-case-cat="magnet" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-white/5 text-rose-300 border border-rose-400/35 shrink-0">🧲 Магнитные</button>
             <button type="button" data-case-cat="linear" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-white/5 text-teal-300 border border-teal-400/30 shrink-0">⚡ Линейные</button>
             <button type="button" data-case-cat="mixed" class="case-cat-btn px-3 py-1 rounded-xl text-[11px] font-extrabold bg-white/5 text-pink-300 border border-pink-400/30 shrink-0">🎁 Смешанные / PERM</button>
@@ -1489,22 +1665,25 @@
       <!-- PAGE 7: ПРОФИЛЬ + ИНВЕНТАРЬ + ВЫВОД   -->
       <!-- ===================================== -->
       <section id="page-profile" class="page-section hidden flex-col gap-4">
-        <div class="rounded-3xl p-4 sm:p-5 border border-amber-400/30 relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-3" style="background: radial-gradient(circle at 80% 25%, rgba(250,204,21,0.22) 0%, transparent 50%), radial-gradient(circle at 15% 80%, rgba(14,165,233,0.25) 0%, transparent 52%), linear-gradient(135deg, #12182b 0%, #0d1020 60%, #1b132a 100%);">
+        <div class="winter-profile-card rounded-3xl p-4 sm:p-5 border border-sky-300/45 relative overflow-hidden flex flex-col sm:flex-row items-center justify-between gap-3" style="background: radial-gradient(circle at 80% 20%, rgba(186,230,253,0.32) 0%, transparent 52%), radial-gradient(circle at 15% 85%, rgba(239,68,68,0.22) 0%, transparent 50%), linear-gradient(135deg, #071e3d 0%, #0b2c52 55%, #07172e 100%);">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400/25 to-sky-500/25 border border-amber-300/45 flex items-center justify-center text-2xl shadow-lg">🏴‍☠️</div>
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-400/30 to-rose-500/30 border border-sky-200/50 flex items-center justify-center text-2xl shadow-lg">❄️</div>
             <div>
-              <div class="text-[10px] font-black uppercase tracking-widest text-amber-300">BLOX FRUITS • КАРТА ПИРАТА</div>
-              <h2 class="text-xl sm:text-2xl font-black uppercase tracking-wider text-white leading-tight">ПРОФИЛЬ ИГРОКА</h2>
+              <div class="text-[10px] font-black uppercase tracking-widest text-sky-200">🎄 ЗИМНИЙ СЕЗОН 2027 • КАРТА ПИРАТА</div>
+              <h2 class="text-xl sm:text-2xl font-black uppercase tracking-wider text-white leading-tight">❄️ ЗИМНИЙ ПРОФИЛЬ</h2>
             </div>
           </div>
-          <div id="pirateRankBadge" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400/25 to-orange-500/25 border border-amber-300/50 text-xs font-black text-amber-200 uppercase tracking-wider">⚓ Моряк Морей</div>
+          <div class="flex items-center gap-2 flex-wrap justify-center">
+            <span class="px-3 py-1 rounded-full bg-rose-500/25 border border-rose-300/45 text-[10px] font-black text-rose-100 uppercase">🎅 NEW YEAR 2027</span>
+            <div id="pirateRankBadge" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-400/25 to-cyan-400/25 border border-sky-200/50 text-xs font-black text-sky-100 uppercase tracking-wider">❄️ Зимний Фармер</div>
+          </div>
         </div>
 
         <!-- 3-Column Layout matching 1000026384.jpg & 1000026385.jpg -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
           <!-- LEFT COLUMN: ЛУЧШИЙ ДРОП + ЛЮБИМЫЙ КЕЙС -->
           <div class="lg:col-span-4 flex flex-col gap-3">
-            <div class="rounded-3xl p-5 bg-[#0b182d] border border-white/10 flex flex-col items-center text-center gap-3">
+            <div class="winter-profile-card rounded-3xl p-5 bg-[#0b182d] border border-sky-300/35 flex flex-col items-center text-center gap-3">
               <div class="text-[11px] font-black uppercase tracking-widest text-amber-300">✦ Лучший дроп</div>
               <div id="profileBestDropBox" class="w-full rounded-2xl p-4 bg-gradient-to-b from-amber-500/12 to-black/45 border border-amber-400/20 flex flex-col items-center gap-2 min-h-[180px] justify-center">
                 <div class="text-xs text-slate-500">Открой кейс, чтобы появился лучший дроп</div>
@@ -1522,7 +1701,7 @@
 
           <!-- CENTER COLUMN: IDENTITY + BALANCE + РЕФЕРАЛЫ + ПРОМОКОДЫ + СТАТИСТИКА -->
           <div class="lg:col-span-4 flex flex-col gap-3">
-            <div class="rounded-3xl p-5 bg-[#0b182d] border border-white/10 flex flex-col items-center gap-4">
+            <div class="winter-profile-card rounded-3xl p-5 bg-[#0b182d] border border-sky-300/35 flex flex-col items-center gap-4">
               <!-- Top ID Bar -->
               <div class="w-full rounded-2xl px-3.5 py-2.5 bg-black/40 border border-white/10 flex items-center justify-between gap-2 text-xs">
                 <div class="truncate">
@@ -1532,9 +1711,24 @@
                 <span id="profileTgId" class="text-[10px] font-bold text-slate-500 shrink-0">ID: —</span>
               </div>
 
-              <!-- Big Glowing Telegram Avatar -->
-              <div id="profileAvatar" class="w-24 h-24 rounded-full bg-gradient-to-br from-sky-500 to-orange-500 border-2 border-purple-400/80 shadow-[0_0_28px_rgba(168,85,247,0.45)] flex items-center justify-center text-2xl font-black text-white overflow-hidden">
-                BF
+              <!-- Big Glowing Telegram Avatar with Red Santa Hat -->
+              <div class="relative inline-flex items-center justify-center mt-4">
+                <div id="profileAvatar" class="w-24 h-24 rounded-full bg-gradient-to-br from-sky-500 to-orange-500 border-2 border-rose-400/85 shadow-[0_0_28px_rgba(244,63,94,0.45)] flex items-center justify-center text-2xl font-black text-white overflow-hidden">
+                  BF
+                </div>
+                <svg viewBox="0 0 120 82" class="pointer-events-none absolute -top-9 -left-4 w-28 h-20 drop-shadow-[0_6px_12px_rgba(0,0,0,0.7)]" style="transform: rotate(-14deg);">
+                  <defs>
+                    <linearGradient id="santaRedGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ef4444"/>
+                      <stop offset="65%" stop-color="#dc2626"/>
+                      <stop offset="100%" stop-color="#991b1b"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M18 56 C28 10, 82 2, 106 34 C90 29, 80 41, 86 56 Z" fill="url(#santaRedGrad)" stroke="#7f1d1d" stroke-width="2.5"/>
+                  <path d="M36 28 C52 16, 74 16, 90 28" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round"/>
+                  <rect x="11" y="50" width="80" height="17" rx="8.5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+                  <circle cx="106" cy="36" r="10.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+                </svg>
               </div>
 
               <!-- БАЛАНС + Пополнить -->
@@ -1726,6 +1920,68 @@
         </div>
       </section>
 
+      <!-- PAGE 8: АДМИН АБЬЮЗ (Новогодний Центр Ивентов, Голосование, Таймер, Подарок под Ёлкой) -->
+      <section id="page-abuse" class="page-section hidden flex-col gap-3.5 max-w-2xl mx-auto w-full">
+        <div class="rounded-3xl p-5 bg-gradient-to-br from-[#2a0c1c] via-[#0c1d38] to-[#081529] border border-rose-400/40 shadow-[0_12px_36px_rgba(239,68,68,0.2)] flex flex-col gap-3 relative overflow-hidden">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/40 text-[10px] font-black uppercase tracking-wider text-rose-200">
+                🎅 НОВОГОДНИЙ СЕЗОН 2027
+              </div>
+              <h2 class="text-xl sm:text-2xl font-black text-white mt-1.5">⚡ Админ Абьюз Арена</h2>
+              <p class="text-xs text-slate-300 mt-1">Следи за ивентами сервера в реальном времени, голосуй за следующий абьюз, кидай снежки и забирай подарок под ёлкой!</p>
+            </div>
+            <div class="text-4xl sm:text-5xl select-none shrink-0">🎄</div>
+          </div>
+
+          <div class="rounded-2xl p-3 bg-black/40 border border-sky-400/30 flex items-center justify-between gap-2 flex-wrap">
+            <div class="text-[11px] font-black uppercase text-sky-200">🎆 До Нового Года 2027:</div>
+            <div id="nyCountdownText" class="text-sm sm:text-base font-black text-amber-300 tabular-nums tracking-wide">--д --ч --м --с</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="abuseThrowSnowballBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-gradient-to-r from-sky-500 to-cyan-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase shadow-lg transition">
+              ☃️ Кинуть снежок!
+            </button>
+            <button id="abuseToggleSnowBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-sky-300/35 text-sky-100 text-xs font-black uppercase transition">
+              ❄️ Снегопад: ВКЛ
+            </button>
+          </div>
+          <button id="abuseOpenAdminPanelBtn" type="button" class="hidden w-full py-3 rounded-2xl bg-gradient-to-r from-rose-600 via-red-500 to-amber-500 hover:brightness-110 text-white text-xs font-black uppercase tracking-wider shadow-[0_0_20px_rgba(244,63,94,0.5)] transition">
+            🛡 Открыть Админ-панель
+          </button>
+        </div>
+
+        <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-[#102a1e] via-[#0c1d30] to-[#111526] border border-emerald-400/35 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <div class="text-xs font-black uppercase text-emerald-300">🎁 Подарок под Ёлкой (раз в 24ч)</div>
+            <div class="text-[11px] text-slate-300">Бесплатный новогодний бонус: <b class="text-amber-300">+0.5 — +3.0 BFF</b> и <b class="text-sky-300">100% энергии</b>!</div>
+            <div id="nyGiftStatusText" class="text-[10px] font-bold text-emerald-200 mt-0.5">Доступен прямо сейчас!</div>
+          </div>
+          <button id="claimNyGiftBtn" type="button" class="px-4 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase shrink-0 shadow-lg transition">
+            🎄 Забрать
+          </button>
+        </div>
+
+        <div class="panel rounded-3xl p-4 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-black uppercase text-sky-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              📡 Радар Админ-Абьюза
+            </div>
+            <span id="abuseActiveBadge" class="px-2 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/35 text-[10px] font-black text-sky-200">❄️ Зимний сезон</span>
+          </div>
+          <div id="abuseLiveStatusGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+        </div>
+
+        <div class="panel rounded-3xl p-4 flex flex-col gap-3">
+          <div>
+            <div class="text-xs font-black uppercase text-rose-300">🗳 Заказать Админ-Абьюз (Голосование)</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">Нажми за какой ивент голосуешь — голоса обновляются у всех онлайн!</div>
+          </div>
+          <div id="abuseVotesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -2325,12 +2581,7 @@
         </div>
         <!-- Глобальные спец-инструменты: Баннер, Мега-дождь, Звуки, Тех-работы -->
         <div class="pt-2 border-t border-white/10 flex flex-col gap-2">
-          <div class="text-[10px] font-black uppercase text-sky-300">📣 Глобальный баннер сверху (у всех)</div>
-          <div class="flex gap-1.5">
-            <input id="admAnnounceInput" type="text" maxlength="120" placeholder="Текст объявления..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
-            <button id="admAnnounceSetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-[11px] font-black">Показать</button>
-            <button id="admAnnounceClearBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-black text-slate-200">✕</button>
-          </div>
+
           <div class="grid grid-cols-2 gap-1.5">
             <button id="admMegaRainBtn" type="button" class="py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 hover:brightness-110 text-slate-950 text-[11px] font-black">💎 Мега-дождь (+0.5)</button>
             <button id="admMaintToggleBtn" type="button" class="py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-[11px] font-black text-rose-200">🔒 Тех-работы: ВЫКЛ</button>
@@ -2359,17 +2610,12 @@
           <button id="admResetAllAbuseBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] font-black uppercase shadow">🧼 Сбросить всё</button>
         </div>
         <div class="text-[10px] text-slate-400">Все эффекты срабатывают сразу у всех игроков в реальном времени через облако!</div>
-        <div class="text-[10px] font-black uppercase text-orange-300">🔥 50 инструментов админ-абьюза</div>
+        <div class="text-[10px] font-black uppercase text-orange-300">🔥 Безопасные инструменты админ-абьюза</div>
         <div id="admAbuse50Grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-60 overflow-y-auto pr-0.5"></div>
-        <div class="text-[10px] font-black uppercase text-fuchsia-300 pt-1 border-t border-white/10">🤡 20 угарных приколов для игроков</div>
+        <div class="text-[10px] font-black uppercase text-fuchsia-300 pt-1 border-t border-white/10">🤡 Весёлые приколы для игроков</div>
         <div id="admPranks10Grid" class="grid grid-cols-2 gap-1.5"></div>
-        <div class="text-[10px] font-black uppercase text-amber-300 pt-2 border-t border-white/10">💥 10 сумасшедших КОМБО-режимов (сразу 2–3 эффекта!)</div>
+        <div class="text-[10px] font-black uppercase text-amber-300 pt-2 border-t border-white/10">💥 Безопасные КОМБО-режимы</div>
         <div id="admCombos10Grid" class="grid grid-cols-2 gap-1.5"></div>
-        <div class="pt-2 border-t border-white/10">
-          <button id="admCollapseSiteBtn" type="button" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-rose-600 via-orange-500 to-amber-500 hover:brightness-110 text-white text-xs font-black uppercase shadow-lg transition">
-            ☄️ ОБРУШИТЬ ВЕСЬ САЙТ (кроме админки!)
-          </button>
-        </div>
       </div>
 
       <!-- TAB 4: ЗАЯВКИ -->
@@ -2544,6 +2790,7 @@
 
     // 15 сбалансированных открытых кейсов Blox Fruits (с каждого кейса можно окупиться!)
     const CASE_SECTIONS = [
+      { id: 'newyear',  title: '🎄 НОВОГОДНИЕ КЕЙСЫ 2027', pillCls: 'bg-gradient-to-r from-red-600 via-amber-400 to-sky-400 text-slate-950 shadow-[0_0_28px_rgba(239,68,68,0.5)]' },
       { id: 'magnet',   title: '🧲 МАГНИТНЫЕ КЕЙСЫ',       pillCls: 'bg-gradient-to-r from-rose-500 via-purple-500 to-sky-500 text-white shadow-[0_0_26px_rgba(244,63,94,0.45)]' },
       { id: 'linear',   title: '⚡ ЛИНЕЙНЫЕ КЕЙСЫ',        pillCls: 'bg-gradient-to-r from-teal-500 to-cyan-500 text-slate-950 shadow-[0_0_24px_rgba(20,184,166,0.45)]' },
       { id: 'mixed',    title: '🎁 СМЕШАННЫЕ КЕЙСЫ',       pillCls: 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-[0_0_24px_rgba(236,72,153,0.45)]' },
@@ -2596,6 +2843,13 @@
     const ALL_SKIN_IDS = SKIN_DEFS.map(s => s.id);
 
     const CASES = [
+      // 0) НОВОГОДНИЕ КЕЙСЫ 2027
+      { id: 'ny1', cat: 'newyear', name: 'Снежный Подарок',      chest: 'winter', priceTenths: 75,   heroFruit: 'ice',         badge: '🎄 НОВЫЙ ГОД', pool: ['spin', 'bomb', 'ice', 'diamond', 'light', 'magma', 'blizzard', 'buddha', 'portal'] },
+      { id: 'ny2', cat: 'newyear', name: 'Мешок Санты',          chest: 'winter', priceTenths: 320,  heroFruit: 'blizzard',    badge: '🎅 САНТА',     pool: ['ice', 'magma', 'sound', 'blizzard', 'shadow', 'portal', 'buddha', 'trex', 'dough', 'yeti'] },
+      { id: 'ny3', cat: 'newyear', name: 'Ледяная Метель',       chest: 'winter', priceTenths: 950,  heroFruit: 'yeti',        badge: '❄️ МЕТЕЛЬ',    pool: ['blizzard', 'portal', 'buddha', 'trex', 'dough', 'gas', 'yeti', 'hellfire', 'tiger', 'kitsune'] },
+      { id: 'ny4', cat: 'newyear', name: 'Новогодняя Ночь 2027', chest: 'winter', priceTenths: 2800, heroFruit: 'kitsune',     badge: '🎆 ТОП 2027',  pool: ['dough', 'gas', 'yeti', 'hellfire', 'tiger', 'control', 'venom', 'magnet', 'kitsune', 'dragon_east'] },
+      { id: 'ny5', cat: 'newyear', name: 'Королевская Ёлка',     chest: 'mythic', priceTenths: 9500, heroFruit: 'dragon_west', badge: '👑 VIP 2027',  pool: ['yeti', 'hellfire', 'control', 'venom', 'magnet', 'kitsune', 'dragon_east', 'dragon_west', 'skin_dragon_west', 'skin_kitsune_red'] },
+
       // 1) ЛИНЕЙНЫЕ КЕЙСЫ (от стартовых до топа)
       { id: 'c1',  cat: 'linear', name: 'Старт Моря',         chest: 'tropical', priceTenths: 50,    heroFruit: 'blade',      pool: ['rocket', 'spin', 'spring', 'bomb', 'smoke', 'blade', 'ice', 'magma', 'sound'] },
       { id: 'c2',  cat: 'linear', name: 'Пиратский',          chest: 'tropical', priceTenths: 90,   heroFruit: 'flame',      pool: ['smoke', 'spike', 'blade', 'flame', 'eagle', 'sand', 'ice', 'magma', 'sound', 'blizzard'] },
@@ -3098,7 +3352,7 @@
       if (wBtn) wBtn.textContent = flag ? '❄️ Зима: ВКЛ (у всех)' : '❄️ Зимний режим';
       if (flag) {
         const flakes = ['❄', '❅', '❆', '✦'];
-        for (let i = 0; i < 28; i++) {
+        for (let i = 0; i < 45; i++) {
           const sf = document.createElement('div');
           sf.className = 'winter-snowflake';
           sf.textContent = flakes[i % flakes.length];
@@ -3403,6 +3657,10 @@
         if (gData && typeof gData === 'object') {
           const prevIsAdm = isAdminUser();
           cloudExtraAdmins = (gData.extraAdmins && typeof gData.extraAdmins === 'object') ? gData.extraAdmins : {};
+          if (gData.abuseVotes && typeof gData.abuseVotes === 'object') {
+            cloudAbuseVotes = gData.abuseVotes;
+            if (state.activePage === 'abuse') renderAbusePage();
+          }
           const nowIsAdm = isAdminUser();
           if (prevIsAdm !== nowIsAdm) {
             renderGlobalHeader();
@@ -3427,12 +3685,8 @@
           if (gData.coinRain && typeof gData.coinRain === 'object') {
             startCoinRainEvent(gData.coinRain);
           }
-          const annEl = document.getElementById('globalAnnounceBanner');
-          const annTxt = document.getElementById('globalAnnounceText');
-          if (annEl && annTxt) {
-            const txt = typeof gData.announcement === 'string' ? gData.announcement.trim() : '';
-            annTxt.textContent = txt;
-            annEl.classList.toggle('hidden', !txt);
+          if (typeof gData.announcement === 'string' && gData.announcement.trim() && isAdminUser()) {
+            cloudReq('global/announcement', 'PUT', '');
           }
           if (typeof gData.infEnergy === 'boolean') {
             if (gData.infEnergy && !state.infiniteEnergy) {
@@ -3546,6 +3800,7 @@
             if (Number(cloudClaims.usedRef || 0) > (state.usedReferralCases || 0)) { state.usedReferralCases = Number(cloudClaims.usedRef); claimsUpdated = true; }
             if (Number(cloudClaims.lastSubAt || 0) > (state.lastFreeCaseAt || 0)) { state.lastFreeCaseAt = Number(cloudClaims.lastSubAt); claimsUpdated = true; }
             if (Number(cloudClaims.lastNickAt || 0) > (state.lastNickCaseAt || 0)) { state.lastNickCaseAt = Number(cloudClaims.lastNickAt); claimsUpdated = true; }
+            if (Number(cloudClaims.lastNyGiftAt || 0) > (state.lastNyGiftAt || 0)) { state.lastNyGiftAt = Number(cloudClaims.lastNyGiftAt); claimsUpdated = true; }
             if (claimsUpdated) { saveState(); if (state.activePage === 'bonus') renderBonus(); }
           }
           if (refsObj && typeof refsObj === 'object') {
@@ -4254,10 +4509,17 @@
       if (admCard) {
         admCard.classList.toggle('hidden', !okAdmHeader);
         admCard.classList.toggle('flex', okAdmHeader);
+        admCard.style.display = okAdmHeader ? 'flex' : 'none';
       }
       if (hAdmBtn) {
         hAdmBtn.classList.toggle('hidden', !okAdmHeader);
         hAdmBtn.classList.toggle('flex', okAdmHeader);
+        hAdmBtn.style.display = okAdmHeader ? 'inline-flex' : 'none';
+      }
+      const abAdmBtn = document.getElementById('abuseOpenAdminPanelBtn');
+      if (abAdmBtn) {
+        abAdmBtn.classList.toggle('hidden', !okAdmHeader);
+        abAdmBtn.style.display = okAdmHeader ? 'block' : 'none';
       }
     }
 
@@ -4487,11 +4749,8 @@
         }).join('');
       }
 
-      const chanceMap = Object.fromEntries(getPoolChances(c.pool, !!c.is5050, !!c.isMagnet, !!c.isSink, c.priceTenths).map(x => [x.id, x.chance]));
       const sortedPool = [...c.pool].map(getFruit).sort((a, b) => b.priceTenths - a.priceTenths);
       document.getElementById('casePrizesGrid').innerHTML = sortedPool.map(f => {
-        const pct = chanceMap[f.id] || 0;
-        const pctStr = pct < 1 ? pct.toFixed(2) : pct.toFixed(1);
         return `
         <div class="rounded-2xl p-3 border border-white/10 flex flex-col items-center justify-between gap-2 relative overflow-hidden" style="background:${getPrizeCardBg(f)};">
           <span class="absolute top-2 right-2 text-[9px] font-black text-white/75">${f.val}</span>
@@ -4551,7 +4810,7 @@
       }
       if (is5050 && pool.length === 2) {
         const luckM = Math.max(0.1, Math.min(10, Number((state && state.luckMult) || 1)));
-        const winC = Math.max(5, Math.min(92, 40 * luckM));
+        const winC = Math.max(4, Math.min(80, 16 * luckM));
         return [{ id: pool[0], chance: 100 - winC }, { id: pool[1], chance: winC }];
       }
       const price = Math.max(10, Number(priceTenths || 0));
@@ -7478,6 +7737,483 @@
             renderGameArena();
           }, 560);
         });
+      } else if (g === 'wheel') {
+        if (!window.wheelState) {
+          window.wheelState = { stakeTenths: 50, spinning: false, rotation: 0, lastResult: null, history: [] };
+        }
+        const ws = window.wheelState;
+        const SECTORS = [
+          { mult: 0,    label: '×0',   color: '#1e293b', text: '#94a3b8' },
+          { mult: 1.5,  label: '×1.5', color: '#0284c7', text: '#ffffff' },
+          { mult: 0.5,  label: '×0.5', color: '#334155', text: '#e2e8f0' },
+          { mult: 2,    label: '×2',   color: '#16a34a', text: '#ffffff' },
+          { mult: 0,    label: '×0',   color: '#1e293b', text: '#94a3b8' },
+          { mult: 3,    label: '×3',   color: '#9333ea', text: '#ffffff' },
+          { mult: 0.5,  label: '×0.5', color: '#334155', text: '#e2e8f0' },
+          { mult: 5,    label: '×5',   color: '#ea580c', text: '#ffffff' },
+          { mult: 1.2,  label: '×1.2', color: '#0ea5e9', text: '#ffffff' },
+          { mult: 10,   label: '×10',  color: '#dc2626', text: '#fef08a' },
+          { mult: 0,    label: '×0',   color: '#1e293b', text: '#94a3b8' },
+          { mult: 25,   label: '×25',  color: '#eab308', text: '#0f172a' }
+        ];
+        const segDeg = 360 / SECTORS.length;
+        const conicStops = SECTORS.map((s, i) => `${s.color} ${i * segDeg}deg ${(i + 1) * segDeg}deg`).join(', ');
+        const labelsHtml = SECTORS.map((s, i) => {
+          const mid = i * segDeg + segDeg / 2;
+          return `<div style="position:absolute;inset:0;transform:rotate(${mid}deg);pointer-events:none;display:flex;justify-content:center;padding-top:14px;">
+            <span style="font-size:11px;font-weight:900;color:${s.text};text-shadow:0 1px 4px rgba(0,0,0,0.8);">${s.label}</span>
+          </div>`;
+        }).join('');
+
+        arena.innerHTML = `
+          <div class="flex flex-col items-center gap-4">
+            <div class="w-full rounded-2xl p-3 bg-gradient-to-r from-red-950/60 via-sky-950/50 to-amber-950/50 border border-rose-400/35 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-black uppercase text-amber-300">🎡 Новогоднее Колесо Фортуны 2027</div>
+                <div class="text-[10px] text-slate-300">Крути праздничное колесо — лови множители до <b class="text-amber-300">×25</b>!</div>
+              </div>
+              <div class="text-2xl">🎄</div>
+            </div>
+
+            <div class="relative flex items-center justify-center my-2">
+              <div class="absolute -top-3.5 z-20 text-2xl drop-shadow-[0_4px_8px_rgba(0,0,0,0.9)]">🔻</div>
+              <div id="nyWheelDisc" class="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full border-4 border-amber-300/80 shadow-[0_0_40px_rgba(239,68,68,0.4)] overflow-hidden" style="background: conic-gradient(${conicStops}); transform: rotate(${ws.rotation}deg); transition: transform 3.3s cubic-bezier(0.14, 0.85, 0.22, 1);">
+                ${labelsHtml}
+                <div class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-[#091529] border-2 border-amber-300 flex items-center justify-center text-xl shadow-xl">🎅</div>
+              </div>
+            </div>
+
+            ${ws.lastResult ? `<div class="px-4 py-2 rounded-2xl text-xs font-black ${ws.lastResult.win > 0 ? 'bg-emerald-500/20 border border-emerald-400/40 text-emerald-300' : 'bg-rose-500/20 border border-rose-400/40 text-rose-300'}">${ws.lastResult.text}</div>` : ''}
+
+            <div class="w-full max-w-md flex flex-col gap-2.5 bg-black/35 border border-white/10 rounded-2xl p-3.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400 font-bold">Ставка (BFF):</span>
+                <span class="font-black text-amber-300 tabular-nums">${fmt(ws.stakeTenths)} BFF</span>
+              </div>
+              <div class="grid grid-cols-6 gap-1.5">
+                ${[10, 50, 100, 250, 500, 1000].map(v => `
+                  <button type="button" data-wh-stake="${v}" class="py-1.5 rounded-xl text-[11px] font-black transition ${ws.stakeTenths === v ? 'bg-gradient-to-r from-rose-500 to-amber-400 text-slate-950' : 'bg-white/5 hover:bg-white/15 text-slate-200'}">${fmt(v)}</button>
+                `).join('')}
+              </div>
+              <button id="spinWheelBtn" type="button" ${ws.spinning ? 'disabled' : ''} class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-amber-500 hover:brightness-110 disabled:opacity-50 text-white text-xs font-black uppercase tracking-widest shadow-lg transition">
+                ${ws.spinning ? '🎡 КРУТИМ КОЛЕСО...' : `🎄 КРУТИТЬ ЗА ${fmt(ws.stakeTenths)} BFF`}
+              </button>
+            </div>
+
+            ${ws.history.length ? `<div class="flex items-center gap-1.5 flex-wrap justify-center">
+              ${ws.history.slice(0, 10).map(h => `<span class="px-2 py-0.5 rounded-lg text-[10px] font-black ${h >= 2 ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/35' : h > 0 ? 'bg-sky-500/20 text-sky-200' : 'bg-slate-800 text-slate-400'}">×${h}</span>`).join('')}
+            </div>` : ''}
+          </div>
+        `;
+
+        arena.querySelectorAll('[data-wh-stake]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (ws.spinning) return;
+            ws.stakeTenths = Number(btn.dataset.whStake) || 50;
+            renderGameArena();
+          });
+        });
+
+        document.getElementById('spinWheelBtn')?.addEventListener('click', () => {
+          if (ws.spinning) return;
+          if (state.balanceTenths < ws.stakeTenths) { showToast('❌ Недостаточно BFF для ставки!'); return; }
+          state.balanceTenths = Math.round((state.balanceTenths - ws.stakeTenths) * 1000) / 1000;
+          state.totalSpentTenths = (state.totalSpentTenths || 0) + ws.stakeTenths;
+          ws.spinning = true;
+          saveState(); renderGlobalHeader();
+
+          const weights = [20, 16, 15, 13, 14, 7, 10, 3.2, 12, 0.9, 14, 0.25];
+          const totalW = weights.reduce((a, b) => a + b, 0);
+          let r = Math.random() * totalW, winIdx = 0;
+          for (let i = 0; i < weights.length; i++) {
+            r -= weights[i];
+            if (r <= 0) { winIdx = i; break; }
+          }
+          const targetMid = winIdx * segDeg + segDeg / 2;
+          const curMod = ((ws.rotation % 360) + 360) % 360;
+          const desiredMod = (360 - targetMid + 360) % 360;
+          const delta = (desiredMod - curMod + 360) % 360;
+          ws.rotation += 360 * 5 + delta;
+
+          const disc = document.getElementById('nyWheelDisc');
+          const spinBtn = document.getElementById('spinWheelBtn');
+          if (spinBtn) { spinBtn.disabled = true; spinBtn.textContent = '🎡 КРУТИМ КОЛЕСО...'; }
+          if (disc) disc.style.transform = `rotate(${ws.rotation}deg)`;
+          playTone(440, 0.14, 'triangle', 0.06);
+
+          setTimeout(() => {
+            const sec = SECTORS[winIdx];
+            const winTenths = Math.round(ws.stakeTenths * sec.mult);
+            if (winTenths > 0) {
+              state.balanceTenths = Math.round((state.balanceTenths + winTenths) * 1000) / 1000;
+            }
+            ws.spinning = false;
+            ws.history.unshift(sec.mult);
+            ws.history = ws.history.slice(0, 12);
+            ws.lastResult = {
+              win: winTenths,
+              text: winTenths > 0 ? `🎉 Выпало ${sec.label}! Выигрыш +${fmt(winTenths)} BFF` : `❄️ Выпало ×0 — попробуй ещё раз!`
+            };
+            if (sec.mult >= 3) { launchConfetti(45); playWinChime(true); }
+            else if (winTenths > 0) playTone(660, 0.18, 'sine', 0.06);
+            else playTone(180, 0.22, 'sawtooth', 0.05);
+            saveState(); renderGlobalHeader(); renderProfile(); renderGameArena();
+          }, 3400);
+        });
+
+      } else if (g === 'tower') {
+        if (!window.towerState) {
+          window.towerState = { active: false, stakeTenths: 50, floor: 0, traps: [], picked: [], lost: false, cashedOut: false, lastMsg: '' };
+        }
+        const ts = window.towerState;
+        const MULTS = [1.35, 1.9, 2.7, 3.9, 5.6, 8.2, 12.5];
+        const curMult = ts.floor > 0 ? MULTS[ts.floor - 1] : 1;
+        const curWinTenths = Math.round(ts.stakeTenths * curMult);
+
+        const rowsHtml = MULTS.map((m, idx) => {
+          const fIdx = MULTS.length - 1 - idx;
+          const isCurrent = ts.active && ts.floor === fIdx;
+          const isCleared = ts.floor > fIdx;
+          const trapCol = ts.traps[fIdx];
+          const pickedCol = ts.picked[fIdx];
+          return `
+            <div class="flex items-center gap-2 ${isCurrent ? 'scale-[1.02]' : ''}">
+              <div class="w-12 text-right text-[11px] font-black tabular-nums ${isCurrent ? 'text-amber-300' : isCleared ? 'text-emerald-300' : 'text-slate-500'}">×${m}</div>
+              <div class="flex-1 grid grid-cols-3 gap-2">
+                ${[0, 1, 2].map(col => {
+                  const reveal = !ts.active && (ts.lost || ts.cashedOut) && ts.traps.length === MULTS.length;
+                  const wasPicked = pickedCol === col;
+                  const isTrap = trapCol === col;
+                  let icon = '🎁';
+                  let cls = 'bg-[#102542] border-sky-400/25 text-slate-300';
+                  if (isCleared || reveal) {
+                    if (isTrap) { icon = '🧊'; cls = wasPicked ? 'bg-rose-600/45 border-rose-400 text-rose-100' : 'bg-rose-950/35 border-rose-500/30 text-rose-300/70'; }
+                    else { icon = wasPicked ? '⭐' : '🎄'; cls = wasPicked ? 'bg-emerald-500/35 border-emerald-400 text-emerald-100' : 'bg-emerald-950/25 border-emerald-500/25 text-emerald-300/70'; }
+                  } else if (isCurrent) {
+                    cls = 'bg-gradient-to-b from-sky-500/35 to-blue-900/50 border-amber-300/75 hover:brightness-125 cursor-pointer shadow-[0_0_14px_rgba(56,189,248,0.35)]';
+                  }
+                  return `<button type="button" data-tw-floor="${fIdx}" data-tw-col="${col}" ${isCurrent ? '' : 'disabled'} class="h-11 rounded-xl border text-lg font-black flex items-center justify-center transition ${cls}">${icon}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        arena.innerHTML = `
+          <div class="flex flex-col gap-3.5 max-w-md mx-auto">
+            <div class="rounded-2xl p-3 bg-gradient-to-r from-sky-950/70 via-blue-950/60 to-cyan-950/60 border border-sky-400/35 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-black uppercase text-sky-200">🗼 Ледяная Башня Подарков</div>
+                <div class="text-[10px] text-slate-300">2 подарка с ⭐ и 1 ловушка 🧊 на каждом этаже. Дойди до <b class="text-amber-300">×12.5</b>!</div>
+              </div>
+              <div class="text-2xl">❄️</div>
+            </div>
+
+            <div class="flex flex-col gap-1.5 bg-black/35 border border-white/10 rounded-2xl p-3">
+              ${rowsHtml}
+            </div>
+
+            ${ts.lastMsg ? `<div class="text-center text-xs font-black ${ts.lost ? 'text-rose-300' : 'text-emerald-300'}">${ts.lastMsg}</div>` : ''}
+
+            ${!ts.active ? `
+              <div class="flex flex-col gap-2 bg-black/35 border border-white/10 rounded-2xl p-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-400 font-bold">Ставка:</span>
+                  <span class="font-black text-amber-300 tabular-nums">${fmt(ts.stakeTenths)} BFF</span>
+                </div>
+                <div class="grid grid-cols-6 gap-1.5">
+                  ${[10, 50, 100, 250, 500, 1000].map(v => `
+                    <button type="button" data-tw-stake="${v}" class="py-1.5 rounded-xl text-[11px] font-black transition ${ts.stakeTenths === v ? 'bg-gradient-to-r from-sky-500 to-cyan-400 text-slate-950' : 'bg-white/5 hover:bg-white/15 text-slate-200'}">${fmt(v)}</button>
+                  `).join('')}
+                </div>
+                <button id="startTowerBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-emerald-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase tracking-wider shadow-lg">
+                  🗼 НАЧАТЬ ПОДЪЁМ (${fmt(ts.stakeTenths)} BFF)
+                </button>
+              </div>
+            ` : `
+              <button id="cashoutTowerBtn" type="button" ${ts.floor === 0 ? 'disabled' : ''} class="w-full py-3.5 rounded-2xl ${ts.floor > 0 ? 'bg-gradient-to-r from-emerald-500 to-amber-400 hover:brightness-110 text-slate-950 shadow-lg' : 'bg-white/10 text-slate-400'} text-xs font-black uppercase tracking-wider">
+                ${ts.floor > 0 ? `💰 ЗАБРАТЬ ${fmt(curWinTenths)} BFF (×${curMult})` : 'Выбери подарок на 1-м этаже 🎁'}
+              </button>
+            `}
+          </div>
+        `;
+
+        arena.querySelectorAll('[data-tw-stake]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ts.stakeTenths = Number(btn.dataset.twStake) || 50;
+            renderGameArena();
+          });
+        });
+
+        document.getElementById('startTowerBtn')?.addEventListener('click', () => {
+          if (state.balanceTenths < ts.stakeTenths) { showToast('❌ Недостаточно BFF!'); return; }
+          state.balanceTenths = Math.round((state.balanceTenths - ts.stakeTenths) * 1000) / 1000;
+          state.totalSpentTenths = (state.totalSpentTenths || 0) + ts.stakeTenths;
+          ts.active = true; ts.floor = 0; ts.lost = false; ts.cashedOut = false; ts.lastMsg = '';
+          ts.traps = MULTS.map(() => Math.floor(Math.random() * 3));
+          ts.picked = [];
+          saveState(); renderGlobalHeader(); renderGameArena();
+        });
+
+        document.getElementById('cashoutTowerBtn')?.addEventListener('click', () => {
+          if (!ts.active || ts.floor <= 0) return;
+          const winT = Math.round(ts.stakeTenths * MULTS[ts.floor - 1]);
+          state.balanceTenths = Math.round((state.balanceTenths + winT) * 1000) / 1000;
+          ts.active = false; ts.cashedOut = true;
+          ts.lastMsg = `🎉 Забрано +${fmt(winT)} BFF на этаже ${ts.floor}!`;
+          launchConfetti(35); playWinChime(true);
+          saveState(); renderGlobalHeader(); renderProfile(); renderGameArena();
+        });
+
+        arena.querySelectorAll('[data-tw-floor]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!ts.active) return;
+            const fl = Number(btn.dataset.twFloor);
+            const col = Number(btn.dataset.twCol);
+            if (fl !== ts.floor) return;
+            ts.picked[fl] = col;
+            if (ts.traps[fl] === col) {
+              ts.active = false; ts.lost = true;
+              ts.lastMsg = '🧊 Ледяная ловушка! Ставка сгорела — попробуй снова!';
+              playTone(150, 0.25, 'sawtooth', 0.06);
+              renderGameArena();
+            } else {
+              ts.floor++;
+              playTone(540 + ts.floor * 75, 0.14, 'triangle', 0.06);
+              if (ts.floor >= MULTS.length) {
+                const winT = Math.round(ts.stakeTenths * MULTS[MULTS.length - 1]);
+                state.balanceTenths = Math.round((state.balanceTenths + winT) * 1000) / 1000;
+                ts.active = false; ts.cashedOut = true;
+                ts.lastMsg = `👑 ВЕРШИНА БАШНИ! Выигрыш +${fmt(winT)} BFF (×12.5)!`;
+                launchConfetti(60); playWinChime(true);
+                saveState(); renderGlobalHeader(); renderProfile();
+              }
+              renderGameArena();
+            }
+          });
+        });
+
+      } else if (g === 'sleigh') {
+        if (!window.sleighState) {
+          window.sleighState = { flying: false, stakeTenths: 50, mult: 1.0, crashAt: 2.0, timer: null, cashedOut: false, crashed: false, msg: '', history: [] };
+        }
+        const ss = window.sleighState;
+        const pctX = Math.min(82, Math.max(4, (ss.mult - 1) * 18));
+        const pctY = Math.min(68, Math.max(8, (ss.mult - 1) * 14));
+
+        arena.innerHTML = `
+          <div class="flex flex-col gap-3.5 max-w-md mx-auto">
+            <div class="rounded-2xl p-3 bg-gradient-to-r from-red-950/70 via-sky-950/60 to-amber-950/60 border border-amber-300/40 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-black uppercase text-amber-300">🛷 Сани Санты (Зимний Полёт)</div>
+                <div class="text-[10px] text-slate-300">Сани летят по ночному небу — успей спрыгнуть с подарками до метели!</div>
+              </div>
+              <div class="text-2xl">🎅</div>
+            </div>
+
+            <div class="relative h-48 rounded-3xl border border-sky-300/35 overflow-hidden flex flex-col items-center justify-center" style="background: radial-gradient(circle at 50% 10%, rgba(56,189,248,0.28), transparent 60%), linear-gradient(180deg, #041229 0%, #0b254a 75%, #e0f2fe 100%);">
+              <div class="absolute top-3 left-4 text-xs opacity-70">✨ ❄️ ✨</div>
+              <div class="absolute top-4 right-5 text-lg">🌙</div>
+              <div id="sleighMultDisplay" class="text-4xl sm:text-5xl font-black tabular-nums drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] ${ss.crashed ? 'text-rose-400' : ss.cashedOut ? 'text-emerald-300' : 'text-amber-300'}">×${ss.mult.toFixed(2)}</div>
+              <div id="sleighSprite" class="absolute text-3xl transition-all duration-100" style="left:${pctX}%; bottom:${18 + pctY * 0.65}%;">${ss.crashed ? '🌨️💥' : '🦌🛷🎅'}</div>
+              <div class="absolute bottom-0 left-0 right-0 h-5 bg-gradient-to-t from-white to-sky-100/80 flex items-center justify-around text-xs">🎄🏠🎄🏠🎄</div>
+            </div>
+
+            ${ss.msg ? `<div class="text-center text-xs font-black ${ss.crashed ? 'text-rose-300' : 'text-emerald-300'}">${ss.msg}</div>` : ''}
+
+            ${!ss.flying ? `
+              <div class="flex flex-col gap-2 bg-black/35 border border-white/10 rounded-2xl p-3">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-slate-400 font-bold">Ставка:</span>
+                  <span class="font-black text-amber-300 tabular-nums">${fmt(ss.stakeTenths)} BFF</span>
+                </div>
+                <div class="grid grid-cols-6 gap-1.5">
+                  ${[10, 50, 100, 250, 500, 1000].map(v => `
+                    <button type="button" data-sl-stake="${v}" class="py-1.5 rounded-xl text-[11px] font-black transition ${ss.stakeTenths === v ? 'bg-gradient-to-r from-red-500 to-amber-400 text-slate-950' : 'bg-white/5 hover:bg-white/15 text-slate-200'}">${fmt(v)}</button>
+                  `).join('')}
+                </div>
+                <button id="startSleighBtn" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-600 via-rose-500 to-amber-400 hover:brightness-110 text-white text-xs font-black uppercase tracking-wider shadow-lg">
+                  🛷 ЗАПУСТИТЬ САНИ (${fmt(ss.stakeTenths)} BFF)
+                </button>
+              </div>
+            ` : `
+              <button id="cashoutSleighBtn" type="button" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-amber-400 hover:brightness-110 text-slate-950 text-sm font-black uppercase tracking-wider shadow-[0_0_24px_rgba(34,197,94,0.5)]">
+                🎁 ЗАБРАТЬ ${fmt(Math.round(ss.stakeTenths * ss.mult))} BFF (×${ss.mult.toFixed(2)})
+              </button>
+            `}
+
+            ${ss.history.length ? `<div class="flex items-center gap-1.5 flex-wrap justify-center">
+              ${ss.history.slice(0, 10).map(h => `<span class="px-2 py-0.5 rounded-lg text-[10px] font-black ${h >= 2 ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/35' : 'bg-slate-800 text-slate-300'}">×${h.toFixed(2)}</span>`).join('')}
+            </div>` : ''}
+          </div>
+        `;
+
+        arena.querySelectorAll('[data-sl-stake]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (ss.flying) return;
+            ss.stakeTenths = Number(btn.dataset.slStake) || 50;
+            renderGameArena();
+          });
+        });
+
+        document.getElementById('startSleighBtn')?.addEventListener('click', () => {
+          if (ss.flying) return;
+          if (state.balanceTenths < ss.stakeTenths) { showToast('❌ Недостаточно BFF!'); return; }
+          state.balanceTenths = Math.round((state.balanceTenths - ss.stakeTenths) * 1000) / 1000;
+          state.totalSpentTenths = (state.totalSpentTenths || 0) + ss.stakeTenths;
+          saveState(); renderGlobalHeader();
+
+          // Fair crash curve (min 1.05, occasional big flights up to 15x+)
+          const u = Math.random();
+          ss.crashAt = u < 0.08 ? 1.04 : Math.min(20, Math.max(1.12, +(0.93 / (1 - u)).toFixed(2)));
+          ss.mult = 1.00;
+          ss.flying = true;
+          ss.crashed = false;
+          ss.cashedOut = false;
+          ss.msg = '';
+          playTone(580, 0.14, 'triangle', 0.06);
+          renderGameArena();
+
+          if (ss.timer) clearInterval(ss.timer);
+          ss.timer = setInterval(() => {
+            if (!ss.flying) { clearInterval(ss.timer); return; }
+            ss.mult = +(ss.mult + (ss.mult < 2 ? 0.04 : ss.mult < 5 ? 0.09 : 0.18)).toFixed(2);
+            if (ss.mult >= ss.crashAt) {
+              clearInterval(ss.timer);
+              ss.flying = false;
+              ss.crashed = true;
+              ss.mult = ss.crashAt;
+              ss.history.unshift(ss.crashAt);
+              ss.history = ss.history.slice(0, 12);
+              ss.msg = `🌨️ Метель на ×${ss.crashAt.toFixed(2)}! Попробуй ещё раз!`;
+              playTone(145, 0.25, 'sawtooth', 0.06);
+              if (state.activePage === 'games' && state.activeGame === 'sleigh') renderGameArena();
+              return;
+            }
+            const md = document.getElementById('sleighMultDisplay');
+            const sp = document.getElementById('sleighSprite');
+            const cb = document.getElementById('cashoutSleighBtn');
+            if (md) md.textContent = `×${ss.mult.toFixed(2)}`;
+            if (sp) {
+              const px = Math.min(82, Math.max(4, (ss.mult - 1) * 18));
+              const py = Math.min(68, Math.max(8, (ss.mult - 1) * 14));
+              sp.style.left = `${px}%`;
+              sp.style.bottom = `${18 + py * 0.65}%`;
+            }
+            if (cb) cb.textContent = `🎁 ЗАБРАТЬ ${fmt(Math.round(ss.stakeTenths * ss.mult))} BFF (×${ss.mult.toFixed(2)})`;
+          }, 95);
+        });
+
+        document.getElementById('cashoutSleighBtn')?.addEventListener('click', () => {
+          if (!ss.flying) return;
+          if (ss.timer) clearInterval(ss.timer);
+          ss.flying = false;
+          ss.cashedOut = true;
+          const winT = Math.round(ss.stakeTenths * ss.mult);
+          state.balanceTenths = Math.round((state.balanceTenths + winT) * 1000) / 1000;
+          ss.history.unshift(ss.mult);
+          ss.history = ss.history.slice(0, 12);
+          ss.msg = `🎉 Успел спрыгнуть на ×${ss.mult.toFixed(2)}! Выигрыш +${fmt(winT)} BFF!`;
+          launchConfetti(42); playWinChime(true);
+          saveState(); renderGlobalHeader(); renderProfile(); renderGameArena();
+        });
+
+      } else if (g === 'snowball') {
+        if (!window.snowballState) {
+          window.snowballState = { stakeTenths: 50, count: 3, lastPick: null, winIdx: null, lastMsg: '', won: false };
+        }
+        const sb = window.snowballState;
+        const multMap = { 3: 2.65, 4: 3.55, 5: 4.5 };
+        const curMult = multMap[sb.count] || 2.65;
+
+        arena.innerHTML = `
+          <div class="flex flex-col gap-3.5 max-w-md mx-auto">
+            <div class="rounded-2xl p-3 bg-gradient-to-r from-sky-950/75 via-blue-950/65 to-indigo-950/65 border border-sky-300/40 flex items-center justify-between">
+              <div>
+                <div class="text-xs font-black uppercase text-sky-200">❄️ Угадай Сугроб (Снежки)</div>
+                <div class="text-[10px] text-slate-300">Кинь снежок в один из сугробов — найди золотой подарок 🎁 и забери <b class="text-amber-300">×${curMult}</b>!</div>
+              </div>
+              <div class="text-2xl">☃️</div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2">
+              ${[3, 4, 5].map(n => `
+                <button type="button" data-sb-cnt="${n}" class="px-3 py-1.5 rounded-xl text-xs font-black transition ${sb.count === n ? 'bg-gradient-to-r from-sky-400 to-cyan-300 text-slate-950' : 'bg-white/10 text-slate-200'}">${n} сугробов (×${multMap[n]})</button>
+              `).join('')}
+            </div>
+
+            <div class="grid ${sb.count === 3 ? 'grid-cols-3' : sb.count === 4 ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3 sm:grid-cols-5'} gap-2.5">
+              ${Array.from({ length: sb.count }, (_, idx) => {
+                const revealed = sb.winIdx !== null;
+                const isWin = revealed && sb.winIdx === idx;
+                const isPicked = revealed && sb.lastPick === idx;
+                let icon = '⛄';
+                let cls = 'bg-gradient-to-b from-sky-500/25 to-blue-950/60 border-sky-300/45 hover:scale-105 hover:border-amber-300';
+                if (revealed) {
+                  if (isWin) { icon = '🎁'; cls = 'bg-emerald-500/30 border-emerald-400 shadow-[0_0_18px_rgba(34,197,94,0.45)]'; }
+                  else if (isPicked) { icon = '💨'; cls = 'bg-rose-500/25 border-rose-400'; }
+                  else { icon = '❄️'; cls = 'bg-slate-900/60 border-white/10 opacity-65'; }
+                }
+                return `<button type="button" data-sb-pick="${idx}" class="h-24 rounded-2xl border flex flex-col items-center justify-center gap-1 transition ${cls}">
+                  <span class="text-3xl">${icon}</span>
+                  <span class="text-[10px] font-black text-sky-100">Сугроб #${idx + 1}</span>
+                </button>`;
+              }).join('')}
+            </div>
+
+            ${sb.lastMsg ? `<div class="text-center text-xs font-black ${sb.won ? 'text-emerald-300' : 'text-rose-300'}">${sb.lastMsg}</div>` : ''}
+
+            <div class="flex flex-col gap-2 bg-black/35 border border-white/10 rounded-2xl p-3">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-slate-400 font-bold">Ставка за бросок:</span>
+                <span class="font-black text-amber-300 tabular-nums">${fmt(sb.stakeTenths)} BFF</span>
+              </div>
+              <div class="grid grid-cols-6 gap-1.5">
+                ${[10, 50, 100, 250, 500, 1000].map(v => `
+                  <button type="button" data-sb-stake="${v}" class="py-1.5 rounded-xl text-[11px] font-black transition ${sb.stakeTenths === v ? 'bg-gradient-to-r from-sky-400 to-amber-300 text-slate-950' : 'bg-white/5 hover:bg-white/15 text-slate-200'}">${fmt(v)}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+
+        arena.querySelectorAll('[data-sb-cnt]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sb.count = Number(btn.dataset.sbCnt) || 3;
+            sb.winIdx = null; sb.lastPick = null; sb.lastMsg = '';
+            renderGameArena();
+          });
+        });
+        arena.querySelectorAll('[data-sb-stake]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            sb.stakeTenths = Number(btn.dataset.sbStake) || 50;
+            renderGameArena();
+          });
+        });
+        arena.querySelectorAll('[data-sb-pick]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.balanceTenths < sb.stakeTenths) { showToast('❌ Недостаточно BFF!'); return; }
+            state.balanceTenths = Math.round((state.balanceTenths - sb.stakeTenths) * 1000) / 1000;
+            state.totalSpentTenths = (state.totalSpentTenths || 0) + sb.stakeTenths;
+            const pick = Number(btn.dataset.sbPick);
+            const winIdx = Math.floor(Math.random() * sb.count);
+            sb.lastPick = pick;
+            sb.winIdx = winIdx;
+            if (pick === winIdx) {
+              const winT = Math.round(sb.stakeTenths * curMult);
+              state.balanceTenths = Math.round((state.balanceTenths + winT) * 1000) / 1000;
+              sb.won = true;
+              sb.lastMsg = `🎁 БИНГО! Подарок был в сугробе #${winIdx + 1}! +${fmt(winT)} BFF (×${curMult})`;
+              launchConfetti(40); playWinChime(true);
+            } else {
+              sb.won = false;
+              sb.lastMsg = `❄️ Мимо! Подарок прятался в сугробе #${winIdx + 1}. Кидай ещё!`;
+              playTone(200, 0.16, 'sawtooth', 0.05);
+            }
+            saveState(); renderGlobalHeader(); renderProfile(); renderGameArena();
+          });
+        });
+
       } else if (g === 'flight') {
         // ============================================================
         // ✈️ РЕЙС (САМОЛЁТИК КАК В РУБАП) — СТАВКА ФРУКТАМИ + ОБЩАЯ ИСТОРИЯ
@@ -8774,6 +9510,103 @@
       if (page === 'bonus') renderBonus();
       if (page === 'quests') renderQuests();
       if (page === 'profile') renderProfile();
+      if (page === 'abuse') renderAbusePage();
+    }
+
+    const ABUSE_VOTE_OPTIONS = [
+      { id: 'coin_rain',  icon: '🌧', label: 'Монетный дождь' },
+      { id: 'snowstorm',  icon: '❄️', label: 'Мега-Снегопад' },
+      { id: 'luck_boost', icon: '🍀', label: 'Буст удачи ×5' },
+      { id: 'inf_energy', icon: '⚡', label: 'Беск. энергия' },
+      { id: 'confetti',   icon: '🎆', label: 'Новогодний салют' },
+      { id: 'disco_mega', icon: '🕺', label: 'Диско-Шторм' }
+    ];
+    let cloudAbuseVotes = {};
+    let nyCountdownTimer = null;
+
+    function updateNyCountdown() {
+      const el = document.getElementById('nyCountdownText');
+      if (!el) return;
+      const now = new Date();
+      const targetYear = now.getMonth() === 0 && now.getDate() === 1 ? now.getFullYear() : now.getFullYear() + 1;
+      const target = new Date(targetYear, 0, 1, 0, 0, 0);
+      const diff = Math.max(0, target.getTime() - now.getTime());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      el.textContent = diff <= 0 ? '🎉 С НОВЫМ ГОДОМ!' : `${d}д ${String(h).padStart(2,'0')}ч ${String(m).padStart(2,'0')}м ${String(s).padStart(2,'0')}с`;
+    }
+
+    function renderAbusePage() {
+      updateNyCountdown();
+      if (!nyCountdownTimer) nyCountdownTimer = setInterval(updateNyCountdown, 1000);
+
+      const snowBtn = document.getElementById('abuseToggleSnowBtn');
+      if (snowBtn) snowBtn.textContent = currentWinterMode ? '❄️ Снегопад: ВКЛ' : '❄️ Снегопад: ВЫКЛ';
+
+      const giftStatus = document.getElementById('nyGiftStatusText');
+      const giftBtn = document.getElementById('claimNyGiftBtn');
+      const lastGift = Number(state.lastNyGiftAt || 0);
+      const waitMs = (lastGift + 86400000) - Date.now();
+      if (waitMs > 0) {
+        const hrs = Math.floor(waitMs / 3600000);
+        const mins = Math.floor((waitMs % 3600000) / 60000);
+        if (giftStatus) giftStatus.textContent = `⏳ Следующий подарок через ${hrs}ч ${mins}м`;
+        if (giftBtn) { giftBtn.disabled = true; giftBtn.classList.add('opacity-50'); }
+      } else {
+        if (giftStatus) giftStatus.textContent = '✨ Доступен прямо сейчас!';
+        if (giftBtn) { giftBtn.disabled = false; giftBtn.classList.remove('opacity-50'); }
+      }
+
+      const grid = document.getElementById('abuseLiveStatusGrid');
+      if (grid) {
+        const items = [
+          { icon: '❄️', name: 'Зима', val: currentWinterMode ? 'ВКЛ' : 'ВЫКЛ', on: currentWinterMode },
+          { icon: '🕺', name: 'Диско', val: document.body.classList.contains('disco-mode') ? 'ВКЛ' : 'ВЫКЛ', on: document.body.classList.contains('disco-mode') },
+          { icon: '⚡', name: 'Энергия', val: state.infiniteEnergy ? '∞ БЕСК.' : `${Math.round(state.energy || 0)}`, on: !!state.infiniteEnergy },
+          { icon: '🎄', name: 'Сезон', val: 'NEW YEAR', on: true }
+        ];
+        grid.innerHTML = items.map(it => `
+          <div class="rounded-2xl p-2.5 bg-black/40 border ${it.on ? 'border-emerald-400/40' : 'border-white/10'}">
+            <div class="text-lg">${it.icon}</div>
+            <div class="text-[10px] text-slate-400 font-bold">${it.name}</div>
+            <div class="text-[11px] font-black ${it.on ? 'text-emerald-300' : 'text-slate-300'}">${it.val}</div>
+          </div>
+        `).join('');
+      }
+
+      const vGrid = document.getElementById('abuseVotesGrid');
+      if (vGrid) {
+        const myVote = localStorage.getItem('bff_my_abuse_vote') || '';
+        vGrid.innerHTML = ABUSE_VOTE_OPTIONS.map(opt => {
+          const cnt = Number((cloudAbuseVotes && cloudAbuseVotes[opt.id]) || 0);
+          const active = myVote === opt.id;
+          return `
+            <button type="button" data-abuse-vote="${opt.id}" class="rounded-2xl p-3 text-left border transition flex flex-col gap-1 ${active ? 'bg-rose-500/25 border-rose-400 shadow-[0_0_16px_rgba(244,63,94,0.35)]' : 'bg-black/40 border-white/10 hover:border-sky-400/45'}">
+              <div class="flex items-center justify-between">
+                <span class="text-xl">${opt.icon}</span>
+                <span class="px-2 py-0.5 rounded-lg bg-white/10 text-[10px] font-black text-amber-300 tabular-nums">${cnt}</span>
+              </div>
+              <div class="text-[11px] font-black text-white leading-tight">${opt.label}</div>
+            </button>
+          `;
+        }).join('');
+        vGrid.querySelectorAll('[data-abuse-vote]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const vid = btn.dataset.abuseVote;
+            const prev = localStorage.getItem('bff_my_abuse_vote') || '';
+            if (prev === vid) { showToast('✅ Ты уже проголосовал за этот ивент!'); return; }
+            localStorage.setItem('bff_my_abuse_vote', vid);
+            const cur = Number((cloudAbuseVotes && cloudAbuseVotes[vid]) || 0) + 1;
+            cloudAbuseVotes[vid] = cur;
+            renderAbusePage();
+            await cloudReq(`global/abuseVotes/${vid}`, 'PUT', cur);
+            playTone(720, 0.12, 'sine', 0.05);
+            showToast('🗳 Голос учтён! Админ увидит твой выбор!');
+          });
+        });
+      }
     }
 
     function sendProgressToBot() {
@@ -8938,7 +9771,10 @@
         mines: '💣 Мины',
         dice: '🎲 Дайсы',
         battles: '⚔️ Батлы кейсов',
-        flight: '✈️ Рейс (Самолётик)'
+        wheel: '🎡 Новогоднее Колесо 2027',
+        tower: '🗼 Ледяная Башня',
+        sleigh: '🛷 Сани Санты',
+        snowball: '❄️ Угадай Сугроб'
       };
       const closeGamesDropdown = () => {
         ddMenu.classList.add('hidden');
@@ -9732,6 +10568,9 @@
             ...wdEntry,
             fruitName: f.name,
             priceTenths: f.priceTenths,
+            createdDateStr: todayStr,
+            payoutDateStr: payoutStr,
+            notified: false,
             tgId: getMyNumericTgId() || '',
             tgUsername: (tgU_wd && tgU_wd.username) ? ('@' + tgU_wd.username) : (document.getElementById('headerUsername')?.textContent || '@Farmer'),
             tgName: (tgU_wd && tgU_wd.first_name) ? tgU_wd.first_name : 'Игрок',
@@ -10191,49 +11030,25 @@
       // 50 ADMIN ABUSE TOOLS + 10 PRANKS ENGINE (REAL-TIME FOR ALL!)
       // ==========================================================
       const ABUSE_50_LIST = [
-        // 1-20: Global Emoji & Particle Rains
+        // Безопасные дожди и частицы
+        { id: 'rain_snow', label: '❄️ Новогодний снег', type: 'rain', emoji: '❄️' },
+        { id: 'rain_tree', label: '🎄 Дождь Ёлок', type: 'rain', emoji: '🎄' },
+        { id: 'rain_gift', label: '🎁 Дождь Подарков', type: 'rain', emoji: '🎁' },
         { id: 'rain_rocket', label: '🚀 Дождь Рокетов', type: 'rain', emoji: '🚀' },
         { id: 'rain_dragon', label: '🐉 Дождь Драконов', type: 'rain', emoji: '🐉' },
         { id: 'rain_kitsune', label: '🦊 Дождь Кицунэ', type: 'rain', emoji: '🦊' },
-        { id: 'rain_skull', label: '💀 Дождь Черепов', type: 'rain', emoji: '💀' },
         { id: 'rain_crown', label: '👑 Дождь Корон', type: 'rain', emoji: '👑' },
-        { id: 'rain_bomb', label: '💣 Дождь Бомб', type: 'rain', emoji: '💣' },
         { id: 'rain_fire', label: '🔥 Огненный дождь', type: 'rain', emoji: '🔥' },
         { id: 'rain_diamond', label: '💎 Дождь Алмазов', type: 'rain', emoji: '💎' },
         { id: 'rain_bolt', label: '⚡ Дождь Молний', type: 'rain', emoji: '⚡' },
-        { id: 'rain_banana', label: '🍌 Дождь Бананов', type: 'rain', emoji: '🍌' },
-        { id: 'rain_pizza', label: '🍕 Дождь Пиццы', type: 'rain', emoji: '🍕' },
-        { id: 'rain_ghost', label: '👻 Дождь Призраков', type: 'rain', emoji: '👻' },
-        { id: 'rain_alien', label: '👽 Дождь НЛО', type: 'rain', emoji: '🛸' },
-        { id: 'rain_meteor', label: '☄️ Метеориты', type: 'rain', emoji: '☄️' },
+        { id: 'rain_hearts', label: '💖 Дождь Сердец', type: 'rain', emoji: '💖' },
         { id: 'rain_confetti', label: '🎉 Мега-Конфетти', type: 'confetti' },
         { id: 'rain_coins01', label: '🪙 Дождь +0.1 BFF', type: 'coinrain', reward: 1 },
         { id: 'rain_coins05', label: '💎 Дождь +0.5 BFF', type: 'coinrain', reward: 5 },
         { id: 'rain_coins10', label: '👑 Дождь +1.0 BFF', type: 'coinrain', reward: 10 },
-        { id: 'rain_hearts', label: '💖 Дождь Сердец', type: 'rain', emoji: '💖' },
-        { id: 'rain_clown', label: '🤡 Дождь Клоунов', type: 'rain', emoji: '🤡' },
-        // 21-40: Screen Filters & Visual Chaos
-        { id: 'fx_invert', label: '🌗 Негатив экрана', type: 'filter', css: 'invert(1)' },
-        { id: 'fx_blur', label: '🌫 Туман (Блюр)', type: 'filter', css: 'blur(2.2px)' },
-        { id: 'fx_sepia', label: '📜 Старое кино', type: 'filter', css: 'sepia(1) contrast(1.2)' },
-        { id: 'fx_hyper', label: '🌈 Ультра-насыщ.', type: 'filter', css: 'saturate(4.5)' },
-        { id: 'fx_dark', label: '🌑 Тёмная бездна', type: 'filter', css: 'brightness(0.28) contrast(1.8)' },
-        { id: 'fx_flash', label: '☀️ Белая вспышка', type: 'flash', color: 'rgba(255,255,255,0.92)' },
-        { id: 'fx_redflash', label: '🚨 Красная тревога', type: 'flash', color: 'rgba(244,63,94,0.65)' },
-        { id: 'fx_blueflash', label: '⚡ Молния-вспышка', type: 'flash', color: 'rgba(56,189,248,0.75)' },
-        { id: 'fx_tilt_l', label: '📐 Наклон влево', type: 'transform', css: 'rotate(-6deg)' },
-        { id: 'fx_tilt_r', label: '📐 Наклон вправо', type: 'transform', css: 'rotate(6deg)' },
-        { id: 'fx_squish', label: '🤏 Сжать экран', type: 'transform', css: 'scaleX(0.68)' },
-        { id: 'fx_flat', label: '🥞 Сплющить экран', type: 'transform', css: 'scaleY(0.65)' },
-        { id: 'fx_upside', label: '🙃 Вверх ногами', type: 'meme', mode: 'upside' },
-        { id: 'fx_mirror', label: '🪞 Зеркало', type: 'meme', mode: 'mirror' },
-        { id: 'fx_trip', label: '🤪 Наркомания', type: 'meme', mode: 'trip' },
-        { id: 'fx_quake', label: '🌋 Quake-тряска', type: 'meme', mode: 'quake' },
-        { id: 'fx_matrix', label: '📺 Матрица', type: 'meme', mode: 'matrix' },
-        { id: 'fx_glitch', label: '📡 Глитч-ТВ', type: 'meme', mode: 'glitch' },
-        { id: 'fx_spin', label: '🌀 Гипноз', type: 'meme', mode: 'spin' },
+        // Безопасные ивенты и награды
         { id: 'fx_gold', label: '👑 Золотой VIP', type: 'meme', mode: 'gold' },
-        // 41-50: Economy & Global Admin Powers
+        { id: 'fx_blueflash', label: '⚡ Молния-вспышка', type: 'flash', color: 'rgba(56,189,248,0.45)' },
         { id: 'gift_all_1', label: '🎁 Всем +1 BFF', type: 'gift', amt: 1 },
         { id: 'gift_all_5', label: '💰 Всем +5 BFF', type: 'gift', amt: 5 },
         { id: 'gift_all_10', label: '💎 Всем +10 BFF', type: 'gift', amt: 10 },
@@ -10241,26 +11056,17 @@
         { id: 'winter_on', label: '❄️ Вкл Зиму всем', type: 'winter', on: true },
         { id: 'disco_on', label: '🕺 Вкл Диско всем', type: 'disco', on: true },
         { id: 'sfx_fanfare', label: '🎺 Фанфары всем', type: 'sfx', sfx: 'fanfare' },
-        { id: 'sfx_siren', label: '🚨 Сирена всем', type: 'sfx', sfx: 'siren' },
-        { id: 'sfx_boom', label: '💥 Взрыв всем', type: 'sfx', sfx: 'boom' },
+        { id: 'sfx_boom', label: '💥 Салют-звук всем', type: 'sfx', sfx: 'boom' },
         { id: 'toast_boss', label: '👑 Босс в сети!', type: 'toast', msg: '👑 АДМИН ЗАШЁЛ НА СЕРВЕР! ГОТОВЬТЕСЬ К ИВЕНТУ!' }
       ];
 
       const PRANKS_10_LIST = [
-        { id: 'prank_fakeban', label: '🔨 Фейк-БАН (4с)', type: 'prank_ban' },
         { id: 'prank_fakedragon', label: '🐉 Фейк-Дракон дроп', type: 'toast', msg: '🎉 ПОЗДРАВЛЯЕМ! Вы выбили Eclipse Dragon (56.5B)... шутка от админа 😜' },
-        { id: 'prank_screamer', label: '👻 Бу-вспышка!', type: 'prank_boo' },
-        { id: 'prank_hidebal', label: '🙈 Скрыть баланс (8с)', type: 'prank_hidebal' },
-        { id: 'prank_fakezero', label: '😱 Фейк-баланс 0.0 (6с)', type: 'prank_fakezero' },
         { id: 'prank_fakemil', label: '🤑 Фейк 999999 BFF (6с)', type: 'prank_fakemil' },
-        { id: 'prank_hack', label: '💻 Фейк-взлом (5с)', type: 'prank_hack' },
         { id: 'prank_bigemoji', label: '🗿 Гигантский Моаи', type: 'prank_moai' },
-        { id: 'prank_rick', label: '🎵 Фейк-подарок', type: 'toast', msg: '🎁 Тебе подарили 100 000 BFF! Нажми Alt+F4 чтобы забрать 😂' },
-        { id: 'prank_shake', label: '📳 Мега-вибрация', type: 'prank_shake' },
         { id: 'prank_frogs', label: '🐸 Нашествие жаб', type: 'rain', emoji: '🐸' },
         { id: 'prank_cats', label: '🐱 Котики-атака', type: 'rain', emoji: '😺' },
-        { id: 'prank_tornado', label: '🌪 Торнадо (4с)', type: 'prank_tornado' },
-        { id: 'prank_freeze', label: '🧊 Заморозка (4с)', type: 'prank_freeze' },
+        { id: 'prank_freeze', label: '🧊 Морозный привет (4с)', type: 'prank_freeze' },
         { id: 'prank_dino', label: '🦖 Атака Ти-Рекса', type: 'prank_dino' },
         { id: 'prank_horn', label: '📢 Мега-гудок', type: 'prank_horn' },
         { id: 'prank_cake', label: '🎂 Праздник всем!', type: 'prank_cake' },
@@ -10518,16 +11324,12 @@
       renderAbuseGrids();
 
       const COMBOS_10_LIST = [
-        { label: '🌋🤪 Тряска + Наркомания', meme: 'trip', extraCss: 'contrast(1.4) saturate(3)', emoji: '🌋' },
-        { label: '🙃🪞 Перевёртыш + Зеркало', meme: 'upside', extraCss: 'hue-rotate(120deg)', emoji: '🙃' },
         { label: '❄️🪙 Зима + Монеты', winter: true, coinRain: true },
-        { label: '🕺🌈 Диско + Кислота', meme: 'acid', disco: true, confetti: true },
-        { label: '📺📡 Матрица + Глитч', meme: 'glitch', extraCss: 'hue-rotate(90deg) contrast(1.4)', emoji: '👾' },
-        { label: '🌀🎈 Гипноз + Прыжки', meme: 'bounce', emoji: '🌀' },
-        { label: '🔥☄️ Лава + Метеориты', meme: 'lava', emoji: '☄️' },
-        { label: '👻🌑 Призрак + Блэкаут', meme: 'ghost', extraCss: 'brightness(0.45) contrast(1.7)', emoji: '👻' },
+        { label: '🎄🎉 Новый Год + Салют', winter: true, confetti: true, emoji: '🎄' },
+        { label: '🕺🎆 Диско + Конфетти', disco: true, confetti: true, emoji: '🎆' },
         { label: '👑🎉 VIP-Золото + Салют', meme: 'gold', confetti: true, emoji: '👑' },
-        { label: '🥴🚀 Пьяный + Рокеты', meme: 'drunk', emoji: '🚀' }
+        { label: '🐉🪙 Драконы + Монеты', coinRain: true, emoji: '🐉' },
+        { label: '🎁✨ Подарки + Конфетти', confetti: true, emoji: '🎁' }
       ];
       const gCombo = document.getElementById('admCombos10Grid');
       if (gCombo && !gCombo.children.length) {
@@ -10554,13 +11356,7 @@
         });
       }
 
-      document.getElementById('admCollapseSiteBtn')?.addEventListener('click', () => {
-        if (!isAdminUser()) return;
-        const payload = { id: `col_${Date.now()}`, type: 'collapse_site', ts: Date.now() };
-        window._lastAbuseEvtId = payload.id;
-        cloudReq('global/abuseEvt', 'PUT', payload);
-        runGlobalAbuseEffect(payload);
-      });
+
 
       const setInfEnergyForTarget = (val) => {
         if (!isAdminUser()) return;
@@ -10785,10 +11581,87 @@
         }
       });
 
+      document.getElementById('openProfileBtn')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchPage('profile');
+      });
+
+      const launchSantaSleighFlyer = (withToast = false) => {
+        const el = document.createElement('div');
+        el.className = 'santa-sleigh-flyer';
+        el.textContent = '✨❄️ 🦌🦌🛷🎅 🎁';
+        document.body.appendChild(el);
+        if (withToast) {
+          playTone(784, 0.12, 'triangle', 0.06);
+          setTimeout(() => playTone(988, 0.12, 'triangle', 0.06), 120);
+          setTimeout(() => playTone(1175, 0.16, 'sine', 0.06), 240);
+          showToast('🎅 Хо-хо-хо! Сани Санты пролетают над островом!');
+        }
+        setTimeout(() => el.remove(), 6800);
+      };
+      document.getElementById('callSantaSleighBtn')?.addEventListener('click', () => launchSantaSleighFlyer(true));
+      document.getElementById('nyInteractiveTree')?.addEventListener('click', () => {
+        launchConfetti(28);
+        playTone(659, 0.1, 'sine', 0.06);
+        setTimeout(() => playTone(880, 0.12, 'sine', 0.06), 110);
+        setTimeout(() => playTone(1046, 0.16, 'triangle', 0.06), 220);
+        showToast('🎄 Ёлочка гори! С наступающим Новым Годом 2027! ✨');
+      });
+      setInterval(() => {
+        if (currentWinterMode && !document.hidden) launchSantaSleighFlyer(false);
+      }, 55000);
+      document.getElementById('abuseOpenAdminPanelBtn')?.addEventListener('click', () => {
+        document.getElementById('openAdminBtn')?.click();
+      });
+
+      // Новогодний зимний режим включён по умолчанию (если пользователь сам не выключил локально)
+      if (localStorage.getItem('bff_local_snow_off') !== '1') {
+        applyGlobalWinterMode(true);
+      }
+
       renderGlobalHeader();
       renderFarmEventBanner();
       switchPage('home');
       if (getCloudBase()) {
+
+        document.getElementById('abuseThrowSnowballBtn')?.addEventListener('click', () => {
+          const sb = document.createElement('div');
+          sb.className = 'ny-snowball-fx';
+          sb.textContent = '☃️❄️';
+          document.body.appendChild(sb);
+          playTone(520, 0.12, 'sine', 0.06);
+          setTimeout(() => playTone(880, 0.14, 'triangle', 0.05), 140);
+          setTimeout(() => sb.remove(), 950);
+          showToast('☃️ БАХ! Новогодний снежок полетел!');
+        });
+
+        document.getElementById('abuseToggleSnowBtn')?.addEventListener('click', () => {
+          const next = !currentWinterMode;
+          localStorage.setItem('bff_local_snow_off', next ? '0' : '1');
+          applyGlobalWinterMode(next);
+          renderAbusePage();
+        });
+
+        document.getElementById('claimNyGiftBtn')?.addEventListener('click', async () => {
+          const lastGift = Number(state.lastNyGiftAt || 0);
+          if (Date.now() - lastGift < 86400000) {
+            showToast('⏳ Подарок под ёлкой можно забирать раз в 24 часа!');
+            return;
+          }
+          const rewardTenths = [5, 10, 15, 20, 25, 30][Math.floor(Math.random() * 6)];
+          state.lastNyGiftAt = Date.now();
+          state.balanceTenths = Math.round((state.balanceTenths + rewardTenths) * 1000) / 1000;
+          state.energy = MAX_ENERGY;
+          saveState();
+          cloudReq(`user_claims/${getMyUidKey()}/lastNyGiftAt`, 'PUT', state.lastNyGiftAt);
+          launchConfetti(48);
+          playWinChime(true);
+          renderGlobalHeader();
+          renderProfile();
+          renderAbusePage();
+          showToast(`🎄 Подарок под ёлкой: +${fmt(rewardTenths)} BFF и 100% энергии!`);
+        });
+
         applyAdminPrivacyUI();
         runCloudSyncPoll();
         setInterval(runCloudSyncPoll, 3500);
