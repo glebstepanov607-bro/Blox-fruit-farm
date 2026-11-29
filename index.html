@@ -640,6 +640,32 @@
     body.meme-mirror {
       transform: scaleX(-1);
     }
+    /* 12 EXTRA Global Meme & Visual Modes */
+    body.meme-blackout { filter: brightness(0.35) contrast(1.6); }
+    body.meme-lava { filter: hue-rotate(-140deg) saturate(2.5) contrast(1.2); }
+    body.meme-pixel { image-rendering: pixelated; filter: contrast(1.35) saturate(1.4); font-family: monospace !important; }
+    body.meme-candy { filter: hue-rotate(285deg) saturate(2.1) brightness(1.08); }
+    @keyframes memeWaveAnim { 0%,100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-6px) rotate(1deg); } }
+    body.meme-waves main { animation: memeWaveAnim 1.8s ease-in-out infinite; }
+    @keyframes memeStormFlash { 0%,88%,100% { filter: brightness(1); } 90% { filter: brightness(2.2) contrast(1.4); } 93% { filter: brightness(0.7); } 96% { filter: brightness(2.0); } }
+    body.meme-storm { animation: memeStormFlash 2.6s linear infinite; }
+    body.meme-noir { filter: grayscale(1) contrast(1.35); }
+    @keyframes memeDrunkAnim { 0%,100% { transform: rotate(-2deg) skewX(-2deg); } 50% { transform: rotate(2deg) skewX(2deg); } }
+    body.meme-drunk main { animation: memeDrunkAnim 2.4s ease-in-out infinite; }
+    @keyframes memeBounceBtns { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    body.meme-bounce button { animation: memeBounceBtns 0.7s ease-in-out infinite; }
+    body.meme-gold { filter: sepia(0.85) saturate(2.4) hue-rotate(-8deg) brightness(1.06); }
+    body.meme-alien { filter: hue-rotate(115deg) invert(0.12) saturate(2.6); }
+    body.meme-cryo { filter: hue-rotate(175deg) saturate(1.7) brightness(1.1); }
+
+    /* Ultra-Clean Blox Fruits Premium Glow Upgrades */
+    @keyframes bfHeaderGlow {
+      0%, 100% { box-shadow: 0 10px 30px rgba(2, 132, 199, 0.28), inset 0 1px 0 rgba(125, 211, 252, 0.16); }
+      50% { box-shadow: 0 10px 34px rgba(249, 115, 22, 0.24), inset 0 1px 0 rgba(251, 146, 60, 0.22); }
+    }
+    header .panel {
+      animation: bfHeaderGlow 6s ease-in-out infinite;
+    }
     .plane-fly-away {
       animation: planeFlyAway 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -810,6 +836,17 @@
   </div>
 
   <!-- Top Navigation Header -->
+  <!-- Global Admin Announcement Banner -->
+  <div id="globalAnnounceBanner" class="hidden sticky top-0 z-50 w-full px-3 py-2 bg-gradient-to-r from-sky-600 via-orange-500 to-amber-500 text-slate-950 font-black text-xs text-center shadow-lg">
+    <span id="globalAnnounceText"></span>
+  </div>
+  <!-- Global Maintenance Overlay (regular users only, admins bypass!) -->
+  <div id="globalMaintenanceOverlay" class="hidden fixed inset-0 z-[9998] bg-[#06101f]/95 backdrop-blur-xl flex-col items-center justify-center p-6 text-center gap-4">
+    <div class="text-6xl animate-bounce">🛠</div>
+    <h2 class="text-2xl font-black text-white uppercase tracking-wide">Технические работы</h2>
+    <p class="text-sm text-slate-300 max-w-sm">Обновляем Blox Fruits Farm, добавляем новые фишки и проверяем баланс. Скоро всё заработает!</p>
+    <div class="px-4 py-2 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-xs font-black text-sky-200">Новости: @BloxFruitsFarmnovosti</div>
+  </div>
   <header class="sticky top-0 z-40 px-2 pt-2 pb-1.5 bg-[#06101f]/95 backdrop-blur-xl">
     <div class="mx-auto max-w-6xl panel rounded-2xl px-2.5 sm:px-3 py-2 relative overflow-hidden" style="display:flex; flex-direction:column; gap:8px;">
       <div class="pointer-events-none absolute top-0 left-0 right-0 h-[2px] rainbow-shimmer-line opacity-85"></div>
@@ -934,11 +971,6 @@
         <div class="text-2xl text-white mb-2">⚔️</div>
         <div class="text-xs font-black uppercase text-white">Батлы</div>
         <div class="text-[10px] text-slate-300 mt-0.5">Сражайся с игроками</div>
-      </button>
-      <button type="button" data-open-game="flight" class="dd-tile rounded-2xl p-4 text-left" style="background: radial-gradient(circle at 50% 0%, rgba(14,165,233,0.62) 0%, rgba(99,102,241,0.32) 55%, #161423 100%);">
-        <div class="text-2xl text-white mb-2">✈️</div>
-        <div class="text-xs font-black uppercase text-white">Рейс</div>
-        <div class="text-[10px] text-slate-300 mt-0.5">Успей выпрыгнуть!</div>
       </button>
     </div>
   </div>
@@ -1995,12 +2027,13 @@
         <button id="closeAdminBtn" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white font-bold">✕</button>
       </div>
 
-      <!-- Удобные 4 вкладки админ-панели -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-black/55 border border-sky-400/25 shrink-0" style="flex-shrink:0;">
-        <button type="button" data-adm-tab="players" class="py-2 rounded-xl text-[10.5px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition">👤 Игроки</button>
-        <button type="button" data-adm-tab="economy" class="py-2 rounded-xl text-[10.5px] font-extrabold text-slate-300 hover:text-white transition">💰 Баланс</button>
-        <button type="button" data-adm-tab="events" class="py-2 rounded-xl text-[10.5px] font-extrabold text-slate-300 hover:text-white transition">❄️ Ивенты</button>
-        <button type="button" data-adm-tab="requests" class="py-2 rounded-xl text-[10.5px] font-extrabold text-slate-300 hover:text-white transition">📋 Заявки</button>
+      <!-- Удобные 5 вкладок админ-панели -->
+      <div class="grid grid-cols-3 sm:grid-cols-5 gap-1 p-1.5 rounded-2xl bg-black/55 border border-sky-400/25 shrink-0" style="flex-shrink:0;">
+        <button type="button" data-adm-tab="players" class="py-2 rounded-xl text-[10px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition">👤 Игроки</button>
+        <button type="button" data-adm-tab="economy" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">💰 Баланс</button>
+        <button type="button" data-adm-tab="events" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">❄️ Ивенты</button>
+        <button type="button" data-adm-tab="abuse" class="py-2 rounded-xl text-[10px] font-extrabold text-rose-300 hover:text-white transition">😈 Абьюз 60</button>
+        <button type="button" data-adm-tab="requests" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">📋 Заявки</button>
       </div>
 
       <!-- TAB 1: ИГРОКИ (Статистика, BFF, Кейсы, Подкрутка шансов, Обнуление, Рассылка) -->
@@ -2067,6 +2100,7 @@
         <div class="grid grid-cols-12 gap-1.5">
           <input id="admLuckTargetInput" type="text" maxlength="36" placeholder="@юз / ID (пусто = себе)" class="col-span-7 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
           <select id="admLuckMultSelect" class="col-span-5 px-2 py-2 rounded-xl bg-[#071324] border border-cyan-400/30 text-xs font-black text-cyan-200 outline-none">
+            <option value="0">💀 ×0.00 (ТОЛЬКО ХУДШЕЕ!)</option>
             <option value="0.1">×0.1 (Анти-удача)</option>
             <option value="0.3">×0.3 (Слив)</option>
             <option value="0.6">×0.6 (Невезение)</option>
@@ -2160,6 +2194,36 @@
             <button type="button" data-adm-meme="trip" class="col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600/85 via-amber-500/85 to-cyan-500/85 hover:brightness-110 border border-white/25 text-xs font-black text-white shadow transition">🤪 РЕЖИМ НАРКОМАНИИ</button>
             <button type="button" data-adm-meme="glitch" class="py-2 rounded-xl bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/35 text-xs font-black text-violet-200 transition">📺 Глитч-ТВ</button>
             <button type="button" data-adm-meme="mirror" class="py-2 rounded-xl bg-teal-500/20 hover:bg-teal-500/35 border border-teal-400/35 text-xs font-black text-teal-200 transition">🪞 Зеркало</button>
+            <button type="button" data-adm-meme="blackout" class="py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/15 text-[11px] font-black text-slate-200 transition">🌑 Блэкаут</button>
+            <button type="button" data-adm-meme="lava" class="py-1.5 rounded-xl bg-orange-600/25 hover:bg-orange-600/40 border border-orange-400/40 text-[11px] font-black text-orange-200 transition">🔥 Лава-мир</button>
+            <button type="button" data-adm-meme="pixel" class="py-1.5 rounded-xl bg-lime-500/20 hover:bg-lime-500/35 border border-lime-400/35 text-[11px] font-black text-lime-200 transition">👾 Пиксель</button>
+            <button type="button" data-adm-meme="candy" class="py-1.5 rounded-xl bg-pink-500/20 hover:bg-pink-500/35 border border-pink-400/35 text-[11px] font-black text-pink-200 transition">🍭 Конфета</button>
+            <button type="button" data-adm-meme="waves" class="py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-[11px] font-black text-sky-200 transition">🌊 Волны</button>
+            <button type="button" data-adm-meme="storm" class="py-1.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/35 text-[11px] font-black text-indigo-200 transition">⚡ Шторм</button>
+            <button type="button" data-adm-meme="noir" class="py-1.5 rounded-xl bg-zinc-600/30 hover:bg-zinc-600/50 border border-zinc-400/30 text-[11px] font-black text-zinc-200 transition">🕶 Нуар Ч/Б</button>
+            <button type="button" data-adm-meme="drunk" class="py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-[11px] font-black text-amber-200 transition">🥴 Пьяный</button>
+            <button type="button" data-adm-meme="bounce" class="py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-[11px] font-black text-emerald-200 transition">🎈 Прыжки</button>
+            <button type="button" data-adm-meme="gold" class="py-1.5 rounded-xl bg-yellow-500/25 hover:bg-yellow-500/40 border border-yellow-300/45 text-[11px] font-black text-yellow-200 transition">👑 VIP-Золото</button>
+            <button type="button" data-adm-meme="alien" class="py-1.5 rounded-xl bg-green-500/20 hover:bg-green-500/35 border border-green-400/35 text-[11px] font-black text-green-200 transition">👽 Пришелец</button>
+            <button type="button" data-adm-meme="cryo" class="py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-300/40 text-[11px] font-black text-cyan-200 transition">🧊 Крио-лёд</button>
+          </div>
+        </div>
+        <!-- Глобальные спец-инструменты: Баннер, Мега-дождь, Звуки, Тех-работы -->
+        <div class="pt-2 border-t border-white/10 flex flex-col gap-2">
+          <div class="text-[10px] font-black uppercase text-sky-300">📣 Глобальный баннер сверху (у всех)</div>
+          <div class="flex gap-1.5">
+            <input id="admAnnounceInput" type="text" maxlength="120" placeholder="Текст объявления..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+            <button id="admAnnounceSetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-[11px] font-black">Показать</button>
+            <button id="admAnnounceClearBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-black text-slate-200">✕</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="admMegaRainBtn" type="button" class="py-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-400 hover:brightness-110 text-slate-950 text-[11px] font-black">💎 Мега-дождь (+0.5)</button>
+            <button id="admMaintToggleBtn" type="button" class="py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-[11px] font-black text-rose-200">🔒 Тех-работы: ВЫКЛ</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-adm-sfx="fanfare" class="py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[10px] font-black text-amber-200">🎺 Фанфары</button>
+            <button type="button" data-adm-sfx="siren" class="py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[10px] font-black text-rose-200">🚨 Сирена</button>
+            <button type="button" data-adm-sfx="boom" class="py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[10px] font-black text-sky-200">💥 Бум всем</button>
           </div>
         </div>
         <div class="pt-1.5 border-t border-white/10 flex flex-col gap-1.5">
@@ -2171,6 +2235,19 @@
         </div>
       </div>
 
+      </div>
+
+      <!-- TAB 4: 50 АДМИН-АБЬЮЗОВ + 10 ПРИКОЛОВ (60 ГЛОБАЛЬНЫХ КНОПОК!) -->
+      <div data-adm-section="abuse" class="hidden flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-black uppercase text-rose-300">😈 50 Админ-Абьюзов + 10 Приколов</div>
+          <button id="admResetAllAbuseBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] font-black uppercase shadow">🧼 Сбросить всё</button>
+        </div>
+        <div class="text-[10px] text-slate-400">Все эффекты срабатывают сразу у всех игроков в реальном времени через облако!</div>
+        <div class="text-[10px] font-black uppercase text-orange-300">🔥 50 инструментов админ-абьюза</div>
+        <div id="admAbuse50Grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 max-h-60 overflow-y-auto pr-0.5"></div>
+        <div class="text-[10px] font-black uppercase text-fuchsia-300 pt-1 border-t border-white/10">🤡 10 угарных приколов для игроков</div>
+        <div id="admPranks10Grid" class="grid grid-cols-2 gap-1.5"></div>
       </div>
 
       <!-- TAB 4: ЗАЯВКИ -->
@@ -2339,8 +2416,20 @@
       { id: 'skin_purple_lightning', baseId: 'lightning',   isSkin: true, val: '5.01B', name: 'Purple Lightning', ru: 'Фиолетовая Молния',   priceTenths: 250500,  skinFilter: 'hue-rotate(70deg) saturate(1.25)' },
       { id: 'skin_ember_dragon',     baseId: 'dragon_east', isSkin: true, val: '6.5B',  name: 'Ember Dragon',     ru: 'Угольный Дракон',     priceTenths: 325000,  skinFilter: 'hue-rotate(-25deg) saturate(1.2)' },
       { id: 'skin_crimson_kitsune',  baseId: 'kitsune',     isSkin: true, val: '7.12B', name: 'Crimson Kitsune',  ru: 'Багровая Кицуне',     priceTenths: 356000,  skinFilter: 'hue-rotate(135deg) saturate(1.2)' },
-      { id: 'skin_galaxy_kitsune',   baseId: 'kitsune',     isSkin: true, val: '10.1B', name: 'Galaxy Kitsune',   ru: 'Галактика Кицуне',    priceTenths: 505000, skinFilter: 'hue-rotate(55deg) saturate(1.25) brightness(1.05)' },
-      { id: 'skin_dragon_west',      baseId: 'dragon_west', isSkin: true, val: '56.5B', name: 'Eclipse Dragon',   ru: 'Дракон Затмения',     priceTenths: 2825000, skinFilter: 'hue-rotate(225deg) saturate(1.2)' }
+      { id: 'skin_galaxy_kitsune',   baseId: 'kitsune',     isSkin: true, val: '10.1B', name: 'Galaxy Kitsune',       ru: 'Галактика Кицуне',      priceTenths: 505000,  skinFilter: 'hue-rotate(55deg) saturate(1.3) brightness(1.08)' },
+      { id: 'skin_dragon_west',      baseId: 'dragon_west', isSkin: true, val: '56.5B', name: 'Eclipse Dragon',       ru: 'Дракон Затмения',       priceTenths: 2825000, skinFilter: 'hue-rotate(210deg) saturate(1.35) contrast(1.12)' },
+      { id: 'skin_red_lightning',    baseId: 'lightning',   isSkin: true, val: '320M',  name: 'Red Lightning',        ru: 'Красная Молния',        priceTenths: 16000,   skinFilter: 'hue-rotate(155deg) saturate(1.5) contrast(1.1)' },
+      { id: 'skin_super_spirit',     baseId: 'pain',        isSkin: true, val: '900M',  name: 'Super Spirit Pain',    ru: 'Супер Дух Боли',        priceTenths: 45000,   skinFilter: 'hue-rotate(195deg) saturate(1.4) brightness(1.12)' },
+      { id: 'skin_frustration_pain', baseId: 'pain',        isSkin: true, val: '240M',  name: 'Frustration Pain',     ru: 'Боль Ярости',           priceTenths: 12000,   skinFilter: 'hue-rotate(-30deg) saturate(1.5) contrast(1.1)' },
+      { id: 'skin_ruby_diamond',     baseId: 'diamond',     isSkin: true, val: '140M',  name: 'Ruby Diamond',         ru: 'Рубиновый Алмаз',       priceTenths: 7000,    skinFilter: 'hue-rotate(150deg) saturate(1.5) brightness(1.06)' },
+      { id: 'skin_rose_diamond',     baseId: 'diamond',     isSkin: true, val: '95M',   name: 'Rose Quartz Diamond',  ru: 'Розовый Кварц',         priceTenths: 4750,    skinFilter: 'hue-rotate(120deg) saturate(1.3) brightness(1.12)' },
+      { id: 'skin_parrot_eagle',     baseId: 'eagle',       isSkin: true, val: '6.8B',  name: 'Parrot Eagle',         ru: 'Попугай Орёл',          priceTenths: 340000,  skinFilter: 'hue-rotate(-85deg) saturate(1.6) brightness(1.08)' },
+      { id: 'skin_requiem_eagle',    baseId: 'eagle',       isSkin: true, val: '480M',  name: 'Requiem Eagle',        ru: 'Реквием Орёл',          priceTenths: 24000,   skinFilter: 'hue-rotate(245deg) saturate(1.35) contrast(1.12)' },
+      { id: 'skin_blood_moon_drag',  baseId: 'dragon_west', isSkin: true, val: '14.5B', name: 'Blood Moon Dragon',    ru: 'Дракон Кровавой Луны',  priceTenths: 725000,  skinFilter: 'hue-rotate(-35deg) saturate(1.7) contrast(1.18)' },
+      { id: 'skin_violet_night_drag',baseId: 'dragon_east', isSkin: true, val: '11.2B', name: 'Violet Night Dragon',  ru: 'Дракон Фиолетовой Ночи',priceTenths: 560000,  skinFilter: 'hue-rotate(255deg) saturate(1.45) contrast(1.12)' },
+      { id: 'skin_phoenix_sky_drag', baseId: 'dragon_east', isSkin: true, val: '8.9B',  name: 'Phoenix Sky Dragon',   ru: 'Небесный Феникс Дракон',priceTenths: 445000,  skinFilter: 'hue-rotate(170deg) saturate(1.45) brightness(1.1)' },
+      { id: 'skin_werewolf_tiger',   baseId: 'tiger',       isSkin: true, val: '2.2B',  name: 'Werewolf Tiger',       ru: 'Оборотень Тигр',        priceTenths: 110000,  skinFilter: 'hue-rotate(210deg) saturate(0.85) contrast(1.22)' },
+      { id: 'skin_oni_yeti',         baseId: 'yeti',        isSkin: true, val: '3.1B',  name: 'Oni Yeti',             ru: 'Они Йети',              priceTenths: 155000,  skinFilter: 'hue-rotate(145deg) saturate(1.55) contrast(1.15)' }
     ];
     const ALL_SKIN_IDS = SKIN_DEFS.map(s => s.id);
 
@@ -2355,7 +2444,7 @@
 
       // 2) СМЕШАННЫЕ КЕЙСЫ (PERM FRUIT BOX со всеми 44 пермами + 50/50 + миксы)
       { id: 'cperm', cat: 'mixed', isPermBox: true, name: 'PERM FRUIT BOX', chest: 'perm', priceTenths: 22500, heroFruit: 'perm_dragon_west', badge: '🌟 ВСЕ 44 ПЕРМА', pool: ALL_PERM_IDS },
-      { id: 'skin1', cat: 'mixed', isSkinBox: true, name: 'КЕЙС СО СКИНАМИ', chest: 'mythic', priceTenths: 3200, heroFruit: 'skin_dragon_west', badge: '🎨 22 СКИНА', pool: ALL_SKIN_IDS },
+      { id: 'skin1', cat: 'mixed', isSkinBox: true, name: 'КЕЙС СО СКИНАМИ', chest: 'mythic', priceTenths: 3200, heroFruit: 'skin_dragon_west', badge: '🎨 34 СКИНА', pool: ALL_SKIN_IDS },
       { id: 'c5050',   cat: 'mixed', is5050: true, name: '50/50 MAGNET',      chest: 'hell',   priceTenths: 11200,  heroFruit: 'magnet',           badge: '⚖️ 50/50', pool: ['rocket', 'magnet'] },
       { id: 'c5050_2', cat: 'mixed', is5050: true, name: '50/50 YETI',        chest: 'winter', priceTenths: 2450,  heroFruit: 'yeti',             badge: '⚖️ 50/50', pool: ['rocket', 'yeti'] },
       { id: 'c5050_3', cat: 'mixed', is5050: true, name: '50/50 KITSUNE',     chest: 'mythic', priceTenths: 16800,  heroFruit: 'kitsune',          badge: '⚖️ 50/50', pool: ['rocket', 'kitsune'] },
@@ -2486,12 +2575,48 @@
       const imgKey = (f.isPerm || f.isSkin) ? f.baseId : f.id;
       if (REAL_FRUIT_IMGS[imgKey]) {
         if (f.isSkin) {
-          return `<div class="relative w-full h-full flex items-center justify-center p-0.5"><img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]" style="filter:${f.skinFilter || 'hue-rotate(90deg) saturate(1.2)'};" /><span class="absolute -bottom-0.5 right-0 px-1.5 py-[1px] rounded-md bg-gradient-to-r from-sky-400 via-purple-400 to-amber-300 text-slate-950 text-[7px] font-black leading-none shadow">SKIN</span></div>`;
+          const sid = String(f.id || '');
+          let backFx = '';
+          let frontFx = '';
+          let glowCol = 'rgba(56,189,248,0.55)';
+          if (sid.includes('dragon_west') || sid.includes('blood_moon')) {
+            const moonCol = sid.includes('blood_moon') ? '#f43f5e' : '#38bdf8';
+            glowCol = sid.includes('blood_moon') ? 'rgba(244,63,94,0.85)' : 'rgba(56,189,248,0.9)';
+            backFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><circle cx="50" cy="50" r="42" fill="#050814" stroke="${moonCol}" stroke-width="4" opacity="0.9"/><circle cx="50" cy="50" r="46" fill="none" stroke="${moonCol}" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/></svg>`;
+            frontFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><path d="M12 22 L20 14 L24 26 M88 22 L80 14 L76 26" stroke="${moonCol}" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+          } else if (sid.includes('galaxy') || sid.includes('starlight') || sid.includes('violet_night')) {
+            glowCol = 'rgba(168,85,247,0.85)';
+            backFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><ellipse cx="50" cy="52" rx="46" ry="18" fill="none" stroke="#c084fc" stroke-width="2.5" transform="rotate(-24 50 52)" opacity="0.85"/><circle cx="18" cy="22" r="2.6" fill="#fef08a"/><circle cx="84" cy="26" r="2" fill="#7dd3fc"/><circle cx="22" cy="82" r="2" fill="#f472b6"/></svg>`;
+            frontFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><path d="M80 18 L82 12 L84 18 L90 20 L84 22 L82 28 L80 22 L74 20 Z" fill="#fef08a"/></svg>`;
+          } else if (sid.includes('arcsteel')) {
+            glowCol = 'rgba(251,191,36,0.85)';
+            backFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><polygon points="50,4 92,28 92,72 50,96 8,72 8,28" fill="rgba(239,68,68,0.18)" stroke="#fbbf24" stroke-width="2.5"/></svg>`;
+            frontFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><circle cx="50" cy="54" r="9" fill="rgba(56,189,248,0.35)" stroke="#7dd3fc" stroke-width="2"/><circle cx="50" cy="54" r="3.5" fill="#ffffff"/></svg>`;
+          } else if (sid.includes('lightning')) {
+            const boltCol = sid.includes('red') ? '#fb7185' : sid.includes('yellow') ? '#fde047' : sid.includes('green') ? '#4ade80' : '#c084fc';
+            glowCol = boltCol;
+            frontFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><path d="M16 14 L8 40 L20 40 L12 66" stroke="${boltCol}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 16 L92 42 L80 42 L88 68" stroke="${boltCol}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+          } else if (sid.includes('divine') || sid.includes('celestial') || sid.includes('phoenix_sky') || sid.includes('super_spirit')) {
+            glowCol = 'rgba(251,191,36,0.85)';
+            backFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><circle cx="50" cy="50" r="42" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4 5" opacity="0.8"/><ellipse cx="50" cy="12" rx="22" ry="5" fill="none" stroke="#fef08a" stroke-width="2.6"/></svg>`;
+          } else if (sid.includes('diamond')) {
+            glowCol = sid.includes('ruby') ? 'rgba(244,63,94,0.8)' : sid.includes('emerald') ? 'rgba(52,211,153,0.8)' : 'rgba(244,114,182,0.8)';
+            frontFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><path d="M22 18 L24 10 L26 18 L34 20 L26 22 L24 30 L22 22 L14 20 Z" fill="#ffffff"/><path d="M78 72 L79.5 66 L81 72 L87 73.5 L81 75 L79.5 81 L78 75 L72 73.5 Z" fill="#fef08a"/></svg>`;
+          } else if (sid.includes('runic') || sid.includes('oni') || sid.includes('werewolf')) {
+            glowCol = sid.includes('oni') ? 'rgba(244,63,94,0.85)' : 'rgba(56,189,248,0.8)';
+            backFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><circle cx="50" cy="50" r="43" fill="none" stroke="${glowCol}" stroke-width="2.5" stroke-dasharray="10 4 3 4"/></svg>`;
+          } else if (sid.includes('ember') || sid.includes('crimson') || sid.includes('celeb')) {
+            glowCol = 'rgba(249,115,22,0.9)';
+            frontFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><circle cx="18" cy="30" r="3" fill="#fb923c"/><circle cx="84" cy="24" r="3.5" fill="#fde047"/><circle cx="76" cy="78" r="2.5" fill="#f97316"/><circle cx="20" cy="74" r="2.2" fill="#fef08a"/></svg>`;
+          } else {
+            backFx = `<svg viewBox="0 0 100 100" class="absolute inset-0 w-full h-full pointer-events-none"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(56,189,248,0.65)" stroke-width="2" stroke-dasharray="8 6"/></svg>`;
+          }
+          return `<div class="relative w-full h-full flex items-center justify-center p-0.5">${backFx}<img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="relative z-10 w-[92%] h-[92%] object-contain" style="filter:${f.skinFilter || 'hue-rotate(90deg) saturate(1.25)'} drop-shadow(0 0 7px ${glowCol});" />${frontFx}<span class="absolute z-20 -bottom-0.5 right-0 px-1.5 py-[1px] rounded-md bg-gradient-to-r from-sky-400 via-orange-400 to-amber-300 text-slate-950 text-[7px] font-black leading-none shadow">SKIN</span></div>`;
         }
         if (f.isPerm) {
-          return `<div class="relative w-full h-full flex items-center justify-center p-0.5"><img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]" /><span class="absolute -bottom-0.5 right-0 px-1.5 py-[1px] rounded-md bg-gradient-to-r from-emerald-400 to-amber-300 text-slate-950 text-[7px] font-black leading-none shadow">PERM</span></div>`;
+          return `<div class="relative w-full h-full flex items-center justify-center p-0.5"><img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain drop-shadow-[0_4px_12px_rgba(251,191,36,0.5)]" /><span class="absolute -bottom-0.5 right-0 px-1.5 py-[1px] rounded-md bg-gradient-to-r from-emerald-400 to-amber-300 text-slate-950 text-[7px] font-black leading-none shadow">PERM</span></div>`;
         }
-        return `<div class="relative w-full h-full flex items-center justify-center p-0.5"><img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.65)]" style="filter:contrast(1.04) saturate(1.06);" /></div>`;
+        return `<div class="relative w-full h-full flex items-center justify-center p-0.5"><img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain drop-shadow-[0_6px_12px_rgba(2,8,23,0.75)]" style="filter:contrast(1.08) saturate(1.14) brightness(1.03);" /></div>`;
       }
       let extra = '';
       if (f.style === 'ears') {
@@ -2745,10 +2870,11 @@
 
     let currentGlobalMemeMode = 'none';
     function applyGlobalMemeMode(mode) {
-      const m = ['upside', 'matrix', 'quake', 'rockets', 'spin', 'acid', 'big', 'ghost', 'trip', 'glitch', 'mirror'].includes(mode) ? mode : 'none';
+      const allModes = ['upside','matrix','quake','rockets','spin','acid','big','ghost','trip','glitch','mirror','blackout','lava','pixel','candy','waves','storm','noir','drunk','bounce','gold','alien','cryo'];
+      const m = allModes.includes(mode) ? mode : 'none';
       if (m === currentGlobalMemeMode) return;
       currentGlobalMemeMode = m;
-      document.body.classList.remove('meme-upside', 'meme-matrix', 'meme-quake', 'meme-spin', 'meme-acid', 'meme-big', 'meme-ghost', 'meme-trip', 'meme-glitch', 'meme-mirror');
+      allModes.forEach(x => document.body.classList.remove('meme-' + x));
       document.querySelectorAll('.meme-rocket-drop').forEach(el => el.remove());
 
       if (m === 'upside') document.body.classList.add('meme-upside');
@@ -2760,6 +2886,7 @@
       else if (m === 'ghost') document.body.classList.add('meme-ghost');
       else if (m === 'glitch') document.body.classList.add('meme-glitch');
       else if (m === 'mirror') document.body.classList.add('meme-mirror');
+      else if (['blackout','lava','pixel','candy','waves','storm','noir','drunk','bounce','gold','alien','cryo'].includes(m)) document.body.classList.add('meme-' + m);
       else if (m === 'trip') {
         document.body.classList.add('meme-trip');
         const tripIcons = ['🤪', '🍄', '🌀', '🌈', '👾', '⚡'];
@@ -2833,6 +2960,8 @@
       saveState();
 
       const remMs = Math.max(5000, dur - Math.max(0, age));
+      const rewardT = Math.max(1, Number(rainObj.rewardTenths || 1));
+      const rewardVal = rewardT / 10;
       let caughtCount = 0;
       let banner = document.getElementById('coinRainBanner');
       if (!banner) {
@@ -2844,7 +2973,7 @@
       const endAt = Date.now() + remMs;
       const updateBanner = () => {
         const sec = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
-        banner.textContent = `🪙 МОНЕТНЫЙ ДОЖДЬ (${sec}с) • Поймано: +${(caughtCount * 0.1).toFixed(1)} BFF`;
+        banner.textContent = `🪙 МОНЕТНЫЙ ДОЖДЬ (${sec}с) • Поймано: +${(caughtCount * rewardVal).toFixed(1)} BFF`;
       };
       updateBanner();
       showToast('🪙 МОНЕТНЫЙ ДОЖДЬ! Кликай по летящим монетам (+0.1 BFF каждая)!');
@@ -2853,7 +2982,7 @@
         const c = document.createElement('button');
         c.type = 'button';
         c.className = 'coin-rain-item';
-        c.textContent = '🪙 +0.1';
+        c.textContent = rewardT >= 5 ? '💎 +0.5' : '🪙 +0.1';
         c.style.left = `${6 + Math.random() * 78}vw`;
         const fallSec = 2.6 + Math.random() * 2.0;
         c.style.animationDuration = `${fallSec}s`;
@@ -2863,7 +2992,7 @@
           if (c.dataset.caught) return;
           c.dataset.caught = '1';
           caughtCount++;
-          state.balanceTenths = Math.round((state.balanceTenths + 1) * 1000) / 1000;
+          state.balanceTenths = Math.round((state.balanceTenths + rewardT) * 1000) / 1000;
           saveState();
           renderGlobalHeader();
           playTone(880 + Math.min(400, caughtCount * 18), 0.05, 'triangle', 0.05);
@@ -2882,7 +3011,7 @@
           activeCoinRainTimer = null;
           setTimeout(() => {
             if (banner && banner.parentNode) banner.remove();
-            showToast(`🪙 Монетный дождь окончен! Ты поймал +${(caughtCount * 0.1).toFixed(1)} BFF!`);
+            showToast(`🪙 Монетный дождь окончен! Ты поймал +${(caughtCount * rewardVal).toFixed(1)} BFF!`);
           }, 1200);
           return;
         }
@@ -3107,6 +3236,32 @@
           if (gData.coinRain && typeof gData.coinRain === 'object') {
             startCoinRainEvent(gData.coinRain);
           }
+          const annEl = document.getElementById('globalAnnounceBanner');
+          const annTxt = document.getElementById('globalAnnounceText');
+          if (annEl && annTxt) {
+            const txt = typeof gData.announcement === 'string' ? gData.announcement.trim() : '';
+            annTxt.textContent = txt;
+            annEl.classList.toggle('hidden', !txt);
+          }
+          const maintOn = !!gData.maintenance;
+          const maintEl = document.getElementById('globalMaintenanceOverlay');
+          const mBtn = document.getElementById('admMaintToggleBtn');
+          if (mBtn) mBtn.textContent = maintOn ? '🔒 Тех-работы: ВКЛ' : '🔒 Тех-работы: ВЫКЛ';
+          if (maintEl) {
+            const showMaint = maintOn && !isAdminUser();
+            maintEl.classList.toggle('hidden', !showMaint);
+            maintEl.classList.toggle('flex', showMaint);
+          }
+          if (gData.abuseEvt && gData.abuseEvt.id && gData.abuseEvt.id !== window._lastAbuseEvtId && (Date.now() - Number(gData.abuseEvt.ts || 0) < 15000)) {
+            window._lastAbuseEvtId = gData.abuseEvt.id;
+            runGlobalAbuseEffect(gData.abuseEvt);
+          }
+          if (gData.sfx && gData.sfx.id && gData.sfx.id !== window._lastGlobalSfxId && (Date.now() - Number(gData.sfx.ts || 0) < 12000)) {
+            window._lastGlobalSfxId = gData.sfx.id;
+            if (gData.sfx.type === 'fanfare') { playWinChime(true); launchConfetti(30); }
+            else if (gData.sfx.type === 'siren') { playTone(780, 0.2, 'sawtooth', 0.08); setTimeout(() => playTone(520, 0.25, 'sawtooth', 0.08), 220); }
+            else if (gData.sfx.type === 'boom') { playTone(110, 0.35, 'square', 0.09); }
+          }
         }
 
         const applyGiftedCaseGrants = (obj, prefix) => {
@@ -3146,7 +3301,7 @@
             cloudReq(`user_claims/${getMyUidKey()}`, 'GET')
           ]);
           if (uidLuckObj && typeof uidLuckObj.mult === 'number') {
-            state.luckMult = Math.max(0.1, Math.min(10, uidLuckObj.mult));
+            state.luckMult = Math.max(0, Math.min(10, uidLuckObj.mult));
           }
           if (cloudClaims && typeof cloudClaims === 'object') {
             let claimsUpdated = false;
@@ -3201,7 +3356,7 @@
             cloudReq(`user_luck/${myUname}`, 'GET')
           ]);
           if (uLuckObj && typeof uLuckObj.mult === 'number') {
-            state.luckMult = Math.max(0.1, Math.min(10, uLuckObj.mult));
+            state.luckMult = Math.max(0, Math.min(10, uLuckObj.mult));
           }
           applyGiftedCaseGrants(uCaseGrantsObj, 'ncase');
           const uEpoch = Number(uEpochRaw || 0);
@@ -4063,6 +4218,14 @@
     }
 
     function getPoolChances(pool, is5050 = false, isMagnet = false, isSink = false, priceTenths = 0) {
+      if (state && Number(state.luckMult) === 0 && pool.length) {
+        let worstId = pool[0], worstP = getFruit(pool[0]).priceTenths;
+        pool.forEach(id => {
+          const p = getFruit(id).priceTenths;
+          if (p < worstP) { worstP = p; worstId = id; }
+        });
+        return pool.map(id => ({ id, chance: id === worstId ? 100 : 0 }));
+      }
       if (is5050 && pool.length === 2) {
         const luckM = Math.max(0.1, Math.min(10, Number((state && state.luckMult) || 1)));
         const winC = Math.max(5, Math.min(92, 40 * luckM));
@@ -5235,6 +5398,7 @@
 
     function renderGameArena() {
       const arena = document.getElementById('gameArena');
+      if (state.activeGame === 'flight') state.activeGame = 'battles';
       const g = state.activeGame;
 
       if (g === 'battles') {
@@ -5826,19 +5990,51 @@
 
         arena.innerHTML = `
           <div class="flex flex-col gap-4 max-w-xl mx-auto">
-            <div class="flex items-center justify-between">
+            <!-- Blox Fruits Pro Upgrader Banner -->
+            <div class="rounded-3xl px-4 py-3 border border-sky-400/40 shadow-xl flex flex-wrap items-center justify-between gap-2" style="background: radial-gradient(circle at 12% 20%, rgba(14,165,233,0.28), transparent 50%), radial-gradient(circle at 88% 20%, rgba(249,115,22,0.25), transparent 50%), linear-gradient(135deg, #0b1c36 0%, #071224 100%);">
               <div class="flex items-center gap-2 text-sm font-black text-white">
-                <span class="text-purple-400">↑</span><span>Апгрейдер</span>
+                <span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-sky-500 to-orange-500 text-xs">⚡</span>
+                <span>Апгрейдер Blox Fruits</span>
               </div>
-              <span class="text-[11px] font-bold text-slate-400">${multVal > 0 ? `Множитель: <b class="text-white">x${multVal.toFixed(2)}</b>` : 'Только фрукты из инвентаря'}</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-black/45 border border-orange-400/35 text-[11px] font-black text-orange-300">${multVal > 0 ? `Множитель: x${multVal.toFixed(2)}` : 'Выбери фрукт и цель'}</span>
             </div>
 
-            <!-- RADAR WHEEL (1000026353.jpg) -->
-            <div class="upg-radar">
+            <!-- Quick Auto-Pick Bar (Best Fruit + Instant x1.5 / x2 / x3 / x5 targets!) -->
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+              <button id="upgPickBestInvBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/40 text-[11px] font-black text-amber-200 transition">🔥 Лучший фрукт</button>
+              <button type="button" data-upg-auto-mult="1.5" class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-[11px] font-black text-sky-200 transition">🎯 ×1.5</button>
+              <button type="button" data-upg-auto-mult="2" class="px-2.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-[11px] font-black text-sky-200 transition">⚡ ×2</button>
+              <button type="button" data-upg-auto-mult="3" class="px-2.5 py-1.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/40 text-[11px] font-black text-orange-200 transition">💥 ×3</button>
+              <button type="button" data-upg-auto-mult="5" class="px-2.5 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-[11px] font-black text-rose-200 transition">👑 ×5</button>
+            </div>
+
+            <!-- Live VS Preview Strip -->
+            <div class="grid grid-cols-11 items-center gap-2 rounded-2xl p-2.5 bg-[#0a182e]/90 border border-sky-400/25">
+              <div class="col-span-5 flex items-center gap-2 min-w-0">
+                <div class="w-11 h-11 shrink-0 rounded-xl bg-black/45 border border-sky-400/30 p-1 flex items-center justify-center">${inputFruit ? renderFruitCube(inputFruit) : '<span class="text-slate-500 text-xs">?</span>'}</div>
+                <div class="min-w-0">
+                  <div class="text-[9px] font-bold uppercase text-sky-300">Ставишь</div>
+                  <div class="text-xs font-black text-white truncate">${inputFruit ? inputFruit.name : 'Не выбран'}</div>
+                  <div class="text-[10px] font-extrabold text-amber-300">${inputFruit ? fmt(inputFruit.priceTenths) + ' BFF' : '—'}</div>
+                </div>
+              </div>
+              <div class="col-span-1 text-center text-orange-400 font-black text-base">➔</div>
+              <div class="col-span-5 flex items-center justify-end gap-2 min-w-0 text-right">
+                <div class="min-w-0">
+                  <div class="text-[9px] font-bold uppercase text-orange-300">Получишь</div>
+                  <div class="text-xs font-black text-white truncate">${targetFruit ? targetFruit.name : 'Выбери цель'}</div>
+                  <div class="text-[10px] font-extrabold text-emerald-300">${targetFruit ? fmt(targetFruit.priceTenths) + ' BFF' : '—'}</div>
+                </div>
+                <div class="w-11 h-11 shrink-0 rounded-xl bg-black/45 border border-orange-400/35 p-1 flex items-center justify-center">${targetFruit ? renderFruitCube(targetFruit) : '<span class="text-slate-500 text-xs">🎯</span>'}</div>
+              </div>
+            </div>
+
+            <!-- RADAR WHEEL (Blox Fruits Neon Blue-Orange Edition!) -->
+            <div class="upg-radar" style="filter: drop-shadow(0 0 24px rgba(14,165,233,0.28));">
               <svg viewBox="0 0 224 224" class="w-full h-full">
-                <circle cx="112" cy="112" r="106" fill="#0f0d19" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+                <circle cx="112" cy="112" r="106" fill="#071324" stroke="rgba(56,189,248,0.32)" stroke-width="2.5" />
                 ${ticksSvg}
-                <circle cx="112" cy="112" r="${radius}" fill="none" stroke="#1e1b2e" stroke-width="11" />
+                <circle cx="112" cy="112" r="${radius}" fill="none" stroke="#102542" stroke-width="12" />
                 <circle id="upgChanceArc" cx="112" cy="112" r="${radius}" fill="none"
                   stroke="${chancePct > 0 ? 'url(#upgArcGrad)' : 'transparent'}"
                   stroke-width="11" stroke-linecap="round"
@@ -5984,6 +6180,37 @@
           </div>
         `;
 
+        document.getElementById('upgPickBestInvBtn')?.addEventListener('click', () => {
+          if (upgState.spinning) return;
+          if (!state.inventory.length) { showToast('🎒 Инвентарь пуст!'); return; }
+          let bestI = 0, bestP = -1;
+          state.inventory.forEach((it, idx) => {
+            const p = getFruit(it.fruitId).priceTenths;
+            if (p > bestP) { bestP = p; bestI = idx; }
+          });
+          upgState.inputInvIdx = bestI;
+          const autoT = allUpgCatalog.find(fr => fr.priceTenths >= bestP * 1.6 && fr.priceTenths <= bestP * 2.6) || allUpgCatalog.find(fr => fr.priceTenths >= bestP * 1.25 && fr.priceTenths <= bestP * 5);
+          if (autoT) upgState.targetFruitId = autoT.id;
+          playTone(720, 0.06, 'triangle', 0.05);
+          renderGameArena();
+        });
+        arena.querySelectorAll('[data-upg-auto-mult]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (upgState.spinning) return;
+            if (upgState.inputInvIdx === null && state.inventory.length) upgState.inputInvIdx = 0;
+            const curIt = upgState.inputInvIdx !== null ? state.inventory[upgState.inputInvIdx] : null;
+            if (!curIt) { showToast('⚠️ Сначала выбери фрукт из инвентаря!'); return; }
+            const baseP = getFruit(curIt.fruitId).priceTenths;
+            const desiredM = parseFloat(btn.dataset.upgAutoMult || '2') || 2;
+            const desiredP = baseP * desiredM;
+            const cands = allUpgCatalog.filter(fr => fr.priceTenths >= baseP * 1.25 && fr.priceTenths <= baseP * 5);
+            if (!cands.length) { showToast('⚠️ Для этого фрукта нет подходящей цели!'); return; }
+            cands.sort((a, b) => Math.abs(a.priceTenths - desiredP) - Math.abs(b.priceTenths - desiredP));
+            upgState.targetFruitId = cands[0].id;
+            playTone(680, 0.05, 'triangle', 0.05);
+            renderGameArena();
+          });
+        });
         document.getElementById('upgInputSlotBtn').addEventListener('click', () => { upgState.activeTab = 'my'; renderGameArena(); });
         document.getElementById('upgTargetSlotBtn').addEventListener('click', () => { upgState.activeTab = 'target'; renderGameArena(); });
         document.getElementById('upgFastBtn').addEventListener('click', () => { upgState.fastMode = !upgState.fastMode; renderGameArena(); });
@@ -6065,8 +6292,8 @@
             saveState();
             renderGlobalHeader();
 
-            const luckU = Math.max(0.1, Math.min(10, Number((state && state.luckMult) || 1)));
-            const effChanceU = Math.max(1, Math.min(95, chancePct * luckU));
+            const rawLuckU = (state && typeof state.luckMult === 'number') ? state.luckMult : 1;
+            const effChanceU = rawLuckU === 0 ? 0 : Math.max(1, Math.min(95, chancePct * Math.max(0.1, Math.min(10, rawLuckU))));
             const won = Math.random() * 100 < effChanceU;
             const halfArc = chancePct * 1.8;
             const landingOffset = won
@@ -6345,8 +6572,8 @@
               return;
             }
 
-            const luckRk = Math.max(0.1, Math.min(10, Number((state && state.luckMult) || 1)));
-            const r = Math.min(0.999, Math.pow(Math.random(), 1 / luckRk));
+            const rawLuckRk = (state && typeof state.luckMult === 'number') ? state.luckMult : 1;
+            const r = rawLuckRk === 0 ? 0.01 : Math.min(0.999, Math.pow(Math.random(), 1 / Math.max(0.1, Math.min(10, rawLuckRk))));
             if (r < 0.75) rocketState.crashAt = 1.02 + Math.random() * 0.08;
             else if (r < 0.92) rocketState.crashAt = 1.15 + Math.random() * 0.95;
             else rocketState.crashAt = 2.1 + Math.random() * 3.8;
@@ -6429,8 +6656,8 @@
 
         arena.innerHTML = `
           <div class="flex flex-col gap-3.5 max-w-md mx-auto">
-            <!-- Stylized Blox Fruits Mines Banner -->
-            <div class="rounded-3xl px-4 py-3 border border-sky-400/35 shadow-xl relative overflow-hidden" style="background: radial-gradient(circle at 12% 20%, rgba(56,189,248,0.22) 0%, transparent 45%), radial-gradient(circle at 88% 20%, rgba(168,85,247,0.25) 0%, transparent 48%), linear-gradient(135deg, #0f1b33 0%, #15122b 100%);">
+            <!-- Stylized Blox Fruits Mines Banner (Ocean Blue + Fire Orange) -->
+            <div class="rounded-3xl px-4 py-3 border border-orange-400/40 shadow-xl relative overflow-hidden" style="background: radial-gradient(circle at 12% 20%, rgba(14,165,233,0.32) 0%, transparent 48%), radial-gradient(circle at 88% 20%, rgba(249,115,22,0.28) 0%, transparent 50%), linear-gradient(135deg, #0b1e3b 0%, #071224 100%);">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="w-9 h-9 shrink-0 drop-shadow-[0_0_12px_rgba(56,189,248,0.5)]">${renderFruitCube(getFruit('kitsune'))}</div>
@@ -9238,7 +9465,7 @@
           const next = (currentGlobalMemeMode === m) ? 'none' : m;
           applyGlobalMemeMode(next);
           cloudReq('global/memeMode', 'PUT', next);
-          showToast(next === 'none' ? '🧼 Мемный режим выключен у всех!' : `🤡 Включён режим у всех: ${memeNames[next]}!`);
+          showToast(next === 'none' ? '🧼 Мемный режим выключен у всех!' : `🤡 Включён режим у всех: ${memeNames[next] || next}!`);
         });
       });
       // Admin Panel 4-Tab Switching
@@ -9263,7 +9490,8 @@
       document.getElementById('admSetLuckBtn')?.addEventListener('click', () => {
         if (!isAdminUser()) return;
         const rawTarget = (document.getElementById('admLuckTargetInput')?.value || '').trim().replace(/^@/, '');
-        const mult = parseFloat(document.getElementById('admLuckMultSelect')?.value || '1') || 1;
+        const rawMult = parseFloat(document.getElementById('admLuckMultSelect')?.value);
+        const mult = isNaN(rawMult) ? 1 : rawMult;
         if (!rawTarget) {
           state.luckMult = mult;
           saveState();
@@ -9301,12 +9529,284 @@
         showToast(next ? '❄️ Красивый Зимний режим включён у всех!' : '☀️ Зимний режим выключен у всех');
       });
 
-      // Global Coin Rain (+0.1 BFF per clicked coin!)
+      // Global Coin Rain (+0.1 BFF) & Mega Rain (+0.5 BFF)
       document.getElementById('admCoinRainBtn')?.addEventListener('click', () => {
         if (!isAdminUser()) return;
-        const rainObj = { id: `rain_${Date.now()}`, duration: 25000, ts: Date.now() };
+        const rainObj = { id: `rain_${Date.now()}`, duration: 25000, rewardTenths: 1, ts: Date.now() };
         cloudReq('global/coinRain', 'PUT', rainObj);
         startCoinRainEvent(rainObj);
+      });
+      document.getElementById('admMegaRainBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const rainObj = { id: `mrain_${Date.now()}`, duration: 20000, rewardTenths: 5, ts: Date.now() };
+        cloudReq('global/coinRain', 'PUT', rainObj);
+        startCoinRainEvent(rainObj);
+      });
+      document.getElementById('admAnnounceSetBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const txt = (document.getElementById('admAnnounceInput')?.value || '').trim();
+        if (!txt) { showToast('⚠️ Введи текст баннера!'); return; }
+        cloudReq('global/announcement', 'PUT', txt);
+        showToast('📣 Объявление показано всем игрокам!');
+      });
+      document.getElementById('admAnnounceClearBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        if (document.getElementById('admAnnounceInput')) document.getElementById('admAnnounceInput').value = '';
+        cloudReq('global/announcement', 'PUT', '');
+        showToast('✕ Глобальный баннер убран');
+      });
+      // ==========================================================
+      // 50 ADMIN ABUSE TOOLS + 10 PRANKS ENGINE (REAL-TIME FOR ALL!)
+      // ==========================================================
+      const ABUSE_50_LIST = [
+        // 1-20: Global Emoji & Particle Rains
+        { id: 'rain_rocket', label: '🚀 Дождь Рокетов', type: 'rain', emoji: '🚀' },
+        { id: 'rain_dragon', label: '🐉 Дождь Драконов', type: 'rain', emoji: '🐉' },
+        { id: 'rain_kitsune', label: '🦊 Дождь Кицунэ', type: 'rain', emoji: '🦊' },
+        { id: 'rain_skull', label: '💀 Дождь Черепов', type: 'rain', emoji: '💀' },
+        { id: 'rain_crown', label: '👑 Дождь Корон', type: 'rain', emoji: '👑' },
+        { id: 'rain_bomb', label: '💣 Дождь Бомб', type: 'rain', emoji: '💣' },
+        { id: 'rain_fire', label: '🔥 Огненный дождь', type: 'rain', emoji: '🔥' },
+        { id: 'rain_diamond', label: '💎 Дождь Алмазов', type: 'rain', emoji: '💎' },
+        { id: 'rain_bolt', label: '⚡ Дождь Молний', type: 'rain', emoji: '⚡' },
+        { id: 'rain_banana', label: '🍌 Дождь Бананов', type: 'rain', emoji: '🍌' },
+        { id: 'rain_pizza', label: '🍕 Дождь Пиццы', type: 'rain', emoji: '🍕' },
+        { id: 'rain_ghost', label: '👻 Дождь Призраков', type: 'rain', emoji: '👻' },
+        { id: 'rain_alien', label: '👽 Дождь НЛО', type: 'rain', emoji: '🛸' },
+        { id: 'rain_meteor', label: '☄️ Метеориты', type: 'rain', emoji: '☄️' },
+        { id: 'rain_confetti', label: '🎉 Мега-Конфетти', type: 'confetti' },
+        { id: 'rain_coins01', label: '🪙 Дождь +0.1 BFF', type: 'coinrain', reward: 1 },
+        { id: 'rain_coins05', label: '💎 Дождь +0.5 BFF', type: 'coinrain', reward: 5 },
+        { id: 'rain_coins10', label: '👑 Дождь +1.0 BFF', type: 'coinrain', reward: 10 },
+        { id: 'rain_hearts', label: '💖 Дождь Сердец', type: 'rain', emoji: '💖' },
+        { id: 'rain_clown', label: '🤡 Дождь Клоунов', type: 'rain', emoji: '🤡' },
+        // 21-40: Screen Filters & Visual Chaos
+        { id: 'fx_invert', label: '🌗 Негатив экрана', type: 'filter', css: 'invert(1)' },
+        { id: 'fx_blur', label: '🌫 Туман (Блюр)', type: 'filter', css: 'blur(2.2px)' },
+        { id: 'fx_sepia', label: '📜 Старое кино', type: 'filter', css: 'sepia(1) contrast(1.2)' },
+        { id: 'fx_hyper', label: '🌈 Ультра-насыщ.', type: 'filter', css: 'saturate(4.5)' },
+        { id: 'fx_dark', label: '🌑 Тёмная бездна', type: 'filter', css: 'brightness(0.28) contrast(1.8)' },
+        { id: 'fx_flash', label: '☀️ Белая вспышка', type: 'flash', color: 'rgba(255,255,255,0.92)' },
+        { id: 'fx_redflash', label: '🚨 Красная тревога', type: 'flash', color: 'rgba(244,63,94,0.65)' },
+        { id: 'fx_blueflash', label: '⚡ Молния-вспышка', type: 'flash', color: 'rgba(56,189,248,0.75)' },
+        { id: 'fx_tilt_l', label: '📐 Наклон влево', type: 'transform', css: 'rotate(-6deg)' },
+        { id: 'fx_tilt_r', label: '📐 Наклон вправо', type: 'transform', css: 'rotate(6deg)' },
+        { id: 'fx_squish', label: '🤏 Сжать экран', type: 'transform', css: 'scaleX(0.68)' },
+        { id: 'fx_flat', label: '🥞 Сплющить экран', type: 'transform', css: 'scaleY(0.65)' },
+        { id: 'fx_upside', label: '🙃 Вверх ногами', type: 'meme', mode: 'upside' },
+        { id: 'fx_mirror', label: '🪞 Зеркало', type: 'meme', mode: 'mirror' },
+        { id: 'fx_trip', label: '🤪 Наркомания', type: 'meme', mode: 'trip' },
+        { id: 'fx_quake', label: '🌋 Quake-тряска', type: 'meme', mode: 'quake' },
+        { id: 'fx_matrix', label: '📺 Матрица', type: 'meme', mode: 'matrix' },
+        { id: 'fx_glitch', label: '📡 Глитч-ТВ', type: 'meme', mode: 'glitch' },
+        { id: 'fx_spin', label: '🌀 Гипноз', type: 'meme', mode: 'spin' },
+        { id: 'fx_gold', label: '👑 Золотой VIP', type: 'meme', mode: 'gold' },
+        // 41-50: Economy & Global Admin Powers
+        { id: 'gift_all_1', label: '🎁 Всем +1 BFF', type: 'gift', amt: 1 },
+        { id: 'gift_all_5', label: '💰 Всем +5 BFF', type: 'gift', amt: 5 },
+        { id: 'gift_all_10', label: '💎 Всем +10 BFF', type: 'gift', amt: 10 },
+        { id: 'energy_all', label: '⚡ Энергия всем', type: 'energy' },
+        { id: 'winter_on', label: '❄️ Вкл Зиму всем', type: 'winter', on: true },
+        { id: 'disco_on', label: '🕺 Вкл Диско всем', type: 'disco', on: true },
+        { id: 'sfx_fanfare', label: '🎺 Фанфары всем', type: 'sfx', sfx: 'fanfare' },
+        { id: 'sfx_siren', label: '🚨 Сирена всем', type: 'sfx', sfx: 'siren' },
+        { id: 'sfx_boom', label: '💥 Взрыв всем', type: 'sfx', sfx: 'boom' },
+        { id: 'toast_boss', label: '👑 Босс в сети!', type: 'toast', msg: '👑 АДМИН ЗАШЁЛ НА СЕРВЕР! ГОТОВЬТЕСЬ К ИВЕНТУ!' }
+      ];
+
+      const PRANKS_10_LIST = [
+        { id: 'prank_fakeban', label: '🔨 Фейк-БАН (4с)', type: 'prank_ban' },
+        { id: 'prank_fakedragon', label: '🐉 Фейк-Дракон дроп', type: 'toast', msg: '🎉 ПОЗДРАВЛЯЕМ! Вы выбили Eclipse Dragon (56.5B)... шутка от админа 😜' },
+        { id: 'prank_screamer', label: '👻 Бу-вспышка!', type: 'prank_boo' },
+        { id: 'prank_hidebal', label: '🙈 Скрыть баланс (8с)', type: 'prank_hidebal' },
+        { id: 'prank_fakezero', label: '😱 Фейк-баланс 0.0 (6с)', type: 'prank_fakezero' },
+        { id: 'prank_fakemil', label: '🤑 Фейк 999999 BFF (6с)', type: 'prank_fakemil' },
+        { id: 'prank_hack', label: '💻 Фейк-взлом (5с)', type: 'prank_hack' },
+        { id: 'prank_bigemoji', label: '🗿 Гигантский Моаи', type: 'prank_moai' },
+        { id: 'prank_rick', label: '🎵 Фейк-подарок', type: 'toast', msg: '🎁 Тебе подарили 100 000 BFF! Нажми Alt+F4 чтобы забрать 😂' },
+        { id: 'prank_shake', label: '📳 Мега-вибрация', type: 'prank_shake' }
+      ];
+
+      function runGlobalAbuseEffect(evt) {
+        if (!evt || !evt.type) return;
+        if (evt.type === 'reset_all') {
+          applyGlobalMemeMode('none');
+          applyGlobalWinterMode(false);
+          document.body.classList.remove('disco-mode');
+          document.body.style.filter = '';
+          document.body.style.transform = '';
+          document.querySelectorAll('.meme-rocket-drop').forEach(e => e.remove());
+          showToast('🧼 Админ сбросил все эффекты!');
+          return;
+        }
+        if (evt.type === 'rain') {
+          document.querySelectorAll('.meme-rocket-drop').forEach(e => e.remove());
+          for (let i = 0; i < 18; i++) {
+            const el = document.createElement('div');
+            el.className = 'meme-rocket-drop';
+            el.textContent = evt.emoji || '🚀';
+            el.style.left = `${(i * 5.6 + Math.random() * 4) % 96}vw`;
+            el.style.fontSize = `${20 + Math.random() * 14}px`;
+            el.style.animationDuration = `${2.2 + Math.random() * 2.4}s`;
+            el.style.animationDelay = `${Math.random() * 2.0}s`;
+            document.body.appendChild(el);
+          }
+          setTimeout(() => document.querySelectorAll('.meme-rocket-drop').forEach(e => e.remove()), 12000);
+        } else if (evt.type === 'confetti') {
+          launchConfetti(60);
+          playWinChime(true);
+        } else if (evt.type === 'filter') {
+          document.body.style.filter = evt.css || '';
+          setTimeout(() => { document.body.style.filter = ''; }, 14000);
+        } else if (evt.type === 'transform') {
+          document.body.style.transform = evt.css || '';
+          setTimeout(() => { document.body.style.transform = ''; }, 12000);
+        } else if (evt.type === 'flash') {
+          const fl = document.createElement('div');
+          fl.className = 'fixed inset-0 z-[9999] pointer-events-none transition-opacity duration-500';
+          fl.style.background = evt.color || 'rgba(255,255,255,0.9)';
+          document.body.appendChild(fl);
+          playTone(220, 0.25, 'sawtooth', 0.08);
+          setTimeout(() => { fl.style.opacity = '0'; setTimeout(() => fl.remove(), 550); }, 260);
+        } else if (evt.type === 'gift') {
+          const amt = Number(evt.amt || 1);
+          state.balanceTenths = Math.round((state.balanceTenths + amt * 10) * 1000) / 1000;
+          saveState(); renderGlobalHeader(); renderProfile();
+          launchConfetti(36); playWinChime(true);
+          showToast(`🎁 АДМИН-РАЗДАЧА! Всем начислено +${amt} BFF!`);
+        } else if (evt.type === 'energy') {
+          state.energy = MAX_ENERGY; saveState();
+          if (state.activePage === 'farm') renderFarm();
+          showToast('⚡ Админ восстановил всем энергию до 100%!');
+        } else if (evt.type === 'toast') {
+          showToast(evt.msg || '👑 Админ-ивент!');
+        } else if (evt.type === 'prank_ban') {
+          const ov = document.createElement('div');
+          ov.className = 'fixed inset-0 z-[9999] bg-rose-950/95 flex flex-col items-center justify-center p-6 text-center gap-3';
+          ov.innerHTML = '<div class="text-6xl">🔨</div><h2 class="text-2xl font-black text-rose-300">ВЫ ЗАБАНЕНЫ!</h2><p class="text-sm text-white">Причина: слишком много удачи в кейсах...</p><div class="text-xs text-slate-300 mt-2">Ладно, это пранк от админа 😂 (исчезнет через 4 сек)</div>';
+          document.body.appendChild(ov);
+          playTone(150, 0.35, 'sawtooth', 0.09);
+          setTimeout(() => ov.remove(), 4000);
+        } else if (evt.type === 'prank_boo') {
+          const ov = document.createElement('div');
+          ov.className = 'fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center text-[140px] animate-bounce pointer-events-none';
+          ov.textContent = '👻';
+          document.body.appendChild(ov);
+          playTone(680, 0.25, 'sawtooth', 0.1);
+          setTimeout(() => ov.remove(), 1400);
+        } else if (evt.type === 'prank_hidebal') {
+          const b = document.getElementById('headerBalance');
+          if (b) { const old = b.textContent; b.textContent = '???'; setTimeout(() => { b.textContent = fmt(state.balanceTenths); }, 8000); }
+          showToast('🙈 Админ спрятал твой баланс на 8 секунд!');
+        } else if (evt.type === 'prank_fakezero') {
+          const b = document.getElementById('headerBalance');
+          if (b) { b.textContent = '0.0'; setTimeout(() => { b.textContent = fmt(state.balanceTenths); }, 6000); }
+          showToast('😱 Ой, баланс обнулился... шучу, это пранк! 😂');
+        } else if (evt.type === 'prank_fakemil') {
+          const b = document.getElementById('headerBalance');
+          if (b) { b.textContent = '999 999.0'; setTimeout(() => { b.textContent = fmt(state.balanceTenths); }, 6000); }
+          launchConfetti(40);
+          showToast('🤑 Ты миллионер... на целых 6 секунд! 😂');
+        } else if (evt.type === 'prank_hack') {
+          const ov = document.createElement('div');
+          ov.className = 'fixed inset-0 z-[9999] bg-black/95 text-emerald-400 font-mono text-xs p-6 flex flex-col justify-center gap-2';
+          ov.innerHTML = '<div>&gt; CONNECTING TO BLOX_FRUITS_MAINFRAME...</div><div>&gt; DOWNLOADING ALL FRUITS... 99%</div><div>&gt; STATUS: ШУТКА ОТ АДМИНА 😎</div>';
+          document.body.appendChild(ov);
+          setTimeout(() => ov.remove(), 4500);
+        } else if (evt.type === 'prank_moai') {
+          const ov = document.createElement('div');
+          ov.className = 'fixed inset-0 z-[9999] flex items-center justify-center text-[150px] pointer-events-none animate-ping';
+          ov.textContent = '🗿';
+          document.body.appendChild(ov);
+          playTone(95, 0.4, 'triangle', 0.1);
+          setTimeout(() => ov.remove(), 1600);
+        } else if (evt.type === 'prank_shake') {
+          document.body.classList.add('meme-quake');
+          playTone(130, 0.3, 'sawtooth', 0.08);
+          setTimeout(() => document.body.classList.remove('meme-quake'), 4500);
+        }
+      }
+
+      const renderAbuseGrids = () => {
+        const g50 = document.getElementById('admAbuse50Grid');
+        const g10 = document.getElementById('admPranks10Grid');
+        const dispatchItem = (item) => {
+          if (!isAdminUser()) return;
+          if (item.type === 'coinrain') {
+            const rainObj = { id: `arain_${Date.now()}`, duration: 22000, rewardTenths: item.reward || 1, ts: Date.now() };
+            cloudReq('global/coinRain', 'PUT', rainObj);
+            startCoinRainEvent(rainObj);
+            return;
+          }
+          if (item.type === 'meme') {
+            applyGlobalMemeMode(item.mode);
+            cloudReq('global/memeMode', 'PUT', item.mode);
+            showToast(`😈 Включено у всех: ${item.label}!`);
+            return;
+          }
+          if (item.type === 'winter') {
+            applyGlobalWinterMode(true);
+            cloudReq('global/winterMode', 'PUT', true);
+            showToast('❄️ Зимний режим включён у всех!');
+            return;
+          }
+          if (item.type === 'disco') {
+            document.body.classList.add('disco-mode');
+            cloudReq('global/disco', 'PUT', true);
+            showToast('🕺 Дискотека включена у всех!');
+            return;
+          }
+          if (item.type === 'sfx') {
+            cloudReq('global/sfx', 'PUT', { id: `sfx_${Date.now()}`, type: item.sfx, ts: Date.now() });
+            showToast(`🎵 Звук отправлен всем: ${item.label}!`);
+            return;
+          }
+          const payload = { ...item, id: `ab_${Date.now()}_${Math.random().toString(36).slice(2,5)}`, ts: Date.now() };
+          window._lastAbuseEvtId = payload.id;
+          cloudReq('global/abuseEvt', 'PUT', payload);
+          runGlobalAbuseEffect(payload);
+        };
+        if (g50 && !g50.children.length) {
+          g50.innerHTML = ABUSE_50_LIST.map((it, idx) =>
+            `<button type="button" data-ab50="${idx}" class="py-1.5 px-2 rounded-xl bg-[#0b1c36] hover:bg-orange-500/25 border border-sky-400/25 text-[10px] font-black text-slate-100 truncate transition">${it.label}</button>`
+          ).join('');
+          g50.querySelectorAll('[data-ab50]').forEach(b => b.addEventListener('click', () => dispatchItem(ABUSE_50_LIST[Number(b.dataset.ab50)])));
+        }
+        if (g10 && !g10.children.length) {
+          g10.innerHTML = PRANKS_10_LIST.map((it, idx) =>
+            `<button type="button" data-pr10="${idx}" class="py-2 px-2.5 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400/35 text-[10.5px] font-black text-fuchsia-100 truncate transition">${it.label}</button>`
+          ).join('');
+          g10.querySelectorAll('[data-pr10]').forEach(b => b.addEventListener('click', () => dispatchItem(PRANKS_10_LIST[Number(b.dataset.pr10)])));
+        }
+      };
+      renderAbuseGrids();
+
+      document.getElementById('admResetAllAbuseBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const payload = { id: `rst_${Date.now()}`, type: 'reset_all', ts: Date.now() };
+        window._lastAbuseEvtId = payload.id;
+        cloudReq('global/memeMode', 'PUT', 'none');
+        cloudReq('global/winterMode', 'PUT', false);
+        cloudReq('global/disco', 'PUT', false);
+        cloudReq('global/abuseEvt', 'PUT', payload);
+        runGlobalAbuseEffect(payload);
+      });
+
+      document.getElementById('admMaintToggleBtn')?.addEventListener('click', async () => {
+        if (!isAdminUser()) return;
+        const cur = !!(await cloudReq('global/maintenance', 'GET'));
+        await cloudReq('global/maintenance', 'PUT', !cur);
+        const mBtn = document.getElementById('admMaintToggleBtn');
+        if (mBtn) mBtn.textContent = !cur ? '🔒 Тех-работы: ВКЛ' : '🔒 Тех-работы: ВЫКЛ';
+        showToast(!cur ? '🔒 Тех-работы ВКЛ (обычные игроки видят заглушку, админы заходят)' : '🔓 Тех-работы ВЫКЛ — игра открыта для всех!');
+      });
+      document.querySelectorAll('[data-adm-sfx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!isAdminUser()) return;
+          const type = btn.dataset.admSfx;
+          cloudReq('global/sfx', 'PUT', { id: `sfx_${Date.now()}`, type, ts: Date.now() });
+          showToast('🎵 Звуковой эффект отправлен всем игрокам!');
+        });
       });
 
       document.getElementById('admMemeOffBtn')?.addEventListener('click', () => {
