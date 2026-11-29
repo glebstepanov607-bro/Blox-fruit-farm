@@ -825,7 +825,7 @@
                 #1 Rocket (Ракета)
               </span>
               <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-extrabold text-emerald-300">
-                +0.1 <span class="bff-coin"></span> / клик
+                +0.01 <span class="bff-coin"></span> / клик
               </span>
             </div>
 
@@ -2198,25 +2198,167 @@
       renderAv(document.getElementById('profileAvatar'), userInitials);
     }
 
+    function ensureAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
     function playTone(freq, duration = 0.06, type = 'sine', vol = 0.05) {
       if (!state.soundOn) return;
       try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (!AC) return;
-        if (!audioCtx) audioCtx = new AC();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(vol, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + duration);
+        osc.stop(ctx.currentTime + duration);
       } catch (e) {}
     }
+
+    let lastUiClickSoundAt = 0;
+    function playClickSound() {
+      if (!state.soundOn) return;
+      const now = performance.now();
+      if (now - lastUiClickSoundAt < 45) return;
+      lastUiClickSoundAt = now;
+      try {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(560, t);
+        osc.frequency.exponentialRampToValueAtTime(290, t + 0.032);
+        gain.gain.setValueAtTime(0.04, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.036);
+      } catch (e) {}
+    }
+
+    let rouletteTickTimers = [];
+    function stopRouletteSpinSound() {
+      rouletteTickTimers.forEach(id => clearTimeout(id));
+      rouletteTickTimers = [];
+    }
+
+    function playRouletteTick(pitch = 780, vol = 0.048) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(pitch, t);
+        osc.frequency.exponentialRampToValueAtTime(pitch * 0.42, t + 0.024);
+        gain.gain.setValueAtTime(vol, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.03);
+      } catch (e) {}
+    }
+
+    function playRouletteSpinSound(durationSec = 6.8) {
+      stopRouletteSpinSound();
+      if (!state.soundOn) return;
+      const totalMs = Math.max(800, Math.round(durationSec * 1000) - 180);
+      // Генерируем реалистичные замедляющиеся щелчки рулетки (как прохождение карточек через стрелку)
+      let elapsed = 0;
+      let step = 0;
+      while (elapsed < totalMs) {
+        const progress = elapsed / totalMs; // 0..1
+        // В начале быстро (~52мс), в конце плавно замедляется до ~340мс
+        const eased = progress * progress * progress;
+        const interval = Math.round(52 + eased * 295);
+        const pitch = Math.round(920 - progress * 240 + (step % 2 === 0 ? 35 : -25));
+        const vol = 0.042 + progress * 0.024;
+        const delay = elapsed;
+        const tid = setTimeout(() => playRouletteTick(pitch, vol), delay);
+        rouletteTickTimers.push(tid);
+        elapsed += interval;
+        step += 1;
+      }
+    }
+
+    function playWinChime(isBig = false) {
+      if (!state.soundOn) return;
+      const notes = isBig ? [587, 740, 880, 1175] : [660, 880];
+      notes.forEach((n, idx) => {
+        setTimeout(() => playTone(n, isBig ? 0.16 : 0.11, 'triangle', isBig ? 0.07 : 0.055), idx * 75);
+      });
+    }
+
+    function playFarmTapSound(isCrit = false) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = ensureAudioCtx();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        if (isCrit) {
+          [784, 1046, 1396].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, t + i * 0.045);
+            g.gain.setValueAtTime(0.065, t + i * 0.045);
+            g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.045 + 0.12);
+            osc.connect(g);
+            g.connect(ctx.destination);
+            osc.start(t + i * 0.045);
+            osc.stop(t + i * 0.045 + 0.13);
+          });
+        } else {
+          // Сочный кристальный поп-клик для кликера
+          const osc1 = ctx.createOscillator();
+          const g1 = ctx.createGain();
+          osc1.type = 'sine';
+          const baseF = 330 + Math.random() * 45;
+          osc1.frequency.setValueAtTime(baseF, t);
+          osc1.frequency.exponentialRampToValueAtTime(baseF * 1.95, t + 0.045);
+          g1.gain.setValueAtTime(0.06, t);
+          g1.gain.exponentialRampToValueAtTime(0.001, t + 0.055);
+          osc1.connect(g1);
+          g1.connect(ctx.destination);
+          osc1.start(t);
+          osc1.stop(t + 0.06);
+
+          const osc2 = ctx.createOscillator();
+          const g2 = ctx.createGain();
+          osc2.type = 'triangle';
+          osc2.frequency.setValueAtTime(1120 + Math.random() * 140, t + 0.01);
+          g2.gain.setValueAtTime(0.025, t + 0.01);
+          g2.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+          osc2.connect(g2);
+          g2.connect(ctx.destination);
+          osc2.start(t + 0.01);
+          osc2.stop(t + 0.05);
+        }
+      } catch (e) {}
+    }
+
+    // Глобальный приятный звук клика на все кнопки и карточки интерфейса
+    document.addEventListener('pointerdown', (e) => {
+      const target = e.target && e.target.closest ? e.target.closest('button, a, [role="button"], .case-card') : null;
+      if (!target || target.disabled) return;
+      if (target.id === 'fruitClickBtn' || target.id === 'farmTapBtn' || target.id === 'farmCoinBtn') return;
+      playClickSound();
+    }, { passive: true });
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -2828,11 +2970,12 @@
         tr.style.transition = `transform ${durK}s cubic-bezier(0.08, 0.85, 0.14, 1)`;
         tr.style.transform = `translateX(${targetX}px)`;
       });
-      playTone(460, 0.12, 'triangle', 0.06);
+      playRouletteSpinSound(maxDur);
 
       setTimeout(() => {
+        stopRouletteSpinSound();
         isSpinning = false;
-        playTone(840, 0.16, 'triangle', 0.08);
+        playWinChime(leadWinner.priceTenths >= activeCaseObj.priceTenths * 1.4);
         const totalSell = pendingDropsList.reduce((s, x) => s + x.priceTenths, 0);
         document.getElementById('casePageDropsList').innerHTML = pendingDropsList.map(f => `
           <div class="rounded-xl p-2 bg-black/45 border border-white/10 flex items-center gap-2">
@@ -2933,7 +3076,7 @@
         const y = clientY !== null ? clientY : r.top + r.height / 2;
         const valStr = (0.01 * activeEv.mult * critMult).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
         spawnFloat(x, y, isCrit ? `⚡ КРИТ ×5! +${valStr} BFF` : `+${valStr} BFF`);
-        playTone(isCrit ? 880 : (540 + Math.random() * 80), isCrit ? 0.12 : 0.05, isCrit ? 'triangle' : 'sine', isCrit ? 0.075 : 0.045);
+        playFarmTapSound(isCrit);
         renderFarmStats();
       }
     }
@@ -3421,16 +3564,17 @@
             track.style.transition = `transform ${dur}s cubic-bezier(0.08, 0.84, 0.14, 1)`;
             track.style.transform = `translateY(${targetY}px)`;
           });
-          playTone(460 + rIdx * 40, 0.1, 'triangle', 0.055);
+          playRouletteSpinSound(6.2);
         }, 50);
         battleRoundTimers.push(reelStartTimer);
 
         // Завершение текущего раунда (после полной плавной остановки всех барабанов)
         const roundDoneTimer = setTimeout(() => {
+          stopRouletteSpinSound();
           if (!activeBattleView) { battleRunning = false; return; }
           activeBattleView.roundSpinning = false;
           activeBattleView.revealedCount = rIdx + 1;
-          playTone(760, 0.1, 'sine', 0.06);
+          playWinChime(false);
           renderGameArena();
 
           if (rIdx + 1 < totalRounds) {
