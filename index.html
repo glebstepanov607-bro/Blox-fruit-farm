@@ -617,6 +617,29 @@
       transition: transform 0.08s ease;
     }
     .coin-rain-item:active { transform: scale(1.25); }
+    /* Extra Meme Modes: Trip (Наркомания), Glitch, Mirror */
+    @keyframes memeTripWarp {
+      0% { filter: hue-rotate(0deg) saturate(2.8) contrast(1.25); transform: skewX(0deg) scale(1); }
+      25% { filter: hue-rotate(110deg) saturate(3.2) contrast(1.35); transform: skewX(3deg) scale(1.02); }
+      50% { filter: hue-rotate(220deg) saturate(3.5) invert(0.18); transform: skewX(-3deg) scale(0.985); }
+      75% { filter: hue-rotate(300deg) saturate(3.0) contrast(1.3); transform: skewX(2.5deg) scale(1.015); }
+      100% { filter: hue-rotate(360deg) saturate(2.8) contrast(1.25); transform: skewX(0deg) scale(1); }
+    }
+    body.meme-trip main {
+      animation: memeTripWarp 1.5s ease-in-out infinite;
+    }
+    @keyframes memeGlitchAnim {
+      0%, 92%, 100% { transform: translate(0, 0); filter: contrast(1.1); }
+      93% { transform: translate(-5px, 2px) skewX(5deg); filter: hue-rotate(140deg) contrast(1.8); }
+      95% { transform: translate(5px, -2px) skewX(-5deg); filter: invert(0.25) saturate(2.4); }
+      97% { transform: translate(-3px, 1px); filter: hue-rotate(260deg); }
+    }
+    body.meme-glitch main {
+      animation: memeGlitchAnim 1.4s steps(2, end) infinite;
+    }
+    body.meme-mirror {
+      transform: scaleX(-1);
+    }
     .plane-fly-away {
       animation: planeFlyAway 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -787,89 +810,96 @@
   </div>
 
   <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-40 px-2.5 pt-2.5 pb-2 bg-[#06101f]/92 backdrop-blur-xl">
-    <div class="mx-auto max-w-6xl panel rounded-2xl px-3 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-x-2 gap-y-1.5 relative overflow-hidden">
+  <header class="sticky top-0 z-40 px-2 pt-2 pb-1.5 bg-[#06101f]/95 backdrop-blur-xl">
+    <div class="mx-auto max-w-6xl panel rounded-2xl px-2.5 sm:px-3 py-2 relative overflow-hidden" style="display:flex; flex-direction:column; gap:8px;">
       <div class="pointer-events-none absolute top-0 left-0 right-0 h-[2px] rainbow-shimmer-line opacity-85"></div>
-      <!-- Brand -->
-      <button type="button" data-page="home" class="order-1 flex items-center shrink-0 text-left px-1">
-        <div class="leading-none">
-          <span class="text-sm font-black tracking-tight text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)]">BLOX</span><span class="text-sm font-black tracking-tight text-orange-400 drop-shadow-[0_0_8px_rgba(251,146,60,0.45)]">FRUITS FARM</span>
-        </div>
-      </button>
 
-      <!-- Scrollable Nav Tabs (NO Лотерея, NO Розыгрыши) -->
-      <nav class="order-3 lg:order-2 basis-full lg:basis-auto lg:flex-1 min-w-0 flex items-center gap-1 overflow-x-auto no-scrollbar pt-2 lg:pt-0.5 pb-0.5 border-t border-sky-400/20 lg:border-t-0">
-        <button type="button" data-page="home" class="nav-pill active px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
+      <!-- ROW 1: Brand + Balance + Controls (always fits 360px phones cleanly!) -->
+      <div class="flex items-center justify-between gap-1.5 w-full min-w-0">
+        <!-- Brand -->
+        <button type="button" data-page="home" class="flex items-center shrink-0 text-left">
+          <div class="leading-none whitespace-nowrap">
+            <span class="text-[13px] sm:text-sm font-black tracking-tight text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.45)]">BLOX</span><span class="text-[13px] sm:text-sm font-black tracking-tight text-orange-400 drop-shadow-[0_0_8px_rgba(251,146,60,0.45)]">FRUITS FARM</span>
+          </div>
+        </button>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div class="flex items-center gap-1 sm:gap-1.5 bg-[#112442] border border-white/10 rounded-xl pl-2 pr-1 py-1">
+            <span class="bff-coin bff-coin-lg"></span>
+            <span id="headerBalance" class="text-[11px] sm:text-xs font-extrabold text-white tabular-nums">0.0</span>
+            <button
+              id="openTopupHeaderBtn" style="background: linear-gradient(135deg, #0ea5e9 0%, #f97316 100%);"
+              type="button"
+              title="Пополнить, внести фрукт и промокоды"
+              class="w-6 h-6 rounded-lg hover:brightness-110 text-white font-black text-xs flex items-center justify-center transition"
+            >
+              +
+            </button>
+            <button
+              id="openPromoHeaderBtn"
+              type="button"
+              title="Промокоды Blox Fruits"
+              class="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-black text-[11px] flex items-center justify-center transition"
+            >
+              🎟
+            </button>
+          </div>
+
+          <button
+            id="soundToggleBtn"
+            type="button"
+            title="Звук"
+            class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[#112442] border border-white/10 flex items-center justify-center text-xs hover:border-sky-400/50 transition shrink-0"
+          >
+            🔊
+          </button>
+
+          <button
+            id="openProfileBtn"
+            type="button"
+            class="flex items-center gap-1.5 bg-[#112442] hover:bg-[#173057] border border-sky-400/35 rounded-xl px-1.5 sm:px-2 py-1 transition shrink-0"
+          >
+            <div id="headerAvatar" class="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-br from-sky-500 to-orange-500 flex items-center justify-center text-[10px] font-black text-white shrink-0">
+              F
+            </div>
+            <div class="hidden md:block text-left leading-tight">
+              <div class="text-[9px] text-slate-400">Telegram</div>
+              <div id="headerUsername" class="text-[11px] font-bold text-white max-w-[90px] truncate">@Farmer</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- ROW 2: ALL 7 Navigation Tabs (ALWAYS visible & scrollable on every phone!) -->
+      <nav class="w-full flex items-center gap-1 overflow-x-auto no-scrollbar pt-1.5 border-t border-sky-400/20" style="display:flex; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;">
+        <button type="button" data-page="home" class="nav-pill active px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
           <span>🏠</span><span>Главное</span>
         </button>
-        <button type="button" data-page="farm" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
+        <button type="button" data-page="farm" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
           <span>🍏</span><span>Ферма</span>
           <span class="px-1 py-0.2 rounded bg-cyan-400 text-slate-950 text-[8px] font-black leading-tight">UPD!</span>
         </button>
-        <button type="button" data-page="shop" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
+        <button type="button" data-page="shop" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
           <span>🛒</span><span>Магазин</span>
         </button>
-        <button type="button" data-page="skinshop" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
-          <span>🎨</span><span>Магазин скинов</span>
+        <button type="button" data-page="skinshop" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
+          <span>🎨</span><span>Скины</span>
         </button>
-        <button id="gamesDropdownToggleBtn" type="button" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
-          <span>🎮</span><span>Игровые режимы</span><span class="text-[9px] opacity-70">▾</span>
+        <button id="gamesDropdownToggleBtn" type="button" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
+          <span>🎮</span><span>Игры</span><span class="text-[9px] opacity-70">▾</span>
         </button>
-        <button type="button" data-page="bonus" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
+        <button type="button" data-page="bonus" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
           <span>🎁</span><span>Бонус</span>
         </button>
-        <button type="button" data-page="quests" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0 relative">
+        <button type="button" data-page="quests" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap relative">
           <span>📋</span><span>Квесты</span>
           <span id="questDot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
         </button>
+        <button id="headerAdminNavBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wide items-center gap-1 shrink-0 whitespace-nowrap bg-gradient-to-r from-rose-600/80 to-orange-500/80 border border-rose-300/40 text-white shadow">
+          <span>🛡</span><span>Админ</span>
+        </button>
       </nav>
-
-      <!-- Right Controls -->
-      <div class="order-2 lg:order-3 flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <div class="flex items-center gap-1.5 bg-[#112442] border border-white/10 rounded-xl pl-2.5 pr-1 py-1">
-          <span class="bff-coin bff-coin-lg"></span>
-          <span id="headerBalance" class="text-xs font-extrabold text-white tabular-nums">0.0</span>
-          <button
-            id="openTopupHeaderBtn" style="background: linear-gradient(135deg, #0ea5e9 0%, #f97316 100%);"
-            type="button"
-            title="Пополнить, внести фрукт и промокоды"
-            class="w-6 h-6 rounded-lg bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white font-black text-xs flex items-center justify-center transition"
-          >
-            +
-          </button>
-          <button
-            id="openPromoHeaderBtn"
-            type="button"
-            title="Промокоды Blox Fruits"
-            class="w-6 h-6 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 font-black text-[11px] flex items-center justify-center transition"
-          >
-            🎟
-          </button>
-        </div>
-
-        <button
-          id="soundToggleBtn"
-          type="button"
-          title="Звук"
-          class="w-8 h-8 rounded-xl bg-[#112442] border border-white/10 flex items-center justify-center text-xs hover:border-purple-400/50 transition"
-        >
-          🔊
-        </button>
-
-        <button
-          type="button"
-          data-page="profile"
-          class="flex items-center gap-2 bg-[#112442] hover:bg-[#252238] border border-purple-500/35 rounded-xl px-2 py-1 transition"
-        >
-          <div id="headerAvatar" class="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-br from-purple-500 to-sky-400 flex items-center justify-center text-[10px] font-black text-white shrink-0">
-            F
-          </div>
-          <div class="hidden md:block text-left leading-tight">
-            <div class="text-[9px] text-slate-400">Telegram</div>
-            <div id="headerUsername" class="text-[11px] font-bold text-white max-w-[90px] truncate">@Farmer</div>
-          </div>
-        </button>
-      </div>
     </div>
   </header>
   <!-- Floating Games Dropdown Menu (exact 1000026352.jpg style!) -->
@@ -1966,7 +1996,7 @@
       </div>
 
       <!-- Удобные 4 вкладки админ-панели -->
-      <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-black/55 border border-white/10">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-black/55 border border-sky-400/25 shrink-0" style="flex-shrink:0;">
         <button type="button" data-adm-tab="players" class="py-2 rounded-xl text-[10.5px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition">👤 Игроки</button>
         <button type="button" data-adm-tab="economy" class="py-2 rounded-xl text-[10.5px] font-extrabold text-slate-300 hover:text-white transition">💰 Баланс</button>
         <button type="button" data-adm-tab="events" class="py-2 rounded-xl text-[10.5px] font-extrabold text-slate-300 hover:text-white transition">❄️ Ивенты</button>
@@ -2029,21 +2059,28 @@
         </div>
       </div>
 
-      <!-- 0.8 Регулировка шансов игроку на ВСЁ (по @юзу или ID) -->
+      <!-- 0.8 Регулировка удачи игроку на ВСЁ (по @юзу или ID) -->
       <div class="rounded-2xl p-3.5 bg-black/45 border border-cyan-400/35 flex flex-col gap-2">
-        <div class="text-xs font-black uppercase text-cyan-300">🎯 Регулировка шансов игроку (на всё)</div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black uppercase text-cyan-300">🍀 Регулировка удачи (кейсы, апгрейд, рейс, ракета)</span>
+        </div>
         <div class="grid grid-cols-12 gap-1.5">
           <input id="admLuckTargetInput" type="text" maxlength="36" placeholder="@юз / ID (пусто = себе)" class="col-span-7 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
           <select id="admLuckMultSelect" class="col-span-5 px-2 py-2 rounded-xl bg-[#071324] border border-cyan-400/30 text-xs font-black text-cyan-200 outline-none">
-            <option value="0.2">×0.2 (Слив)</option>
-            <option value="0.5">×0.5 (Невезение)</option>
-            <option value="1" selected>×1.0 (Обычный)</option>
+            <option value="0.1">×0.1 (Анти-удача)</option>
+            <option value="0.3">×0.3 (Слив)</option>
+            <option value="0.6">×0.6 (Невезение)</option>
+            <option value="1" selected>×1.0 (Обычная)</option>
             <option value="2">×2.0 (Удача)</option>
             <option value="3.5">×3.5 (Мега-удача)</option>
             <option value="5">×5.0 (Джекпот)</option>
+            <option value="8">×8.0 (Бог удачи)</option>
           </select>
         </div>
-        <button id="admSetLuckBtn" type="button" class="w-full py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase">🎯 Применить шанс (кейсы, апгрейд, рейс)</button>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button id="admSetLuckBtn" type="button" class="col-span-2 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase">🍀 Применить удачу</button>
+          <button id="admResetAllLuckBtn" type="button" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-[11px] font-black text-slate-200">↺ Сброс всем</button>
+        </div>
       </div>
       </div>
 
@@ -2120,6 +2157,9 @@
             <button type="button" data-adm-meme="acid" class="py-2 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400/35 text-xs font-black text-fuchsia-200 transition">🌈 Кислотный</button>
             <button type="button" data-adm-meme="big" class="py-2 rounded-xl bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/35 text-xs font-black text-orange-200 transition">🔍 Мега-Зум</button>
             <button type="button" data-adm-meme="ghost" class="py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/35 text-xs font-black text-cyan-200 transition">👻 Призрак</button>
+            <button type="button" data-adm-meme="trip" class="col-span-2 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600/85 via-amber-500/85 to-cyan-500/85 hover:brightness-110 border border-white/25 text-xs font-black text-white shadow transition">🤪 РЕЖИМ НАРКОМАНИИ</button>
+            <button type="button" data-adm-meme="glitch" class="py-2 rounded-xl bg-violet-500/20 hover:bg-violet-500/35 border border-violet-400/35 text-xs font-black text-violet-200 transition">📺 Глитч-ТВ</button>
+            <button type="button" data-adm-meme="mirror" class="py-2 rounded-xl bg-teal-500/20 hover:bg-teal-500/35 border border-teal-400/35 text-xs font-black text-teal-200 transition">🪞 Зеркало</button>
           </div>
         </div>
         <div class="pt-1.5 border-t border-white/10 flex flex-col gap-1.5">
@@ -2705,10 +2745,10 @@
 
     let currentGlobalMemeMode = 'none';
     function applyGlobalMemeMode(mode) {
-      const m = ['upside', 'matrix', 'quake', 'rockets', 'spin', 'acid', 'big', 'ghost'].includes(mode) ? mode : 'none';
+      const m = ['upside', 'matrix', 'quake', 'rockets', 'spin', 'acid', 'big', 'ghost', 'trip', 'glitch', 'mirror'].includes(mode) ? mode : 'none';
       if (m === currentGlobalMemeMode) return;
       currentGlobalMemeMode = m;
-      document.body.classList.remove('meme-upside', 'meme-matrix', 'meme-quake', 'meme-spin', 'meme-acid', 'meme-big', 'meme-ghost');
+      document.body.classList.remove('meme-upside', 'meme-matrix', 'meme-quake', 'meme-spin', 'meme-acid', 'meme-big', 'meme-ghost', 'meme-trip', 'meme-glitch', 'meme-mirror');
       document.querySelectorAll('.meme-rocket-drop').forEach(el => el.remove());
 
       if (m === 'upside') document.body.classList.add('meme-upside');
@@ -2718,6 +2758,22 @@
       else if (m === 'acid') document.body.classList.add('meme-acid');
       else if (m === 'big') document.body.classList.add('meme-big');
       else if (m === 'ghost') document.body.classList.add('meme-ghost');
+      else if (m === 'glitch') document.body.classList.add('meme-glitch');
+      else if (m === 'mirror') document.body.classList.add('meme-mirror');
+      else if (m === 'trip') {
+        document.body.classList.add('meme-trip');
+        const tripIcons = ['🤪', '🍄', '🌀', '🌈', '👾', '⚡'];
+        for (let i = 0; i < 18; i++) {
+          const r = document.createElement('div');
+          r.className = 'meme-rocket-drop';
+          r.textContent = tripIcons[i % tripIcons.length];
+          r.style.left = `${(i * 5.6 + Math.random() * 4) % 96}vw`;
+          r.style.fontSize = `${20 + Math.random() * 14}px`;
+          r.style.animationDuration = `${1.8 + Math.random() * 2.2}s`;
+          r.style.animationDelay = `${Math.random() * 2.0}s`;
+          document.body.appendChild(r);
+        }
+      }
       else if (m === 'rockets') {
         for (let i = 0; i < 16; i++) {
           const r = document.createElement('div');
@@ -3714,10 +3770,15 @@
       const hasReady = activeQ.some(q => !state.claimedQuests.includes(q.id) && getQuestProgress(q) >= q.target);
       document.getElementById('questDot').classList.toggle('hidden', !hasReady);
       const admCard = document.getElementById('bonusAdminCard');
+      const hAdmBtn = document.getElementById('headerAdminNavBtn');
+      const okAdmHeader = isAdminUser();
       if (admCard) {
-        const ok = isAdminUser();
-        admCard.classList.toggle('hidden', !ok);
-        admCard.classList.toggle('flex', ok);
+        admCard.classList.toggle('hidden', !okAdmHeader);
+        admCard.classList.toggle('flex', okAdmHeader);
+      }
+      if (hAdmBtn) {
+        hAdmBtn.classList.toggle('hidden', !okAdmHeader);
+        hAdmBtn.classList.toggle('flex', okAdmHeader);
       }
     }
 
@@ -6004,7 +6065,9 @@
             saveState();
             renderGlobalHeader();
 
-            const won = Math.random() * 100 < chancePct;
+            const luckU = Math.max(0.1, Math.min(10, Number((state && state.luckMult) || 1)));
+            const effChanceU = Math.max(1, Math.min(95, chancePct * luckU));
+            const won = Math.random() * 100 < effChanceU;
             const halfArc = chancePct * 1.8;
             const landingOffset = won
               ? (Math.random() * (halfArc * 1.6) - halfArc * 0.8)
@@ -6282,7 +6345,8 @@
               return;
             }
 
-            const r = Math.random();
+            const luckRk = Math.max(0.1, Math.min(10, Number((state && state.luckMult) || 1)));
+            const r = Math.min(0.999, Math.pow(Math.random(), 1 / luckRk));
             if (r < 0.75) rocketState.crashAt = 1.02 + Math.random() * 0.08;
             else if (r < 0.92) rocketState.crashAt = 1.15 + Math.random() * 0.95;
             else rocketState.crashAt = 2.1 + Math.random() * 3.8;
@@ -9061,6 +9125,9 @@
       });
 
       // Admin Panel
+      document.getElementById('headerAdminNavBtn')?.addEventListener('click', () => {
+        document.getElementById('openAdminBtn')?.click();
+      });
       document.getElementById('openAdminBtn')?.addEventListener('click', () => {
         if (!isAdminUser()) { showToast('🔒 Доступ запрещён'); return; }
         const m = document.getElementById('adminModal');
@@ -9159,7 +9226,10 @@
         spin: '🌀 Гипноз-вращение',
         acid: '🌈 Кислотный трип',
         big: '🔍 Мега-Зум',
-        ghost: '👻 Призрачный режим'
+        ghost: '👻 Призрачный режим',
+        trip: '🤪 РЕЖИМ НАРКОМАНИИ',
+        glitch: '📺 Глитч-ТВ',
+        mirror: '🪞 Зеркало'
       };
       document.querySelectorAll('[data-adm-meme]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -9207,8 +9277,19 @@
           showToast(`🎯 Шанс ×${mult} установлен игроку с ID ${rawTarget}!`);
         } else {
           cloudReq(`user_luck/${rawTarget.toLowerCase()}`, 'PUT', { mult, ts: Date.now() });
-          showToast(`🎯 Шанс ×${mult} установлен игроку @${rawTarget}!`);
+          showToast(`🍀 Удача ×${mult} установлена игроку @${rawTarget}!`);
         }
+      });
+
+      document.getElementById('admResetAllLuckBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        state.luckMult = 1.0;
+        saveState();
+        if (getCloudBase()) {
+          cloudReq('user_luck', 'DELETE');
+          cloudReq('user_luck_uid', 'DELETE');
+        }
+        showToast('↺ Удача сброшена всем игрокам на обычную (×1.0)!');
       });
 
       // Global Winter Mode toggle
