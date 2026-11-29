@@ -528,6 +528,30 @@
       animation: rocketRainFall linear infinite;
       filter: drop-shadow(0 0 8px rgba(56,189,248,0.6));
     }
+    @keyframes memeSpinCard {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    body.meme-spin .case-card, body.meme-spin .fruit-btn {
+      animation: memeSpinCard 3.2s linear infinite;
+    }
+    @keyframes memeAcidHue {
+      0% { filter: hue-rotate(0deg) saturate(1.9); }
+      100% { filter: hue-rotate(360deg) saturate(1.9); }
+    }
+    body.meme-acid {
+      animation: memeAcidHue 2.2s linear infinite;
+    }
+    body.meme-big {
+      zoom: 1.24;
+    }
+    @keyframes memeGhostFade {
+      0%, 100% { opacity: 0.92; filter: drop-shadow(0 0 12px rgba(56,189,248,0.6)); }
+      50% { opacity: 0.35; filter: blur(0.8px) drop-shadow(0 0 22px rgba(168,85,247,0.8)); }
+    }
+    body.meme-ghost main {
+      animation: memeGhostFade 1.8s ease-in-out infinite;
+    }
     .plane-fly-away {
       animation: planeFlyAway 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -1625,7 +1649,7 @@
   <div id="topupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md px-3 py-4 overflow-y-auto">
     <div
       class="rounded-3xl max-w-md w-full p-5 border border-amber-400/35 shadow-2xl flex flex-col gap-3.5 my-auto max-h-[90vh] overflow-y-auto"
-      style="background: radial-gradient(circle at 85% 10%, rgba(250,204,21,0.18) 0%, transparent 45%), radial-gradient(circle at 12% 90%, rgba(56,189,248,0.18) 0%, transparent 48%), linear-gradient(180deg, #17152b 0%, #0f0d1c 100%);"
+      style="background: radial-gradient(circle at 85% 10%, rgba(249,115,22,0.22) 0%, transparent 48%), radial-gradient(circle at 12% 90%, rgba(14,165,233,0.24) 0%, transparent 50%), linear-gradient(180deg, #0d1f3a 0%, #071224 100%);"
     >
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
@@ -1640,7 +1664,7 @@
 
       <!-- 3 Blox Fruits Tabs -->
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/50 border border-white/10">
-        <button id="topupTabStarsBtn" type="button" class="py-2 rounded-xl text-[11px] font-black uppercase bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 transition">⭐ Звёзды / NFT</button>
+        <button id="topupTabStarsBtn" type="button" class="py-2 rounded-xl text-[11px] font-black uppercase bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 transition">⭐ / R$ / NFT</button>
         <button id="topupTabDepositBtn" type="button" class="py-2 rounded-xl text-[11px] font-extrabold uppercase text-slate-300 hover:text-white transition">🍏 Внести</button>
         <button id="topupTabPromoBtn" type="button" class="py-2 rounded-xl text-[11px] font-extrabold uppercase text-slate-300 hover:text-white transition">🎟 Промо</button>
       </div>
@@ -1686,16 +1710,40 @@
         </div>
 
         <div class="flex flex-col gap-2">
-          <a
-            href="https://t.me/Blox_fruitsfarm_balans"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-300 hover:opacity-95 text-slate-950 text-xs font-black uppercase text-center shadow-lg transition"
+          <button
+            id="starsTopupSendBtn"
+            type="button"
+            class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase text-center shadow-lg transition"
           >
-            ⭐ Перейти в @Blox_fruitsfarm_balans
-          </a>
+            ⭐ Пополнить 50 ⭐ (= 100 BFF) • Написать поддержке
+          </button>
           <button id="copyTopupBotBtn" type="button" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-sky-300 transition">
             📋 Скопировать @Blox_fruitsfarm_balans
+          </button>
+        </div>
+
+        <!-- Пополнение через Robux (R$) -->
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-950/60 via-[#0b1f33] to-sky-950/60 border border-emerald-400/40 p-3 flex flex-col gap-2.5 shadow-lg">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-emerald-200">🟩 Пополнение Robux (R$)</span>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-[9px] font-black text-emerald-200 uppercase">Roblox • R$</span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-snug">
+            Выбери сумму в <b>Robux</b> и напиши в поддержку <b class="text-sky-300">@Blox_fruitsfarm_balans</b> — подскажем Gamepass и зачислим <b>BFF</b> на баланс!
+          </p>
+          <div class="grid grid-cols-5 gap-1">
+            <button type="button" data-robux-pack="50" class="robux-pack-btn py-1.5 rounded-lg bg-black/40 hover:bg-emerald-500/25 border border-white/10 text-[10px] font-black text-emerald-200 transition">50 R$</button>
+            <button type="button" data-robux-pack="100" class="robux-pack-btn py-1.5 rounded-lg bg-emerald-500/25 border border-emerald-400 text-[10px] font-black text-white transition">100 R$</button>
+            <button type="button" data-robux-pack="250" class="robux-pack-btn py-1.5 rounded-lg bg-black/40 hover:bg-emerald-500/25 border border-white/10 text-[10px] font-black text-emerald-200 transition">250 R$</button>
+            <button type="button" data-robux-pack="500" class="robux-pack-btn py-1.5 rounded-lg bg-black/40 hover:bg-emerald-500/25 border border-white/10 text-[10px] font-black text-emerald-200 transition">500 R$</button>
+            <button type="button" data-robux-pack="1000" class="robux-pack-btn py-1.5 rounded-lg bg-black/40 hover:bg-emerald-500/25 border border-white/10 text-[10px] font-black text-emerald-200 transition">1000 R$</button>
+          </div>
+          <div class="flex items-center gap-2 bg-black/45 border border-emerald-400/25 rounded-xl px-3 py-1.5">
+            <span class="text-[11px] font-bold text-slate-400">Сумма R$:</span>
+            <input id="customRobuxInput" type="number" min="10" step="10" value="100" class="flex-1 bg-transparent text-sm font-black text-emerald-300 focus:outline-none text-right" />
+          </div>
+          <button id="robuxTopupBtn" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-500 hover:brightness-110 text-slate-950 text-xs font-black uppercase text-center shadow-lg transition">
+            🟩 Пополнить 100 R$ (@Blox_fruitsfarm_balans)
           </button>
         </div>
 
@@ -1708,14 +1756,13 @@
           <p class="text-[11px] text-slate-300 leading-relaxed">
             Хочешь пополнить баланс BFF с помощью <b>NFT-подарков Telegram</b>? Напиши в нашу поддержку <b class="text-sky-300">@Blox_fruitsfarm_balans</b> — оценим NFT и моментально зачислим монеты на баланс!
           </p>
-          <a
-            href="https://t.me/Blox_fruitsfarm_balans"
-            target="_blank"
-            rel="noopener"
-            class="w-full py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 to-sky-500 hover:brightness-110 text-white text-xs font-black uppercase text-center shadow transition"
+          <button
+            id="nftTopupSendBtn"
+            type="button"
+            class="w-full py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-orange-500 hover:brightness-110 text-white text-xs font-black uppercase text-center shadow transition"
           >
             💎 Пополнить через NFT (@Blox_fruitsfarm_balans)
-          </a>
+          </button>
         </div>
       </div>
 
@@ -1968,6 +2015,10 @@
             <button type="button" data-adm-meme="matrix" class="py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/35 text-xs font-black text-emerald-200 transition">📺 Матрица</button>
             <button type="button" data-adm-meme="quake" class="py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 text-xs font-black text-rose-200 transition">🌋 Quake-тряска</button>
             <button type="button" data-adm-meme="rockets" class="py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-xs font-black text-sky-200 transition">🚀 Дождь Рокетов</button>
+            <button type="button" data-adm-meme="spin" class="py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/35 border border-indigo-400/35 text-xs font-black text-indigo-200 transition">🌀 Гипноз</button>
+            <button type="button" data-adm-meme="acid" class="py-2 rounded-xl bg-fuchsia-500/20 hover:bg-fuchsia-500/35 border border-fuchsia-400/35 text-xs font-black text-fuchsia-200 transition">🌈 Кислотный</button>
+            <button type="button" data-adm-meme="big" class="py-2 rounded-xl bg-orange-500/20 hover:bg-orange-500/35 border border-orange-400/35 text-xs font-black text-orange-200 transition">🔍 Мега-Зум</button>
+            <button type="button" data-adm-meme="ghost" class="py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/35 text-xs font-black text-cyan-200 transition">👻 Призрак</button>
           </div>
         </div>
         <div class="pt-1.5 border-t border-white/10 flex flex-col gap-1.5">
@@ -1987,26 +2038,47 @@
     </div>
   </div>
 
-  <!-- Smart Withdraw Picker Modal (Фрукт или Скин + На что хватает) -->
-  <div id="withdrawPickerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md px-3 py-4">
-    <div class="panel rounded-3xl max-w-lg w-full p-5 border border-emerald-400/35 shadow-2xl flex flex-col gap-3.5 max-h-[88vh]">
+  <!-- Smart Withdraw Picker Modal (в стиле Вноса: выбор от 75 BFF + превью + сразу в чат поддержки!) -->
+  <div id="withdrawPickerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md px-3 py-4 overflow-y-auto">
+    <div class="panel rounded-3xl max-w-lg w-full p-5 border border-sky-400/40 shadow-2xl flex flex-col gap-3 max-h-[90vh] my-auto">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <h3 class="text-base font-black text-white">📤 Вывод фрукта или скина</h3>
-          <div id="wdPickerBudgetInfo" class="text-[11px] text-slate-300 mt-0.5">Показываем, на что тебе хватает</div>
+          <h3 class="text-base font-black text-white">📤 Вывод фрукта или скина (от 75 BFF)</h3>
+          <div id="wdPickerBudgetInfo" class="text-[11px] text-slate-300 mt-0.5">Выбери предмет, введи ник и напиши поддержке</div>
         </div>
         <button id="closeWithdrawPickerBtn" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white font-bold">✕</button>
       </div>
-      <input id="wdPickerRobloxNick" type="text" placeholder="Твой ник в Roblox..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-amber-400/25 text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-amber-400" />
+
+      <!-- Selected Item Hero Preview Card -->
+      <div class="rounded-2xl p-3 border border-orange-400/35 relative overflow-hidden" style="background: radial-gradient(circle at 88% 15%, rgba(249,115,22,0.25) 0%, transparent 55%), #0a182e;">
+        <div class="flex items-center gap-3">
+          <div id="wdSelectedIcon" class="w-14 h-14 shrink-0 rounded-2xl bg-black/45 border border-sky-400/30 p-1.5 flex items-center justify-center text-xl">📤</div>
+          <div class="min-w-0 flex-1">
+            <div class="text-[10px] font-black uppercase tracking-wider text-orange-300">Выбранный предмет на вывод</div>
+            <div id="wdSelectedName" class="text-sm font-black text-white truncate">Выбери предмет ниже</div>
+            <div id="wdSelectedMeta" class="text-[11px] text-slate-300 mt-0.5">Минимальный вывод — от 75 BFF</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 mt-2.5 pt-2 border-t border-white/10 text-center text-[10px] font-bold text-slate-300">
+          <div class="rounded-lg bg-black/35 py-1 px-1"><b class="text-sky-300">1.</b> Выбери ≥75</div>
+          <div class="rounded-lg bg-black/35 py-1 px-1"><b class="text-orange-300">2.</b> Введи ник</div>
+          <div class="rounded-lg bg-black/35 py-1 px-1"><b class="text-emerald-300">3.</b> Пиши саппорту</div>
+        </div>
+      </div>
+
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-black/45 border border-white/10">
-        <button id="wdPickTabFruits" type="button" class="py-2 rounded-xl text-xs font-black bg-emerald-500 text-slate-950 transition">🍏 Фрукты</button>
-        <button id="wdPickTabSkins" type="button" class="py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition">🎨 Скины</button>
+        <button id="wdPickTabFruits" type="button" class="py-2 rounded-xl text-xs font-black bg-emerald-500 text-slate-950 transition">🍏 Фрукты (от 75)</button>
+        <button id="wdPickTabSkins" type="button" class="py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition">🎨 Скины (от 75)</button>
       </div>
       <div class="flex flex-col sm:flex-row gap-2">
-        <input id="wdPickerSearchInput" type="text" placeholder="🔍 Поиск фрукта или скина..." class="flex-1 px-3 py-2 rounded-xl bg-black/45 border border-white/10 text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-emerald-400" />
-        <button id="wdPickAffordableOnlyBtn" type="button" class="px-3 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-[11px] font-black text-slate-200 whitespace-nowrap transition">✅ Только на что хватает</button>
+        <input id="wdPickerSearchInput" type="text" placeholder="🔍 Поиск фрукта или скина..." class="flex-1 px-3 py-2 rounded-xl bg-black/45 border border-white/10 text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-sky-400" />
+        <button id="wdPickAffordableOnlyBtn" type="button" class="px-3 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-[11px] font-black text-slate-200 whitespace-nowrap transition">✅ На что хватает</button>
       </div>
-      <div id="wdPickerList" class="grid grid-cols-2 sm:grid-cols-3 gap-2 overflow-y-auto pr-0.5 flex-1"></div>
+      <div id="wdPickerList" class="grid grid-cols-3 sm:grid-cols-4 gap-1.5 overflow-y-auto p-1 rounded-2xl bg-black/30 border border-white/5 max-h-48"></div>
+      <input id="wdPickerRobloxNick" type="text" placeholder="Твой ник в Roblox (например: ProPirate_777)..." class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-orange-400/30 text-xs font-bold text-white placeholder-slate-500 outline-none focus:border-orange-400" />
+      <button id="wdConfirmSendBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 via-orange-500 to-amber-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase shadow-lg transition">
+        💬 Вывести и написать поддержке (@Blox_fruitsfarm_balans)
+      </button>
     </div>
   </div>
 
@@ -2527,15 +2599,19 @@
 
     let currentGlobalMemeMode = 'none';
     function applyGlobalMemeMode(mode) {
-      const m = ['upside', 'matrix', 'quake', 'rockets'].includes(mode) ? mode : 'none';
+      const m = ['upside', 'matrix', 'quake', 'rockets', 'spin', 'acid', 'big', 'ghost'].includes(mode) ? mode : 'none';
       if (m === currentGlobalMemeMode) return;
       currentGlobalMemeMode = m;
-      document.body.classList.remove('meme-upside', 'meme-matrix', 'meme-quake');
+      document.body.classList.remove('meme-upside', 'meme-matrix', 'meme-quake', 'meme-spin', 'meme-acid', 'meme-big', 'meme-ghost');
       document.querySelectorAll('.meme-rocket-drop').forEach(el => el.remove());
 
       if (m === 'upside') document.body.classList.add('meme-upside');
       else if (m === 'matrix') document.body.classList.add('meme-matrix');
       else if (m === 'quake') document.body.classList.add('meme-quake');
+      else if (m === 'spin') document.body.classList.add('meme-spin');
+      else if (m === 'acid') document.body.classList.add('meme-acid');
+      else if (m === 'big') document.body.classList.add('meme-big');
+      else if (m === 'ghost') document.body.classList.add('meme-ghost');
       else if (m === 'rockets') {
         for (let i = 0; i < 16; i++) {
           const r = document.createElement('div');
@@ -7652,8 +7728,9 @@
                 <span class="text-[10px] font-bold text-slate-400 shrink-0">${w.robloxNick}</span>
               </div>
               <div class="text-[11px] font-bold mt-1 ${ready ? 'text-emerald-300' : 'text-amber-300'}">
-                ${ready ? '✅ Готово! Напиши в поддержку @Blox_fruitsfarm_balans' : `⏳ Через ${formatRemaining(left)} (до ${formatDateRu(w.payoutAt)})`}
+                ${ready ? '✅ Готово к выдаче!' : `⏳ Через ${formatRemaining(left)} (до ${formatDateRu(w.payoutAt)})`}
               </div>
+              <a href="https://t.me/Blox_fruitsfarm_balans?text=${encodeURIComponent(`Привет! Хочу получить вывод в Blox Fruits Farm:\n📤 Предмет: ${f.name} (${fmt(f.priceTenths)} BFF)\n🎮 Ник в Roblox: ${w.robloxNick}`)}" target="_blank" rel="noopener" class="mt-1.5 inline-block px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-[10px] font-black text-sky-200 transition">💬 Написать поддержке</a>
             </div>
           `;
         }).join('');
@@ -8303,6 +8380,67 @@
           b.classList.add('bg-purple-600/30', 'border-purple-400');
         });
       });
+      // Robux (R$) top-up handlers
+      const updateRobuxBtnLabel = () => {
+        const inp = document.getElementById('customRobuxInput');
+        const btn = document.getElementById('robuxTopupBtn');
+        const val = Math.max(10, parseInt((inp && inp.value) || '100', 10) || 100);
+        if (btn) btn.textContent = `🟩 Пополнить ${val} R$ (@Blox_fruitsfarm_balans)`;
+      };
+      document.querySelectorAll('.robux-pack-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = parseInt(btn.dataset.robuxPack || '100', 10) || 100;
+          const inp = document.getElementById('customRobuxInput');
+          if (inp) inp.value = val;
+          document.querySelectorAll('.robux-pack-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'robux-pack-btn py-1.5 rounded-lg bg-emerald-500/25 border border-emerald-400 text-[10px] font-black text-white transition'
+              : 'robux-pack-btn py-1.5 rounded-lg bg-black/40 hover:bg-emerald-500/25 border border-white/10 text-[10px] font-black text-emerald-200 transition';
+          });
+          updateRobuxBtnLabel();
+          playTone(640, 0.04, 'triangle', 0.04);
+        });
+      });
+      document.getElementById('customRobuxInput')?.addEventListener('input', updateRobuxBtnLabel);
+      document.getElementById('robuxTopupBtn')?.addEventListener('click', () => {
+        const inp = document.getElementById('customRobuxInput');
+        const val = Math.max(10, parseInt((inp && inp.value) || '100', 10) || 100);
+        const myHandle = document.getElementById('headerUsername')?.textContent || '@Farmer';
+        const rNick = (state.robloxNick || '').trim();
+        const msg = `Привет! Хочу пополнить баланс Robux в Blox Fruits Farm:\n🟩 Сумма: ${val} R$\n${rNick ? `🎮 Мой ник в Roblox: ${rNick}\n` : ''}🆔 Telegram: ${myHandle}`;
+        const url = `https://t.me/Blox_fruitsfarm_balans?text=${encodeURIComponent(msg)}`;
+        showToast(`🟩 Открываем чат поддержки для пополнения ${val} R$...`);
+        if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+        else window.open(url, '_blank');
+      });
+
+      // Stars & NFT direct prefilled support chat handlers
+      const syncStarsBtnText = () => {
+        const sVal = Math.max(1, parseInt(document.getElementById('customStarsInput')?.value || '50', 10) || 50);
+        const btn = document.getElementById('starsTopupSendBtn');
+        if (btn) btn.textContent = `⭐ Пополнить ${sVal} ⭐ (= ${sVal * 2} BFF) • Написать поддержке`;
+      };
+      document.getElementById('customStarsInput')?.addEventListener('input', syncStarsBtnText);
+      document.querySelectorAll('.star-pack-btn').forEach(b => b.addEventListener('click', () => setTimeout(syncStarsBtnText, 10)));
+      document.getElementById('starsTopupSendBtn')?.addEventListener('click', () => {
+        const sVal = Math.max(1, parseInt(document.getElementById('customStarsInput')?.value || '50', 10) || 50);
+        const myHandle = document.getElementById('headerUsername')?.textContent || '@Farmer';
+        const msg = `Привет! Хочу пополнить баланс Звёздами Telegram в Blox Fruits Farm:\n⭐ Сумма: ${sVal} ⭐ (= ${sVal * 2} BFF)\n🆔 Telegram: ${myHandle}`;
+        const url = `https://t.me/Blox_fruitsfarm_balans?text=${encodeURIComponent(msg)}`;
+        showToast(`⭐ Открываем чат поддержки для пополнения ${sVal} ⭐...`);
+        if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+        else window.open(url, '_blank');
+      });
+      document.getElementById('nftTopupSendBtn')?.addEventListener('click', () => {
+        const myHandle = document.getElementById('headerUsername')?.textContent || '@Farmer';
+        const msg = `Привет! Хочу пополнить баланс через NFT-подарок Telegram в Blox Fruits Farm:\n💎 Способ: Telegram NFT\n🆔 Telegram: ${myHandle}`;
+        const url = `https://t.me/Blox_fruitsfarm_balans?text=${encodeURIComponent(msg)}`;
+        showToast('💎 Открываем чат поддержки для пополнения через NFT...');
+        if (tg && tg.openTelegramLink) tg.openTelegramLink(url);
+        else window.open(url, '_blank');
+      });
+
       document.getElementById('copyTopupBotBtn').addEventListener('click', () => {
         try { navigator.clipboard.writeText('@Blox_fruitsfarm_balans'); } catch (e) {}
         showToast('📋 Скопировано: @Blox_fruitsfarm_balans');
@@ -8498,6 +8636,39 @@
 
       let wdPickerTab = 'fruits';
       let wdPickerAffordableOnly = false;
+      let wdSelectedId = null;
+
+      function updateWdSelectedPreview() {
+        const iconEl = document.getElementById('wdSelectedIcon');
+        const nameEl = document.getElementById('wdSelectedName');
+        const metaEl = document.getElementById('wdSelectedMeta');
+        const btn = document.getElementById('wdConfirmSendBtn');
+        if (!wdSelectedId) {
+          if (iconEl) iconEl.innerHTML = '📤';
+          if (nameEl) nameEl.textContent = 'Выбери предмет ниже';
+          if (metaEl) metaEl.textContent = 'Минимальный вывод — от 75 BFF';
+          if (btn) btn.textContent = '💬 Вывести и написать поддержке (@Blox_fruitsfarm_balans)';
+          return;
+        }
+        const f = getFruit(wdSelectedId);
+        const inInv = state.inventory.some(x => x.fruitId === f.id);
+        const byCoins = state.balanceTenths >= f.priceTenths;
+        if (iconEl) iconEl.innerHTML = renderFruitCube(f);
+        if (nameEl) nameEl.textContent = f.name;
+        if (metaEl) {
+          metaEl.innerHTML = inInv
+            ? `<span class="text-emerald-300 font-black">🎒 Есть в инвентаре</span> • Вывод бесплатный`
+            : (byCoins
+                ? `<span class="text-sky-300 font-black">✅ Хватает с баланса</span> • Цена: <b>${fmt(f.priceTenths)} BFF</b>`
+                : `<span class="text-rose-300 font-black">🔒 Не хватает ${fmt(f.priceTenths - state.balanceTenths)} BFF</span> (цена ${fmt(f.priceTenths)} BFF)`);
+        }
+        if (btn) {
+          btn.textContent = (inInv || byCoins)
+            ? `💬 Вывести ${f.name} и написать поддержке`
+            : `🔒 Не хватает на ${f.name} (${fmt(f.priceTenths)} BFF)`;
+        }
+      }
+
       function renderWithdrawPicker() {
         const list = document.getElementById('wdPickerList');
         const info = document.getElementById('wdPickerBudgetInfo');
@@ -8508,8 +8679,8 @@
         const searchQ = (document.getElementById('wdPickerSearchInput')?.value || '').trim().toLowerCase();
         if (nickInp && !nickInp.value && state.robloxNick) nickInp.value = state.robloxNick;
         if (tabF && tabS) {
-          tabF.className = wdPickerTab === 'fruits' ? 'py-2 rounded-xl text-xs font-black bg-emerald-500 text-slate-950 transition' : 'py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition';
-          tabS.className = wdPickerTab === 'skins' ? 'py-2 rounded-xl text-xs font-black bg-sky-400 text-slate-950 transition' : 'py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition';
+          tabF.className = wdPickerTab === 'fruits' ? 'py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition' : 'py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition';
+          tabS.className = wdPickerTab === 'skins' ? 'py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition' : 'py-2 rounded-xl text-xs font-extrabold text-slate-300 hover:text-white transition';
         }
         if (affBtn) {
           affBtn.className = wdPickerAffordableOnly
@@ -8517,11 +8688,10 @@
             : 'px-3 py-2 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-[11px] font-black text-slate-200 whitespace-nowrap transition';
         }
         const ownedIds = new Set(state.inventory.map(x => x.fruitId));
-        const catalog = wdPickerTab === 'fruits'
-          ? FRUITS.filter(f => f.priceTenths >= 625)
-          : SKIN_FRUITS;
+        // Strictly >= 75 BFF (750 tenths) for both fruits and skins!
+        const catalog = (wdPickerTab === 'fruits' ? FRUITS : SKIN_FRUITS).filter(f => f.priceTenths >= 750);
         const canAffordCount = catalog.filter(f => ownedIds.has(f.id) || state.balanceTenths >= f.priceTenths).length;
-        if (info) info.innerHTML = `Баланс: <b class="text-white">${fmt(state.balanceTenths)}</b> <span class="bff-coin"></span> • Доступно к выводу: <b class="text-emerald-300">${canAffordCount} из ${catalog.length}</b>`;
+        if (info) info.innerHTML = `Баланс: <b class="text-white">${fmt(state.balanceTenths)}</b> <span class="bff-coin"></span> • Доступно (от 75 BFF): <b class="text-emerald-300">${canAffordCount} из ${catalog.length}</b>`;
         if (!list) return;
         const filtered = catalog.filter(f => {
           const ok = ownedIds.has(f.id) || state.balanceTenths >= f.priceTenths;
@@ -8538,62 +8708,78 @@
           if (aOk !== bOk) return bOk - aOk;
           return a.priceTenths - b.priceTenths;
         });
+        if (!wdSelectedId || !catalog.some(x => x.id === wdSelectedId)) {
+          wdSelectedId = sorted.length ? sorted[0].id : null;
+        }
         list.innerHTML = sorted.length === 0
-          ? `<div class="col-span-full py-8 text-center text-xs text-slate-400">Ничего не найдено. Попробуй убрать фильтр или изменить поиск.</div>`
+          ? `<div class="col-span-full py-6 text-center text-xs text-slate-400">Ничего не найдено (минимум 75 BFF). Попробуй убрать фильтр.</div>`
           : sorted.map(f => {
           const inInv = ownedIds.has(f.id);
           const byCoins = state.balanceTenths >= f.priceTenths;
           const ok = inInv || byCoins;
-          const missing = Math.max(0, f.priceTenths - state.balanceTenths);
+          const active = f.id === wdSelectedId;
           return `
-            <div class="rounded-2xl p-2.5 border ${ok ? 'border-emerald-400/45 bg-emerald-950/20' : 'border-white/10 bg-black/40 opacity-55'} flex flex-col items-center justify-between gap-1.5 text-center">
-              <div class="w-12 h-12">${renderFruitCube(f)}</div>
-              <div class="text-[11px] font-black text-white truncate w-full">${f.name}</div>
-              <div class="text-[10px] font-extrabold text-amber-300"><span class="bff-coin"></span> ${fmt(f.priceTenths)}</div>
-              <button type="button" data-wd-pick-id="${f.id}" ${ok ? '' : 'disabled'} class="w-full py-1.5 rounded-xl text-[10px] font-black uppercase transition ${inInv ? 'bg-emerald-500 hover:bg-emerald-400 text-slate-950' : (byCoins ? 'bg-sky-400 hover:bg-sky-300 text-slate-950' : 'bg-white/5 text-slate-400 cursor-not-allowed')}">
-                ${inInv ? '🎒 Из инв. Вывести' : (byCoins ? '✅ Хватает • Вывести' : `🔒 Ещё ${fmt(missing)}`)}
-              </button>
-            </div>`;
+            <button type="button" data-wd-pick-id="${f.id}" class="rounded-xl p-1.5 border transition flex flex-col items-center gap-1 text-center ${active ? 'bg-orange-500/25 border-orange-400 shadow-[0_0_12px_rgba(249,115,22,0.35)]' : (ok ? 'bg-emerald-950/30 border-emerald-400/35 hover:border-sky-400' : 'bg-[#0b182d] border-white/5 opacity-55 hover:opacity-80')}">
+              <div class="w-10 h-10">${renderFruitCube(f)}</div>
+              <span class="text-[9.5px] font-black text-white truncate w-full">${f.name}</span>
+              <span class="text-[9px] font-extrabold ${inInv ? 'text-emerald-300' : 'text-amber-300'}">${inInv ? '🎒 Инв.' : fmt(f.priceTenths) + ' BFF'}</span>
+            </button>`;
         }).join('');
         list.querySelectorAll('[data-wd-pick-id]').forEach(btn => {
           btn.addEventListener('click', () => {
-            const fid = btn.dataset.wdPickId;
-            const f = getFruit(fid);
-            const nick = (document.getElementById('wdPickerRobloxNick')?.value || document.getElementById('robloxNickInput')?.value || '').trim();
-            if (nick.length < 3) {
-              showToast('⚠️ Введи свой ник в Roblox (минимум 3 символа)!');
-              document.getElementById('wdPickerRobloxNick')?.focus();
-              return;
-            }
-            const invIdx = state.inventory.findIndex(x => x.fruitId === fid);
-            if (invIdx >= 0) {
-              state.inventory.splice(invIdx, 1);
-            } else if (spendCoins(f.priceTenths, false)) {
-              // paid from balance
-            } else {
-              showToast('⚠️ Недостаточно монет для вывода!');
-              return;
-            }
-            state.robloxNick = nick;
-            const rInp = document.getElementById('robloxNickInput');
-            if (rInp) rInp.value = nick;
-            const now = Date.now();
-            state.withdrawals.unshift({
-              uid: `wd_${now}_${Math.random().toString(36).slice(2,5)}`,
-              fruitId: f.id,
-              robloxNick: nick,
-              createdAt: now,
-              payoutAt: now + WITHDRAW_DELAY_MS
-            });
-            saveState();
-            playTone(840, 0.14, 'triangle', 0.08);
-            showToast(`📤 Заявка на вывод ${f.name} создана! Поддержка: @Blox_fruitsfarm_balans`);
-            renderGlobalHeader();
-            renderProfile();
+            wdSelectedId = btn.dataset.wdPickId;
+            playTone(620, 0.04, 'triangle', 0.04);
             renderWithdrawPicker();
           });
         });
+        updateWdSelectedPreview();
       }
+
+      document.getElementById('wdConfirmSendBtn')?.addEventListener('click', () => {
+        if (!wdSelectedId) { showToast('⚠️ Сначала выбери фрукт или скин!'); return; }
+        const f = getFruit(wdSelectedId);
+        if (f.priceTenths < 750) { showToast('⚠️ Минимальный вывод — от 75 BFF!'); return; }
+        const nick = (document.getElementById('wdPickerRobloxNick')?.value || document.getElementById('robloxNickInput')?.value || '').trim();
+        if (nick.length < 3) {
+          showToast('⚠️ Введи свой ник в Roblox (минимум 3 символа)!');
+          document.getElementById('wdPickerRobloxNick')?.focus();
+          return;
+        }
+        const invIdx = state.inventory.findIndex(x => x.fruitId === f.id);
+        let sourceLabel = 'с баланса';
+        if (invIdx >= 0) {
+          state.inventory.splice(invIdx, 1);
+          sourceLabel = 'из инвентаря';
+        } else if (spendCoins(f.priceTenths, false)) {
+          sourceLabel = `с баланса (${fmt(f.priceTenths)} BFF)`;
+        } else {
+          showToast(`⚠️ Не хватает ${fmt(f.priceTenths - state.balanceTenths)} BFF для вывода ${f.name}!`);
+          return;
+        }
+        state.robloxNick = nick;
+        const rInp = document.getElementById('robloxNickInput');
+        if (rInp) rInp.value = nick;
+        const now = Date.now();
+        state.withdrawals.unshift({
+          uid: `wd_${now}_${Math.random().toString(36).slice(2,5)}`,
+          fruitId: f.id,
+          robloxNick: nick,
+          createdAt: now,
+          payoutAt: now + WITHDRAW_DELAY_MS
+        });
+        saveState();
+        playTone(840, 0.14, 'triangle', 0.08);
+        renderGlobalHeader();
+        renderProfile();
+        renderWithdrawPicker();
+
+        const myHandle = document.getElementById('headerUsername')?.textContent || '@Farmer';
+        const msgText = `Привет! Хочу вывести предмет из Blox Fruits Farm:\n📤 Предмет: ${f.name} (${sourceLabel})\n🎮 Мой ник в Roblox: ${nick}\n🆔 Telegram: ${myHandle}`;
+        const supportUrl = `https://t.me/Blox_fruitsfarm_balans?text=${encodeURIComponent(msgText)}`;
+        showToast(`💬 Заявка на вывод ${f.name} создана! Открываем чат поддержки...`);
+        if (tg && tg.openTelegramLink) tg.openTelegramLink(supportUrl);
+        else window.open(supportUrl, '_blank');
+      });
       document.getElementById('openWithdrawPickerBtn')?.addEventListener('click', () => {
         const m = document.getElementById('withdrawPickerModal');
         if (m) { m.classList.remove('hidden'); m.classList.add('flex'); renderWithdrawPicker(); }
@@ -8705,7 +8891,11 @@
         upside: '🙃 Перевёртыш (вверх ногами)',
         matrix: '📺 Матрица',
         quake: '🌋 Quake-землетрясение',
-        rockets: '🚀 Дождь из Рокетов'
+        rockets: '🚀 Дождь из Рокетов',
+        spin: '🌀 Гипноз-вращение',
+        acid: '🌈 Кислотный трип',
+        big: '🔍 Мега-Зум',
+        ghost: '👻 Призрачный режим'
       };
       document.querySelectorAll('[data-adm-meme]').forEach(btn => {
         btn.addEventListener('click', () => {
