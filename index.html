@@ -1251,8 +1251,11 @@
 
         <!-- FULL-WIDTH BOTTOM: ПРЕДМЕТЫ ПОЛЬЗОВАТЕЛЯ (1000026385.jpg) -->
         <div class="rounded-3xl p-5 bg-[#141220] border border-white/10 flex flex-col gap-3">
-          <div class="flex items-center justify-between">
-            <div class="text-xs font-black uppercase tracking-wider text-slate-300">Предметы пользователя (<span id="invCountLabel">0</span>)</div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="text-xs font-black uppercase tracking-wider text-slate-300">Предметы пользователя (<span id="invCountLabel">0</span>)</div>
+              <div id="invTotalCoinsBadge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-[11px] font-black text-amber-300 tabular-nums">Сумма: 0.0 <span class="bff-coin"></span></div>
+            </div>
             <div class="flex items-center gap-2"><button id="syncBotProfileBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-purple-600/25 hover:bg-purple-600 border border-purple-400/35 text-[11px] font-black text-white transition">💾 В бота</button><button id="openResetModalBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-[11px] font-bold text-rose-300 transition">Сброс</button></div>
           </div>
           <div id="inventoryList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
@@ -1629,6 +1632,27 @@
           </div>
         </div>
         <button id="closeAdminBtn" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white font-bold">✕</button>
+      </div>
+
+      <!-- 0. Статистика игроков в боте -->
+      <div class="grid grid-cols-2 gap-2">
+        <div class="rounded-2xl p-3 bg-black/45 border border-sky-400/25 flex flex-col">
+          <div class="text-[10px] font-bold uppercase text-slate-400">👥 Игроков в боте</div>
+          <div id="admBotTotalUsers" class="text-lg font-black text-sky-300 tabular-nums mt-0.5">—</div>
+        </div>
+        <div class="rounded-2xl p-3 bg-black/45 border border-emerald-400/25 flex flex-col">
+          <div class="text-[10px] font-bold uppercase text-slate-400">🎮 В веб-приложении</div>
+          <div id="admBotActiveUsers" class="text-lg font-black text-emerald-300 tabular-nums mt-0.5">—</div>
+        </div>
+      </div>
+
+      <!-- 0.5 Обнуление конкретного игрока по @юзу -->
+      <div class="rounded-2xl p-3.5 bg-black/45 border border-rose-500/35 flex flex-col gap-2">
+        <div class="text-xs font-black uppercase text-rose-300">🎯 Обнулить игрока по @юзу</div>
+        <div class="flex gap-2">
+          <input id="admResetUserInput" type="text" maxlength="36" placeholder="@username игрока..." class="flex-1 px-3 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none focus:border-rose-400" />
+          <button id="admResetUserBtn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase shrink-0">🧨 Обнулить</button>
+        </div>
       </div>
 
       <!-- 1. Баланс -->
@@ -5098,6 +5122,8 @@
 
     let urlNickOk = null;
     let urlIsAdmin = false;
+    let urlBotTotalUsers = null;
+    let urlBotActiveUsers = null;
     const ADMIN_ALLOWED = ['omghoro', 'befuga'];
 
     function isAdminUser() {
@@ -5145,6 +5171,10 @@
 
     function renderAdminModal() {
       if (!isAdminUser()) return;
+      const totEl = document.getElementById('admBotTotalUsers');
+      const actEl = document.getElementById('admBotActiveUsers');
+      if (totEl) totEl.textContent = (urlBotTotalUsers !== null && !isNaN(urlBotTotalUsers)) ? String(urlBotTotalUsers) : 'Открой через бота';
+      if (actEl) actEl.textContent = (urlBotActiveUsers !== null && !isNaN(urlBotActiveUsers)) ? String(urlBotActiveUsers) : '—';
       const sel = document.getElementById('admFruitSelect');
       if (sel && sel.options.length === 0) {
         sel.innerHTML = ALL_FRUITS_AND_PERMS.map(f => `<option value="${f.id}">${f.name} — ${fmt(f.priceTenths)} BFF</option>`).join('');
@@ -5624,6 +5654,9 @@
       ];
 
       document.getElementById('invCountLabel').textContent = `${state.inventory.length} шт.`;
+      const invTotalTenths = state.inventory.reduce((sum, item) => sum + (getFruit(item.fruitId)?.priceTenths || 0), 0);
+      const invTotalEl = document.getElementById('invTotalCoinsBadge');
+      if (invTotalEl) invTotalEl.innerHTML = `Сумма: <span class="text-white">${fmt(invTotalTenths)}</span> <span class="bff-coin"></span>`;
       const invList = document.getElementById('inventoryList');
       if (!state.inventory.length) {
         invList.innerHTML = `<div class="text-xs text-slate-400 text-center py-4">Инвентарь пуст. Выбей фрукт в кейсе или купи в Магазине!</div>`;
@@ -6365,6 +6398,8 @@
         if (rawNickOk === '1') urlNickOk = true;
         else if (rawNickOk === '0') urlNickOk = false;
         if (params.get('admin') === '1') urlIsAdmin = true;
+        if (params.has('u_tot')) urlBotTotalUsers = parseInt(params.get('u_tot') || '0', 10);
+        if (params.has('u_act')) urlBotActiveUsers = parseInt(params.get('u_act') || '0', 10);
         const rawTop = params.get('top') || '';
         if (rawTop) {
           botTopClickers = rawTop.split('|').map(item => {
@@ -6537,6 +6572,23 @@
         renderFarmEventBanner();
         const ev = getCurrentFarmClickEvent();
         showToast(`${ev.icon} Ивент клика: ${ev.name} (×${ev.mult})`);
+      });
+      document.getElementById('admResetUserBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const inp = document.getElementById('admResetUserInput');
+        const raw = (inp ? inp.value : '').trim().replace(/^@/, '');
+        if (!raw) { showToast('⚠️ Введи @username игрока!'); return; }
+        if (inp) inp.value = '';
+        try {
+          if (tg && typeof tg.sendData === 'function') {
+            tg.sendData(JSON.stringify({ action: 'admin_reset_user', username: raw }));
+            showToast(`🎯 Запрос на обнуление @${raw} отправлен в бота!`);
+          } else {
+            showToast(`⚠️ Открой через Telegram-бота, чтобы обнулить @${raw}`);
+          }
+        } catch (e) {
+          showToast('⚠️ Ошибка отправки в бота');
+        }
       });
       document.getElementById('admResetAllStatsBtn')?.addEventListener('click', () => {
         if (!isAdminUser()) return;
