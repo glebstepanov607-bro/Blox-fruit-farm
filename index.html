@@ -542,6 +542,9 @@
         <button type="button" data-page="shop" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
           <span>🛒</span><span>Магазин</span>
         </button>
+        <button type="button" data-page="skinshop" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
+          <span>🎨</span><span>Магазин скинов</span>
+        </button>
         <button id="gamesDropdownToggleBtn" type="button" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1.5 shrink-0">
           <span>🎮</span><span>Игровые режимы</span><span class="text-[9px] opacity-70">▾</span>
         </button>
@@ -850,8 +853,8 @@
       <section id="page-shop" class="page-section hidden flex-col gap-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
           <div>
-            <h2 class="text-base font-black text-white">🛒 Магазин всех 44 фруктов Blox Fruits</h2>
-            <p class="text-[11px] text-slate-400">Цены по актуальному английскому тир-листу 2026 (Dragon West — 4000 <span class="bff-coin"></span>, Kitsune — 1300 <span class="bff-coin"></span>)</p>
+            <h2 class="text-base font-black text-white">🛒 Магазин фруктов (от Buddha)</h2>
+            <p class="text-[11px] text-slate-400">Курс тир-листа 1M = 5 BFF (Buddha — 62.5 <span class="bff-coin"></span>, Kitsune — 3 000 <span class="bff-coin"></span>, Dragon West — 18 000 <span class="bff-coin"></span>)</p>
           </div>
           <input
             id="shopSearchInput"
@@ -863,15 +866,32 @@
 
         <!-- Rarity Filter Pills -->
         <div id="rarityFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          <button type="button" data-rarity="all" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-purple-600 text-white shrink-0">Все (44)</button>
+          <button type="button" data-rarity="all" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-purple-600 text-white shrink-0">Все (от Buddha)</button>
           <button type="button" data-rarity="Мифический" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/5 text-rose-300 border border-rose-400/25 shrink-0">Мифический</button>
           <button type="button" data-rarity="Легендарный" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/5 text-purple-300 border border-purple-400/25 shrink-0">Легендарный</button>
-          <button type="button" data-rarity="Редкий" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/5 text-sky-300 border border-sky-400/25 shrink-0">Редкий</button>
-          <button type="button" data-rarity="Необычный" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/5 text-emerald-300 border border-emerald-400/25 shrink-0">Необычный</button>
-          <button type="button" data-rarity="Обычный" class="rarity-btn px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/5 text-slate-300 border border-slate-400/25 shrink-0">Обычный</button>
         </div>
 
         <div id="shopGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+      </section>
+
+      <!-- ===================================== -->
+      <!-- PAGE 3.5: МАГАЗИН СКИНОВ (22 РЕАЛЬНЫХ СКИНА) -->
+      <!-- ===================================== -->
+      <section id="page-skinshop" class="page-section hidden flex-col gap-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-1">
+          <div>
+            <h2 class="text-base font-black text-white">🎨 Магазин скинов</h2>
+            <p class="text-[11px] text-slate-400">Все 22 реальных скина Blox Fruits по английскому тир-листу (1M = 5 BFF, 1B = 5 000 BFF)</p>
+          </div>
+          <input
+            id="skinShopSearchInput"
+            type="text"
+            placeholder="Поиск скина..."
+            class="px-3 py-2 rounded-xl bg-[#181725] border border-sky-400/25 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400 sm:w-48"
+          />
+        </div>
+
+        <div id="skinShopGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </section>
 
       <!-- ===================================== -->
@@ -915,6 +935,27 @@
               Получить
             </button>
           </div>
+        </div>
+
+        <!-- Card 1.5: ЕЖЕДНЕВНАЯ СЕРИЯ ВХОДОВ (7 ДНЕЙ) -->
+        <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#171329] via-[#1f1636] to-[#172133] border border-amber-400/30 shadow-xl flex flex-col gap-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-[10px] font-black uppercase text-amber-300 mb-1">
+                🔥 Новая мини-фишка
+              </div>
+              <h3 class="text-base sm:text-lg font-black uppercase text-white">Ежедневная серия входов</h3>
+              <p class="text-xs text-slate-300 mt-0.5">Заходи каждый день и забирай растущий бонус — на 7-й день тебя ждёт <b class="text-amber-300">бесплатный кейс + 25 BFF</b>!</p>
+            </div>
+            <button
+              id="claimDailyStreakBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed text-slate-950 text-xs font-black uppercase tracking-wide shadow-lg transition shrink-0"
+            >
+              🎁 Забрать день 1
+            </button>
+          </div>
+          <div id="dailyStreakGrid" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
         </div>
 
         <!-- Card 2: КЕЙС ЗА ПОДПИСКУ (https://t.me/BloxFruitsFarmnovosti) -->
@@ -1404,7 +1445,7 @@
 
       <!-- 3 Blox Fruits Tabs -->
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/50 border border-white/10">
-        <button id="topupTabStarsBtn" type="button" class="py-2 rounded-xl text-[11px] font-black uppercase bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 transition">⭐ Звёзды</button>
+        <button id="topupTabStarsBtn" type="button" class="py-2 rounded-xl text-[11px] font-black uppercase bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 transition">⭐ Звёзды / NFT</button>
         <button id="topupTabDepositBtn" type="button" class="py-2 rounded-xl text-[11px] font-extrabold uppercase text-slate-300 hover:text-white transition">🍏 Внести</button>
         <button id="topupTabPromoBtn" type="button" class="py-2 rounded-xl text-[11px] font-extrabold uppercase text-slate-300 hover:text-white transition">🎟 Промо</button>
       </div>
@@ -1461,6 +1502,25 @@
           <button id="copyTopupBotBtn" type="button" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-sky-300 transition">
             📋 Скопировать @Blox_fruitsfarm_balans
           </button>
+        </div>
+
+        <!-- Пополнение через Telegram NFT через поддержку -->
+        <div class="rounded-2xl bg-gradient-to-r from-fuchsia-950/55 via-purple-950/55 to-sky-950/55 border border-fuchsia-400/35 p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-fuchsia-200">💎 Пополнение через NFT-подарки</span>
+            <span class="px-2 py-0.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/40 text-[9px] font-black text-fuchsia-200 uppercase">Telegram NFT</span>
+          </div>
+          <p class="text-[11px] text-slate-300 leading-relaxed">
+            Хочешь пополнить баланс BFF с помощью <b>NFT-подарков Telegram</b>? Напиши в нашу поддержку <b class="text-sky-300">@Blox_fruitsfarm_balans</b> — оценим NFT и моментально зачислим монеты на баланс!
+          </p>
+          <a
+            href="https://t.me/Blox_fruitsfarm_balans"
+            target="_blank"
+            rel="noopener"
+            class="w-full py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 to-sky-500 hover:brightness-110 text-white text-xs font-black uppercase text-center shadow transition"
+          >
+            💎 Пополнить через NFT (@Blox_fruitsfarm_balans)
+          </a>
         </div>
       </div>
 
@@ -1655,50 +1715,50 @@
     // Все 44 фрукта Blox Fruits по английскому тир-листу 2026 (Dragon West = 4000, Kitsune = 1300)
     // priceTenths: 10 = 1.0 монета (40000 = 4000.0 монет)
     const FRUITS = [
-      { id: 'dragon_west', name: 'Dragon (West)', ru: 'Дракон (Запад)', rarity: 'Мифический', val: '3.6B', priceTenths: 40000, c1: '#22c55e', c2: '#15803d', c3: '#052e16', stem: '#fde047', style: 'dragon', face: 'fierce' },
-      { id: 'dragon_east', name: 'Dragon (East)', ru: 'Дракон (Восток)', rarity: 'Мифический', val: '3.0B', priceTenths: 33500, c1: '#10b981', c2: '#059669', c3: '#064e3b', stem: '#facc15', style: 'dragon', face: 'fierce' },
-      { id: 'kitsune', name: 'Kitsune', ru: 'Кицуне', rarity: 'Мифический', val: '600M', priceTenths: 13000, c1: '#38bdf8', c2: '#2563eb', c3: '#1e1b4b', stem: '#93c5fd', style: 'ears', face: 'fierce' },
-      { id: 'magnet', name: 'Magnet', ru: 'Магнит', rarity: 'Мифический', val: '400M', priceTenths: 9000, c1: '#ef4444', c2: '#6366f1', c3: '#1e1b4b', stem: '#cbd5e1', style: 'magnet', face: 'fierce' },
-      { id: 'venom', name: 'Venom', ru: 'Яд', rarity: 'Мифический', val: '150M', priceTenths: 4200, c1: '#a855f7', c2: '#581c87', c3: '#2e1065', stem: '#d8b4fe', style: 'horns', face: 'fierce' },
-      { id: 'control', name: 'Control', ru: 'Контроль', rarity: 'Мифический', val: '112.5M', priceTenths: 3400, c1: '#60a5fa', c2: '#3b82f6', c3: '#1e3a8a', stem: '#bfdbfe', style: 'heart', face: 'fierce' },
-      { id: 'tiger', name: 'Tiger (Leopard)', ru: 'Тигр (Леопард)', rarity: 'Мифический', val: '100M', priceTenths: 3100, c1: '#fde047', c2: '#f59e0b', c3: '#92400e', stem: '#fef08a', style: 'spots', face: 'fierce' },
-      { id: 'hellfire', name: 'Hellfire Gas', ru: 'Адский Газ', rarity: 'Мифический', val: '100M', priceTenths: 3000, c1: '#fb923c', c2: '#27272a', c3: '#09090b', stem: '#facc15', style: 'hellfire', face: 'fierce' },
-      { id: 'yeti', name: 'Yeti', ru: 'Йети', rarity: 'Мифический', val: '87.5M', priceTenths: 2700, c1: '#e0f2fe', c2: '#38bdf8', c3: '#0c4a6e', stem: '#bae6fd', style: 'horns', face: 'fierce' },
-      { id: 'gas', name: 'Gas', ru: 'Газ', rarity: 'Мифический', val: '75M', priceTenths: 2400, c1: '#c084fc', c2: '#7e22ce', c3: '#3b0764', stem: '#e9d5ff', style: 'flame', face: 'fierce' },
-      { id: 'dough', name: 'Dough', ru: 'Тесто', rarity: 'Мифический', val: '37.5M', priceTenths: 1500, c1: '#fef3c7', c2: '#f59e0b', c3: '#78350f', stem: '#fde68a', style: 'swirl', face: 'cute' },
-      { id: 'trex', name: 'T-Rex', ru: 'Ти-Рекс', rarity: 'Мифический', val: '25M', priceTenths: 1150, c1: '#4ade80', c2: '#15803d', c3: '#14532d', stem: '#bbf7d0', style: 'spots', face: 'fierce' },
-      { id: 'lightning', name: 'Lightning (Rumble)', ru: 'Молния', rarity: 'Легендарный', val: '22.5M', priceTenths: 1050, c1: '#67e8f9', c2: '#0284c7', c3: '#0c4a6e', stem: '#fef08a', style: 'bolt', face: 'fierce' },
-      { id: 'buddha', name: 'Buddha', ru: 'Будда', rarity: 'Легендарный', val: '12.5M', priceTenths: 750, c1: '#fef08a', c2: '#facc15', c3: '#ea580c', stem: '#fef9c3', style: 'buddha', face: 'cute' },
-      { id: 'portal', name: 'Portal', ru: 'Портал', rarity: 'Легендарный', val: '12.5M', priceTenths: 720, c1: '#38bdf8', c2: '#6366f1', c3: '#312e81', stem: '#bae6fd', style: 'swirl', face: 'cute' },
-      { id: 'spirit', name: 'Spirit', ru: 'Дух', rarity: 'Мифический', val: '12.5M', priceTenths: 700, c1: '#f472b6', c2: '#38bdf8', c3: '#312e81', stem: '#fbcfe8', style: 'flame', face: 'fierce' },
-      { id: 'pain', name: 'Pain', ru: 'Боль', rarity: 'Легендарный', val: '10M', priceTenths: 600, c1: '#fda4af', c2: '#e11d48', c3: '#4c0519', stem: '#fecdd3', style: 'cracks', face: 'fierce' },
-      { id: 'gravity', name: 'Gravity', ru: 'Гравитация', rarity: 'Мифический', val: '10M', priceTenths: 580, c1: '#818cf8', c2: '#4338ca', c3: '#1e1b4b', stem: '#c7d2fe', style: 'swirl', face: 'fierce' },
-      { id: 'mammoth', name: 'Mammoth', ru: 'Мамонт', rarity: 'Мифический', val: '10M', priceTenths: 560, c1: '#d97706', c2: '#92400e', c3: '#451a03', stem: '#fde68a', style: 'horns', face: 'fierce' },
-      { id: 'shadow', name: 'Shadow', ru: 'Тень', rarity: 'Мифический', val: '7M', priceTenths: 460, c1: '#4b5563', c2: '#1f2937', c3: '#030712', stem: '#a855f7', style: 'flame', face: 'fierce' },
-      { id: 'blizzard', name: 'Blizzard', ru: 'Метель', rarity: 'Легендарный', val: '6M', priceTenths: 420, c1: '#e0f2fe', c2: '#7dd3fc', c3: '#0369a1', stem: '#ffffff', style: 'cracks', face: 'cute' },
-      { id: 'phoenix', name: 'Phoenix', ru: 'Феникс', rarity: 'Легендарный', val: '3M', priceTenths: 300, c1: '#38bdf8', c2: '#facc15', c3: '#0369a1', stem: '#7dd3fc', style: 'wings', face: 'fierce' },
-      { id: 'sound', name: 'Sound', ru: 'Звук', rarity: 'Легендарный', val: '3M', priceTenths: 280, c1: '#fb7185', c2: '#f59e0b', c3: '#881337', stem: '#fde047', style: 'swirl', face: 'cute' },
-      { id: 'creation', name: 'Creation (Barrier)', ru: 'Барьер', rarity: 'Легендарный', val: '2.5M', priceTenths: 240, c1: '#86efac', c2: '#16a34a', c3: '#14532d', stem: '#bbf7d0', style: 'cracks', face: 'cute' },
-      { id: 'love', name: 'Love', ru: 'Любовь', rarity: 'Легендарный', val: '1.5M', priceTenths: 200, c1: '#f472b6', c2: '#ec4899', c3: '#831843', stem: '#fbcfe8', style: 'heart', face: 'cute' },
-      { id: 'spider', name: 'Spider', ru: 'Паук', rarity: 'Легендарный', val: '1.5M', priceTenths: 190, c1: '#f9a8d4', c2: '#db2777', c3: '#500724', stem: '#fbcfe8', style: 'cracks', face: 'fierce' },
-      { id: 'quake', name: 'Quake', ru: 'Дрожь', rarity: 'Легендарный', val: '1.2M', priceTenths: 170, c1: '#60a5fa', c2: '#2563eb', c3: '#1e3a8a', stem: '#93c5fd', style: 'cracks', face: 'fierce' },
-      { id: 'magma', name: 'Magma', ru: 'Магма', rarity: 'Редкий', val: '1.15M', priceTenths: 160, c1: '#fb923c', c2: '#dc2626', c3: '#450a0a', stem: '#facc15', style: 'flame', face: 'fierce' },
-      { id: 'light', name: 'Light', ru: 'Свет', rarity: 'Редкий', val: '800K', priceTenths: 140, c1: '#fef9c3', c2: '#eab308', c3: '#854d0e', stem: '#ffffff', style: 'bolt', face: 'cute' },
-      { id: 'ghost', name: 'Ghost', ru: 'Призрак', rarity: 'Редкий', val: '800K', priceTenths: 130, c1: '#a5f3fc', c2: '#0891b2', c3: '#164e63', stem: '#cffafe', style: 'flame', face: 'cute' },
-      { id: 'rubber', name: 'Rubber', ru: 'Резина', rarity: 'Редкий', val: '700K', priceTenths: 120, c1: '#f9a8d4', c2: '#a855f7', c3: '#581c87', stem: '#e9d5ff', style: 'swirl', face: 'cute' },
-      { id: 'ice', name: 'Ice', ru: 'Лёд', rarity: 'Необычный', val: '550K', priceTenths: 110, c1: '#bae6fd', c2: '#0ea5e9', c3: '#0c4a6e', stem: '#e0f2fe', style: 'cracks', face: 'cute' },
-      { id: 'dark', name: 'Dark', ru: 'Тьма', rarity: 'Необычный', val: '500K', priceTenths: 100, c1: '#6b21a8', c2: '#1e1b4b', c3: '#09090b', stem: '#c084fc', style: 'flame', face: 'fierce' },
-      { id: 'diamond', name: 'Diamond', ru: 'Алмаз', rarity: 'Необычный', val: '500K', priceTenths: 90, c1: '#a5f3fc', c2: '#38bdf8', c3: '#0284c7', stem: '#ffffff', style: 'cracks', face: 'cute' },
-      { id: 'sand', name: 'Sand', ru: 'Песок', rarity: 'Необычный', val: '420K', priceTenths: 80, c1: '#fde68a', c2: '#d97706', c3: '#78350f', stem: '#fef3c7', style: 'spots', face: 'cute' },
-      { id: 'eagle', name: 'Eagle (Falcon)', ru: 'Орёл', rarity: 'Необычный', val: '400K', priceTenths: 75, c1: '#fdba74', c2: '#b45309', c3: '#451a03', stem: '#fed7aa', style: 'wings', face: 'fierce' },
-      { id: 'flame', name: 'Flame', ru: 'Пламя', rarity: 'Необычный', val: '250K', priceTenths: 65, c1: '#fde047', c2: '#f97316', c3: '#9a3412', stem: '#fef08a', style: 'flame', face: 'fierce' },
-      { id: 'blade', name: 'Blade', ru: 'Клинок', rarity: 'Обычный', val: '180K', priceTenths: 55, c1: '#c084fc', c2: '#7e22ce', c3: '#3b0764', stem: '#4ade80', style: 'cracks', face: 'cute' },
-      { id: 'spike', name: 'Spike', ru: 'Шип', rarity: 'Обычный', val: '180K', priceTenths: 50, c1: '#94a3b8', c2: '#475569', c3: '#0f172a', stem: '#cbd5e1', style: 'horns', face: 'fierce' },
-      { id: 'smoke', name: 'Smoke', ru: 'Дым', rarity: 'Обычный', val: '100K', priceTenths: 45, c1: '#cbd5e1', c2: '#64748b', c3: '#1e293b', stem: '#e2e8f0', style: 'swirl', face: 'cute' },
-      { id: 'bomb', name: 'Bomb', ru: 'Бомба', rarity: 'Обычный', val: '80K', priceTenths: 40, c1: '#52525b', c2: '#27272a', c3: '#09090b', stem: '#fb923c', style: 'flame', face: 'cute' },
-      { id: 'spring', name: 'Spring', ru: 'Пружина', rarity: 'Обычный', val: '60K', priceTenths: 35, c1: '#9ca3af', c2: '#4b5563', c3: '#1f2937', stem: '#4ade80', style: 'swirl', face: 'cute' },
-      { id: 'spin', name: 'Spin', ru: 'Вращение', rarity: 'Обычный', val: '7.5K', priceTenths: 30, c1: '#60a5fa', c2: '#2563eb', c3: '#1e3a8a', stem: '#4ade80', style: 'swirl', face: 'cute' },
-      { id: 'rocket', name: 'Rocket', ru: 'Ракета', rarity: 'Обычный', val: '5K', priceTenths: 25, c1: '#9ca3af', c2: '#6b7280', c3: '#374151', stem: '#4ade80', style: 'wings', face: 'cute' }
+      { id: 'dragon_west', name: 'Dragon (West)', ru: 'Дракон (Запад)', rarity: 'Мифический', val: '3.6B', priceTenths: 180000, c1: '#22c55e', c2: '#15803d', c3: '#052e16', stem: '#fde047', style: 'dragon', face: 'fierce' },
+      { id: 'dragon_east', name: 'Dragon (East)', ru: 'Дракон (Восток)', rarity: 'Мифический', val: '3.0B', priceTenths: 150000, c1: '#10b981', c2: '#059669', c3: '#064e3b', stem: '#facc15', style: 'dragon', face: 'fierce' },
+      { id: 'kitsune', name: 'Kitsune', ru: 'Кицуне', rarity: 'Мифический', val: '600M', priceTenths: 30000, c1: '#38bdf8', c2: '#2563eb', c3: '#1e1b4b', stem: '#93c5fd', style: 'ears', face: 'fierce' },
+      { id: 'magnet', name: 'Magnet', ru: 'Магнит', rarity: 'Мифический', val: '400M', priceTenths: 20000, c1: '#ef4444', c2: '#6366f1', c3: '#1e1b4b', stem: '#cbd5e1', style: 'magnet', face: 'fierce' },
+      { id: 'venom', name: 'Venom', ru: 'Яд', rarity: 'Мифический', val: '150M', priceTenths: 7500, c1: '#a855f7', c2: '#581c87', c3: '#2e1065', stem: '#d8b4fe', style: 'horns', face: 'fierce' },
+      { id: 'control', name: 'Control', ru: 'Контроль', rarity: 'Мифический', val: '112.5M', priceTenths: 5625, c1: '#60a5fa', c2: '#3b82f6', c3: '#1e3a8a', stem: '#bfdbfe', style: 'heart', face: 'fierce' },
+      { id: 'tiger', name: 'Tiger (Leopard)', ru: 'Тигр (Леопард)', rarity: 'Мифический', val: '100M', priceTenths: 5000, c1: '#fde047', c2: '#f59e0b', c3: '#92400e', stem: '#fef08a', style: 'spots', face: 'fierce' },
+      { id: 'hellfire', name: 'Hellfire Gas', ru: 'Адский Газ', rarity: 'Мифический', val: '100M', priceTenths: 5000, c1: '#fb923c', c2: '#27272a', c3: '#09090b', stem: '#facc15', style: 'hellfire', face: 'fierce' },
+      { id: 'yeti', name: 'Yeti', ru: 'Йети', rarity: 'Мифический', val: '87.5M', priceTenths: 4375, c1: '#e0f2fe', c2: '#38bdf8', c3: '#0c4a6e', stem: '#bae6fd', style: 'horns', face: 'fierce' },
+      { id: 'gas', name: 'Gas', ru: 'Газ', rarity: 'Мифический', val: '75M', priceTenths: 3750, c1: '#c084fc', c2: '#7e22ce', c3: '#3b0764', stem: '#e9d5ff', style: 'flame', face: 'fierce' },
+      { id: 'dough', name: 'Dough', ru: 'Тесто', rarity: 'Мифический', val: '37.5M', priceTenths: 1875, c1: '#fef3c7', c2: '#f59e0b', c3: '#78350f', stem: '#fde68a', style: 'swirl', face: 'cute' },
+      { id: 'trex', name: 'T-Rex', ru: 'Ти-Рекс', rarity: 'Мифический', val: '25M', priceTenths: 1250, c1: '#4ade80', c2: '#15803d', c3: '#14532d', stem: '#bbf7d0', style: 'spots', face: 'fierce' },
+      { id: 'lightning', name: 'Lightning (Rumble)', ru: 'Молния', rarity: 'Легендарный', val: '22.5M', priceTenths: 1125, c1: '#67e8f9', c2: '#0284c7', c3: '#0c4a6e', stem: '#fef08a', style: 'bolt', face: 'fierce' },
+      { id: 'buddha', name: 'Buddha', ru: 'Будда', rarity: 'Легендарный', val: '12.5M', priceTenths: 625, c1: '#fef08a', c2: '#facc15', c3: '#ea580c', stem: '#fef9c3', style: 'buddha', face: 'cute' },
+      { id: 'portal', name: 'Portal', ru: 'Портал', rarity: 'Легендарный', val: '12.5M', priceTenths: 625, c1: '#38bdf8', c2: '#6366f1', c3: '#312e81', stem: '#bae6fd', style: 'swirl', face: 'cute' },
+      { id: 'spirit', name: 'Spirit', ru: 'Дух', rarity: 'Мифический', val: '12.5M', priceTenths: 625, c1: '#f472b6', c2: '#38bdf8', c3: '#312e81', stem: '#fbcfe8', style: 'flame', face: 'fierce' },
+      { id: 'pain', name: 'Pain', ru: 'Боль', rarity: 'Легендарный', val: '10M', priceTenths: 500, c1: '#fda4af', c2: '#e11d48', c3: '#4c0519', stem: '#fecdd3', style: 'cracks', face: 'fierce' },
+      { id: 'gravity', name: 'Gravity', ru: 'Гравитация', rarity: 'Мифический', val: '10M', priceTenths: 500, c1: '#818cf8', c2: '#4338ca', c3: '#1e1b4b', stem: '#c7d2fe', style: 'swirl', face: 'fierce' },
+      { id: 'mammoth', name: 'Mammoth', ru: 'Мамонт', rarity: 'Мифический', val: '10M', priceTenths: 500, c1: '#d97706', c2: '#92400e', c3: '#451a03', stem: '#fde68a', style: 'horns', face: 'fierce' },
+      { id: 'shadow', name: 'Shadow', ru: 'Тень', rarity: 'Мифический', val: '7M', priceTenths: 350, c1: '#4b5563', c2: '#1f2937', c3: '#030712', stem: '#a855f7', style: 'flame', face: 'fierce' },
+      { id: 'blizzard', name: 'Blizzard', ru: 'Метель', rarity: 'Легендарный', val: '6M', priceTenths: 300, c1: '#e0f2fe', c2: '#7dd3fc', c3: '#0369a1', stem: '#ffffff', style: 'cracks', face: 'cute' },
+      { id: 'phoenix', name: 'Phoenix', ru: 'Феникс', rarity: 'Легендарный', val: '3M', priceTenths: 150, c1: '#38bdf8', c2: '#facc15', c3: '#0369a1', stem: '#7dd3fc', style: 'wings', face: 'fierce' },
+      { id: 'sound', name: 'Sound', ru: 'Звук', rarity: 'Легендарный', val: '3M', priceTenths: 150, c1: '#fb7185', c2: '#f59e0b', c3: '#881337', stem: '#fde047', style: 'swirl', face: 'cute' },
+      { id: 'creation', name: 'Creation (Barrier)', ru: 'Барьер', rarity: 'Легендарный', val: '2.5M', priceTenths: 125, c1: '#86efac', c2: '#16a34a', c3: '#14532d', stem: '#bbf7d0', style: 'cracks', face: 'cute' },
+      { id: 'love', name: 'Love', ru: 'Любовь', rarity: 'Легендарный', val: '1.5M', priceTenths: 75, c1: '#f472b6', c2: '#ec4899', c3: '#831843', stem: '#fbcfe8', style: 'heart', face: 'cute' },
+      { id: 'spider', name: 'Spider', ru: 'Паук', rarity: 'Легендарный', val: '1.5M', priceTenths: 75, c1: '#f9a8d4', c2: '#db2777', c3: '#500724', stem: '#fbcfe8', style: 'cracks', face: 'fierce' },
+      { id: 'quake', name: 'Quake', ru: 'Дрожь', rarity: 'Легендарный', val: '1.2M', priceTenths: 60, c1: '#60a5fa', c2: '#2563eb', c3: '#1e3a8a', stem: '#93c5fd', style: 'cracks', face: 'fierce' },
+      { id: 'magma', name: 'Magma', ru: 'Магма', rarity: 'Редкий', val: '1.15M', priceTenths: 60, c1: '#fb923c', c2: '#dc2626', c3: '#450a0a', stem: '#facc15', style: 'flame', face: 'fierce' },
+      { id: 'light', name: 'Light', ru: 'Свет', rarity: 'Редкий', val: '800K', priceTenths: 40, c1: '#fef9c3', c2: '#eab308', c3: '#854d0e', stem: '#ffffff', style: 'bolt', face: 'cute' },
+      { id: 'ghost', name: 'Ghost', ru: 'Призрак', rarity: 'Редкий', val: '800K', priceTenths: 40, c1: '#a5f3fc', c2: '#0891b2', c3: '#164e63', stem: '#cffafe', style: 'flame', face: 'cute' },
+      { id: 'rubber', name: 'Rubber', ru: 'Резина', rarity: 'Редкий', val: '700K', priceTenths: 35, c1: '#f9a8d4', c2: '#a855f7', c3: '#581c87', stem: '#e9d5ff', style: 'swirl', face: 'cute' },
+      { id: 'ice', name: 'Ice', ru: 'Лёд', rarity: 'Необычный', val: '550K', priceTenths: 30, c1: '#bae6fd', c2: '#0ea5e9', c3: '#0c4a6e', stem: '#e0f2fe', style: 'cracks', face: 'cute' },
+      { id: 'dark', name: 'Dark', ru: 'Тьма', rarity: 'Необычный', val: '500K', priceTenths: 25, c1: '#6b21a8', c2: '#1e1b4b', c3: '#09090b', stem: '#c084fc', style: 'flame', face: 'fierce' },
+      { id: 'diamond', name: 'Diamond', ru: 'Алмаз', rarity: 'Необычный', val: '500K', priceTenths: 25, c1: '#a5f3fc', c2: '#38bdf8', c3: '#0284c7', stem: '#ffffff', style: 'cracks', face: 'cute' },
+      { id: 'sand', name: 'Sand', ru: 'Песок', rarity: 'Необычный', val: '420K', priceTenths: 20, c1: '#fde68a', c2: '#d97706', c3: '#78350f', stem: '#fef3c7', style: 'spots', face: 'cute' },
+      { id: 'eagle', name: 'Eagle (Falcon)', ru: 'Орёл', rarity: 'Необычный', val: '400K', priceTenths: 20, c1: '#fdba74', c2: '#b45309', c3: '#451a03', stem: '#fed7aa', style: 'wings', face: 'fierce' },
+      { id: 'flame', name: 'Flame', ru: 'Пламя', rarity: 'Необычный', val: '250K', priceTenths: 15, c1: '#fde047', c2: '#f97316', c3: '#9a3412', stem: '#fef08a', style: 'flame', face: 'fierce' },
+      { id: 'blade', name: 'Blade', ru: 'Клинок', rarity: 'Обычный', val: '180K', priceTenths: 15, c1: '#c084fc', c2: '#7e22ce', c3: '#3b0764', stem: '#4ade80', style: 'cracks', face: 'cute' },
+      { id: 'spike', name: 'Spike', ru: 'Шип', rarity: 'Обычный', val: '180K', priceTenths: 15, c1: '#94a3b8', c2: '#475569', c3: '#0f172a', stem: '#cbd5e1', style: 'horns', face: 'fierce' },
+      { id: 'smoke', name: 'Smoke', ru: 'Дым', rarity: 'Обычный', val: '100K', priceTenths: 10, c1: '#cbd5e1', c2: '#64748b', c3: '#1e293b', stem: '#e2e8f0', style: 'swirl', face: 'cute' },
+      { id: 'bomb', name: 'Bomb', ru: 'Бомба', rarity: 'Обычный', val: '80K', priceTenths: 10, c1: '#52525b', c2: '#27272a', c3: '#09090b', stem: '#fb923c', style: 'flame', face: 'cute' },
+      { id: 'spring', name: 'Spring', ru: 'Пружина', rarity: 'Обычный', val: '60K', priceTenths: 10, c1: '#9ca3af', c2: '#4b5563', c3: '#1f2937', stem: '#4ade80', style: 'swirl', face: 'cute' },
+      { id: 'spin', name: 'Spin', ru: 'Вращение', rarity: 'Обычный', val: '7.5K', priceTenths: 10, c1: '#60a5fa', c2: '#2563eb', c3: '#1e3a8a', stem: '#4ade80', style: 'swirl', face: 'cute' },
+      { id: 'rocket', name: 'Rocket', ru: 'Ракета', rarity: 'Обычный', val: '5K', priceTenths: 10, c1: '#9ca3af', c2: '#6b7280', c3: '#374151', stem: '#4ade80', style: 'wings', face: 'cute' }
     ];
 
     const RARITY_STYLES = {
@@ -1716,68 +1776,92 @@
       { id: 'mixed',    title: '🎁 СМЕШАННЫЕ КЕЙСЫ',       pillCls: 'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-[0_0_24px_rgba(236,72,153,0.45)]' },
       { id: 'allin',    title: '⚡ ALL-IN КЕЙСЫ',          pillCls: 'bg-gradient-to-r from-orange-500 to-rose-600 text-white shadow-[0_0_24px_rgba(249,115,22,0.45)]' },
       { id: 'themed',   title: '✨ ТЕМАТИЧЕСКИЕ КЕЙСЫ',    pillCls: 'bg-gradient-to-r from-purple-500 to-indigo-500 text-white shadow-[0_0_24px_rgba(168,85,247,0.45)]' },
-      { id: 'rarity',   title: '⭐ КЕЙСЫ ПО РАРИТЕТНОСТИ', pillCls: 'bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 shadow-[0_0_24px_rgba(250,204,21,0.45)]' }
+      { id: 'rarity',   title: '⭐ КЕЙСЫ ПО РАРИТЕТНОСТИ', pillCls: 'bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-950 shadow-[0_0_24px_rgba(250,204,21,0.45)]' },
+      { id: 'extreme',  title: '💀 ЭКСТРИМ-КЕЙСЫ',         pillCls: 'bg-gradient-to-r from-rose-600 via-red-600 to-amber-500 text-white shadow-[0_0_24px_rgba(244,63,94,0.5)]' }
     ];
 
     const ALL_PERM_IDS = FRUITS.map(f => 'perm_' + f.id);
+    // 22 РЕАЛЬНЫХ официальных скина Blox Fruits по английскому тир-листу (1M = 1 BFF, 1B = 1000 BFF)
     const SKIN_DEFS = [
-      { id: 'skin_flame', baseId: 'flame', isSkin: true, name: 'Solar Flame', ru: 'Солнечное Пламя', mult: 1.7, skinFilter: 'hue-rotate(25deg) saturate(1.7) brightness(1.15)' },
-      { id: 'skin_ice', baseId: 'ice', isSkin: true, name: 'Gold Ice', ru: 'Золотой Лёд', mult: 1.8, skinFilter: 'hue-rotate(175deg) saturate(1.8) brightness(1.12)' },
-      { id: 'skin_light', baseId: 'light', isSkin: true, name: 'Shadow Light', ru: 'Теневой Свет', mult: 1.8, skinFilter: 'hue-rotate(245deg) saturate(1.6) contrast(1.15)' },
-      { id: 'skin_buddha', baseId: 'buddha', isSkin: true, name: 'Emerald Buddha', ru: 'Изумрудный Будда', mult: 1.7, skinFilter: 'hue-rotate(85deg) saturate(1.75) brightness(1.08)' },
-      { id: 'skin_portal', baseId: 'portal', isSkin: true, name: 'Neon Portal', ru: 'Неоновый Портал', mult: 1.7, skinFilter: 'hue-rotate(95deg) saturate(1.9) brightness(1.1)' },
-      { id: 'skin_spirit', baseId: 'spirit', isSkin: true, name: 'Void Spirit', ru: 'Дух Пустоты', mult: 1.7, skinFilter: 'hue-rotate(155deg) saturate(1.8) contrast(1.12)' },
-      { id: 'skin_dough', baseId: 'dough', isSkin: true, name: 'Galaxy Dough', ru: 'Галактическое Тесто', mult: 1.8, skinFilter: 'hue-rotate(215deg) saturate(1.9) brightness(1.08)' },
-      { id: 'skin_yeti', baseId: 'yeti', isSkin: true, name: 'Frostbite Yeti', ru: 'Кристальный Йети', mult: 1.7, skinFilter: 'hue-rotate(60deg) saturate(1.75) brightness(1.12)' },
-      { id: 'skin_tiger', baseId: 'tiger', isSkin: true, name: 'Inferno Tiger', ru: 'Инферно Тигр', mult: 1.8, skinFilter: 'hue-rotate(-30deg) saturate(2.0) contrast(1.15)' },
-      { id: 'skin_magnet', baseId: 'magnet', isSkin: true, name: 'Cyber Magnet', ru: 'Кибер Магнит', mult: 1.8, skinFilter: 'hue-rotate(135deg) saturate(1.9) brightness(1.1)' },
-      { id: 'skin_kitsune', baseId: 'kitsune', isSkin: true, name: 'Sakura Kitsune', ru: 'Сакура Кицуне', mult: 1.9, skinFilter: 'hue-rotate(115deg) saturate(1.85) brightness(1.12)' },
-      { id: 'skin_dragon_west', baseId: 'dragon_west', isSkin: true, name: 'Eclipse Dragon', ru: 'Дракон Затмения', mult: 2.0, skinFilter: 'hue-rotate(235deg) saturate(1.9) contrast(1.15)' }
+      { id: 'skin_lime_blade',       baseId: 'blade',       isSkin: true, val: '10M',   name: 'Lime Blade',       ru: 'Лаймовый Клинок',     priceTenths: 500,    skinFilter: 'hue-rotate(75deg) saturate(1.25)' },
+      { id: 'skin_topaz_diamond',    baseId: 'diamond',     isSkin: true, val: '10M',   name: 'Topaz Diamond',    ru: 'Топаз Алмаз',         priceTenths: 500,    skinFilter: 'hue-rotate(-145deg) saturate(1.2)' },
+      { id: 'skin_celeb_bomb',       baseId: 'bomb',        isSkin: true, val: '10M',   name: 'Celebration Bomb', ru: 'Праздничная Бомба',   priceTenths: 500,    skinFilter: 'hue-rotate(140deg) saturate(1.2)' },
+      { id: 'skin_glacier_eagle',    baseId: 'eagle',       isSkin: true, val: '20M',   name: 'Glacier Eagle',    ru: 'Ледниковый Орёл',     priceTenths: 1000,    skinFilter: 'hue-rotate(175deg) saturate(1.2)' },
+      { id: 'skin_scarlet_ghost',    baseId: 'ghost',       isSkin: true, val: '20M',   name: 'Scarlet Ghost',    ru: 'Алый Призрак',        priceTenths: 1000,    skinFilter: 'hue-rotate(155deg) saturate(1.2)' },
+      { id: 'skin_torment_pain',     baseId: 'pain',        isSkin: true, val: '110M',  name: 'Torment Pain',     ru: 'Боль Мучений',        priceTenths: 5500,   skinFilter: 'hue-rotate(220deg) saturate(1.2)' },
+      { id: 'skin_yellow_lightning', baseId: 'lightning',   isSkin: true, val: '150M',  name: 'Yellow Lightning', ru: 'Жёлтая Молния',       priceTenths: 7500,   skinFilter: 'hue-rotate(-140deg) saturate(1.25)' },
+      { id: 'skin_emerald_diamond',  baseId: 'diamond',     isSkin: true, val: '180M',  name: 'Emerald Diamond',  ru: 'Изумрудный Алмаз',    priceTenths: 9000,   skinFilter: 'hue-rotate(-55deg) saturate(1.25)' },
+      { id: 'skin_green_lightning',  baseId: 'lightning',   isSkin: true, val: '270M',  name: 'Green Lightning',  ru: 'Зелёная Молния',      priceTenths: 13500,   skinFilter: 'hue-rotate(-75deg) saturate(1.25)' },
+      { id: 'skin_matrix_eagle',     baseId: 'eagle',       isSkin: true, val: '390M',  name: 'Matrix Eagle',     ru: 'Матричный Орёл',      priceTenths: 19500,   skinFilter: 'hue-rotate(85deg) saturate(1.25)' },
+      { id: 'skin_starlight_grav',   baseId: 'gravity',     isSkin: true, val: '420M',  name: 'Starlight Gravity',ru: 'Звёздная Гравитация', priceTenths: 21000,   skinFilter: 'hue-rotate(-40deg) saturate(1.2) brightness(1.06)' },
+      { id: 'skin_azura_bomb',       baseId: 'bomb',        isSkin: true, val: '570M',  name: 'Azura Bomb',       ru: 'Лазурная Бомба',      priceTenths: 28500,   skinFilter: 'hue-rotate(190deg) saturate(1.25)' },
+      { id: 'skin_sadness_pain',     baseId: 'pain',        isSkin: true, val: '570M',  name: 'Sadness Pain',     ru: 'Боль Печали',         priceTenths: 28500,   skinFilter: 'hue-rotate(175deg) saturate(1.2)' },
+      { id: 'skin_celestial_pain',   baseId: 'pain',        isSkin: true, val: '710M',  name: 'Celestial Pain',   ru: 'Небесная Боль',       priceTenths: 35500,   skinFilter: 'hue-rotate(45deg) saturate(1.2) brightness(1.06)' },
+      { id: 'skin_runic_yeti',       baseId: 'yeti',        isSkin: true, val: '1.74B', name: 'Runic Fiend Yeti', ru: 'Рунический Йети',     priceTenths: 87000,  skinFilter: 'hue-rotate(65deg) saturate(1.2)' },
+      { id: 'skin_arcsteel_magnet',  baseId: 'magnet',      isSkin: true, val: '2.73B', name: 'Arcsteel Magnet',  ru: 'Аркстил Магнит',      priceTenths: 136500,  skinFilter: 'hue-rotate(-15deg) saturate(1.2) brightness(1.05)' },
+      { id: 'skin_divine_portal',    baseId: 'portal',      isSkin: true, val: '2.82B', name: 'Divine Portal',    ru: 'Божественный Портал', priceTenths: 141000,  skinFilter: 'hue-rotate(-145deg) saturate(1.25) brightness(1.06)' },
+      { id: 'skin_purple_lightning', baseId: 'lightning',   isSkin: true, val: '5.01B', name: 'Purple Lightning', ru: 'Фиолетовая Молния',   priceTenths: 250500,  skinFilter: 'hue-rotate(70deg) saturate(1.25)' },
+      { id: 'skin_ember_dragon',     baseId: 'dragon_east', isSkin: true, val: '6.5B',  name: 'Ember Dragon',     ru: 'Угольный Дракон',     priceTenths: 325000,  skinFilter: 'hue-rotate(-25deg) saturate(1.2)' },
+      { id: 'skin_crimson_kitsune',  baseId: 'kitsune',     isSkin: true, val: '7.12B', name: 'Crimson Kitsune',  ru: 'Багровая Кицуне',     priceTenths: 356000,  skinFilter: 'hue-rotate(135deg) saturate(1.2)' },
+      { id: 'skin_galaxy_kitsune',   baseId: 'kitsune',     isSkin: true, val: '10.1B', name: 'Galaxy Kitsune',   ru: 'Галактика Кицуне',    priceTenths: 505000, skinFilter: 'hue-rotate(55deg) saturate(1.25) brightness(1.05)' },
+      { id: 'skin_dragon_west',      baseId: 'dragon_west', isSkin: true, val: '56.5B', name: 'Eclipse Dragon',   ru: 'Дракон Затмения',     priceTenths: 2825000, skinFilter: 'hue-rotate(225deg) saturate(1.2)' }
     ];
     const ALL_SKIN_IDS = SKIN_DEFS.map(s => s.id);
 
     const CASES = [
       // 1) ЛИНЕЙНЫЕ КЕЙСЫ (от стартовых до топа)
-      { id: 'c1',  cat: 'linear', name: 'Старт Моря',         chest: 'tropical', priceTenths: 45,    heroFruit: 'blade',      pool: ['rocket', 'spin', 'spring', 'bomb', 'smoke', 'blade'] },
-      { id: 'c2',  cat: 'linear', name: 'Пиратский',          chest: 'tropical', priceTenths: 75,   heroFruit: 'flame',      pool: ['smoke', 'spike', 'blade', 'flame', 'eagle', 'sand', 'ice'] },
-      { id: 'c4',  cat: 'linear', name: 'Вулканический',      chest: 'hell',     priceTenths: 215,   heroFruit: 'magma',      pool: ['ghost', 'light', 'magma', 'quake', 'spider', 'love', 'creation', 'sound'] },
-      { id: 'c6',  cat: 'linear', name: 'Морской шторм',      chest: 'ocean',    priceTenths: 370,   heroFruit: 'phoenix',    pool: ['love', 'creation', 'sound', 'phoenix', 'blizzard', 'shadow', 'portal'] },
-      { id: 'c8',  cat: 'linear', name: 'Храм Будды',         chest: 'mythic',   priceTenths: 735,   heroFruit: 'buddha',     pool: ['blizzard', 'shadow', 'mammoth', 'gravity', 'pain', 'spirit', 'portal', 'buddha', 'lightning'] },
-      { id: 'c12', cat: 'linear', isMagnet: true, name: 'Кибер Магнит',       chest: 'magnet',    priceTenths: 2435,  heroFruit: 'magnet',     pool: ['lightning', 'trex', 'dough', 'gas', 'yeti', 'hellfire', 'tiger', 'control', 'venom', 'magnet'] },
+      { id: 'c1',  cat: 'linear', name: 'Старт Моря',         chest: 'tropical', priceTenths: 15,    heroFruit: 'blade',      pool: ['rocket', 'spin', 'spring', 'bomb', 'smoke', 'blade'] },
+      { id: 'c2',  cat: 'linear', name: 'Пиратский',          chest: 'tropical', priceTenths: 20,   heroFruit: 'flame',      pool: ['smoke', 'spike', 'blade', 'flame', 'eagle', 'sand', 'ice'] },
+      { id: 'c4',  cat: 'linear', name: 'Вулканический',      chest: 'hell',     priceTenths: 75,   heroFruit: 'magma',      pool: ['ghost', 'light', 'magma', 'quake', 'spider', 'love', 'creation', 'sound'] },
+      { id: 'c6',  cat: 'linear', name: 'Морской шторм',      chest: 'ocean',    priceTenths: 180,   heroFruit: 'phoenix',    pool: ['love', 'creation', 'sound', 'phoenix', 'blizzard', 'shadow', 'portal'] },
+      { id: 'c8',  cat: 'linear', name: 'Храм Будды',         chest: 'mythic',   priceTenths: 610,   heroFruit: 'buddha',     pool: ['blizzard', 'shadow', 'mammoth', 'gravity', 'pain', 'spirit', 'portal', 'buddha', 'lightning'] },
+      { id: 'c12', cat: 'linear', isMagnet: true, name: 'Кибер Магнит',       chest: 'magnet',    priceTenths: 2790,  heroFruit: 'magnet',     pool: ['lightning', 'trex', 'dough', 'gas', 'yeti', 'hellfire', 'tiger', 'control', 'venom', 'magnet'] },
 
       // 2) СМЕШАННЫЕ КЕЙСЫ (PERM FRUIT BOX со всеми 44 пермами + 50/50 + миксы)
-      { id: 'cperm', cat: 'mixed', isPermBox: true, name: 'PERM FRUIT BOX', chest: 'perm', priceTenths: 315, heroFruit: 'perm_dragon_west', badge: '🌟 ВСЕ 44 ПЕРМА', pool: ALL_PERM_IDS },
-      { id: 'skin1', cat: 'mixed', isSkinBox: true, name: 'КЕЙС СО СКИНАМИ', chest: 'mythic', priceTenths: 305, heroFruit: 'skin_dragon_west', badge: '🎨 12 СКИНОВ', pool: ALL_SKIN_IDS },
-      { id: 'c5050', cat: 'mixed', is5050: true,    name: 'Всё или ничего', chest: 'hell', priceTenths: 5415, heroFruit: 'magnet',           badge: '⚖️ 50/50',       pool: ['rocket', 'magnet'] },
-      { id: 'c5',    cat: 'mixed', name: 'Камбек кейс',        chest: 'tropical', priceTenths: 60,   heroFruit: 'quake',      pool: ['rocket', 'spin', 'flame', 'ice', 'light', 'magma', 'quake', 'portal'] },
-      { id: 'c10',   cat: 'mixed', name: 'Мистика',            chest: 'cyber',    priceTenths: 710,  heroFruit: 'dough',      pool: ['phoenix', 'blizzard', 'shadow', 'portal', 'buddha', 'trex', 'dough', 'gas', 'yeti'] },
+      { id: 'cperm', cat: 'mixed', isPermBox: true, name: 'PERM FRUIT BOX', chest: 'perm', priceTenths: 12725, heroFruit: 'perm_dragon_west', badge: '🌟 ВСЕ 44 ПЕРМА', pool: ALL_PERM_IDS },
+      { id: 'skin1', cat: 'mixed', isSkinBox: true, name: 'КЕЙС СО СКИНАМИ', chest: 'mythic', priceTenths: 1120, heroFruit: 'skin_dragon_west', badge: '🎨 22 СКИНА', pool: ALL_SKIN_IDS },
+      { id: 'c5050',   cat: 'mixed', is5050: true, name: '50/50 MAGNET',      chest: 'hell',   priceTenths: 9420,  heroFruit: 'magnet',           badge: '⚖️ 50/50', pool: ['rocket', 'magnet'] },
+      { id: 'c5050_2', cat: 'mixed', is5050: true, name: '50/50 YETI',        chest: 'winter', priceTenths: 2065,  heroFruit: 'yeti',             badge: '⚖️ 50/50', pool: ['rocket', 'yeti'] },
+      { id: 'c5050_3', cat: 'mixed', is5050: true, name: '50/50 KITSUNE',     chest: 'mythic', priceTenths: 14125,  heroFruit: 'kitsune',          badge: '⚖️ 50/50', pool: ['rocket', 'kitsune'] },
+      { id: 'c5050_4', cat: 'mixed', is5050: true, name: '50/50 DRAGON WEST', chest: 'hell',   priceTenths: 84715, heroFruit: 'dragon_west',      badge: '⚖️ 50/50', pool: ['rocket', 'dragon_west'] },
+      { id: 'c5050_5', cat: 'mixed', is5050: true, name: '50/50 DOUGH',       chest: 'cyber',  priceTenths: 890,   heroFruit: 'dough',            badge: '⚖️ 50/50', pool: ['rocket', 'dough'] },
+      { id: 'c5',    cat: 'mixed', name: 'Камбек кейс',        chest: 'tropical', priceTenths: 20,   heroFruit: 'quake',      pool: ['rocket', 'spin', 'flame', 'ice', 'light', 'magma', 'quake', 'portal'] },
+      { id: 'c10',   cat: 'mixed', name: 'Мистика',            chest: 'cyber',    priceTenths: 435,  heroFruit: 'dough',      pool: ['phoenix', 'blizzard', 'shadow', 'portal', 'buddha', 'trex', 'dough', 'gas', 'yeti'] },
 
       // 3) ALL-IN КЕЙСЫ (4 предмета — огромный риск и джекпот!)
-      { id: 'ai1', cat: 'allin', name: 'ALL-IN YETI',     chest: 'winter', priceTenths: 40,  heroFruit: 'yeti',        badge: '🔥 ALL-IN', pool: ['rocket', 'spin', 'ice', 'yeti'] },
-      { id: 'ai2', cat: 'allin', name: 'ALL-IN MAGNET',   chest: 'cyber',  priceTenths: 45,  heroFruit: 'magnet',      badge: '🔥 ALL-IN', pool: ['rocket', 'bomb', 'flame', 'magnet'] },
-      { id: 'ai3', cat: 'allin', name: 'ALL-IN KITSUNE',  chest: 'mythic', priceTenths: 40,  heroFruit: 'kitsune',     badge: '🔥 ALL-IN', pool: ['rocket', 'spin', 'blade', 'kitsune'] },
-      { id: 'ai4', cat: 'allin', name: 'ALL-IN DRAGON',   chest: 'hell',   priceTenths: 40, heroFruit: 'dragon_west', badge: '🔥 ALL-IN', pool: ['rocket', 'spring', 'smoke', 'dragon_west'] },
+      { id: 'ai1', cat: 'allin', name: 'ALL-IN YETI',     chest: 'winter', priceTenths: 15,  heroFruit: 'yeti',        badge: '🔥 ALL-IN', pool: ['rocket', 'spin', 'ice', 'yeti'] },
+      { id: 'ai2', cat: 'allin', name: 'ALL-IN MAGNET',   chest: 'cyber',  priceTenths: 15,  heroFruit: 'magnet',      badge: '🔥 ALL-IN', pool: ['rocket', 'bomb', 'flame', 'magnet'] },
+      { id: 'ai3', cat: 'allin', name: 'ALL-IN KITSUNE',  chest: 'mythic', priceTenths: 15,  heroFruit: 'kitsune',     badge: '🔥 ALL-IN', pool: ['rocket', 'spin', 'blade', 'kitsune'] },
+      { id: 'ai4', cat: 'allin', name: 'ALL-IN DRAGON',   chest: 'hell',   priceTenths: 15, heroFruit: 'dragon_west', badge: '🔥 ALL-IN', pool: ['rocket', 'spring', 'smoke', 'dragon_west'] },
 
       // 4) ТЕМАТИЧЕСКИЕ КЕЙСЫ (Зимние, Океан, Ад, Тропики, Кибер)
-      { id: 'w1',  cat: 'themed', name: 'Снежный кейс',       chest: 'winter',   priceTenths: 55,   heroFruit: 'ice',        badge: '❄️ ЗИМА', pool: ['rocket', 'spin', 'diamond', 'ice', 'ghost', 'blizzard'] },
-      { id: 'w2',  cat: 'themed', name: 'Ледяной подарок',    chest: 'winter',   priceTenths: 185,   heroFruit: 'blizzard',   badge: '❄️ ЗИМА', pool: ['ice', 'diamond', 'ghost', 'blizzard', 'portal', 'buddha', 'yeti'] },
-      { id: 'w3',  cat: 'themed', name: 'Снежная буря',       chest: 'winter',   priceTenths: 895,  heroFruit: 'yeti',       badge: '❄️ ЗИМА', pool: ['blizzard', 'shadow', 'buddha', 'portal', 'dough', 'gas', 'yeti', 'hellfire'] },
-      { id: 'w4',  cat: 'themed', name: 'Зимняя Кицуне',      chest: 'winter',   priceTenths: 1300,  heroFruit: 'kitsune',    badge: '❄️ ЗИМА', pool: ['blizzard', 'dough', 'yeti', 'hellfire', 'control', 'venom', 'kitsune', 'dragon_east'] },
-      { id: 'c3',  cat: 'themed', name: 'Океанический кейс',  chest: 'ocean',    priceTenths: 135,   heroFruit: 'diamond',    pool: ['sand', 'diamond', 'dark', 'ice', 'rubber', 'ghost', 'light', 'magma'] },
-      { id: 'c14', cat: 'themed', name: 'Адский кейс',        chest: 'hell',     priceTenths: 3270,  heroFruit: 'hellfire',   pool: ['dough', 'gas', 'yeti', 'hellfire', 'tiger', 'control', 'venom', 'dragon_east'] },
+      { id: 'w1',  cat: 'themed', name: 'Снежный кейс',       chest: 'winter',   priceTenths: 20,   heroFruit: 'ice',        badge: '❄️ ЗИМА', pool: ['rocket', 'spin', 'diamond', 'ice', 'ghost', 'blizzard'] },
+      { id: 'w2',  cat: 'themed', name: 'Ледяной подарок',    chest: 'winter',   priceTenths: 50,   heroFruit: 'blizzard',   badge: '❄️ ЗИМА', pool: ['ice', 'diamond', 'ghost', 'blizzard', 'portal', 'buddha', 'yeti'] },
+      { id: 'w3',  cat: 'themed', name: 'Снежная буря',       chest: 'winter',   priceTenths: 680,  heroFruit: 'yeti',       badge: '❄️ ЗИМА', pool: ['blizzard', 'shadow', 'buddha', 'portal', 'dough', 'gas', 'yeti', 'hellfire'] },
+      { id: 'w4',  cat: 'themed', name: 'Зимняя Кицуне',      chest: 'winter',   priceTenths: 880,  heroFruit: 'kitsune',    badge: '❄️ ЗИМА', pool: ['blizzard', 'dough', 'yeti', 'hellfire', 'control', 'venom', 'kitsune', 'dragon_east'] },
+      { id: 'c3',  cat: 'themed', name: 'Океанический кейс',  chest: 'ocean',    priceTenths: 40,   heroFruit: 'diamond',    pool: ['sand', 'diamond', 'dark', 'ice', 'rubber', 'ghost', 'light', 'magma'] },
+      { id: 'c14', cat: 'themed', name: 'Адский кейс',        chest: 'hell',     priceTenths: 4790,  heroFruit: 'hellfire',   pool: ['dough', 'gas', 'yeti', 'hellfire', 'tiger', 'control', 'venom', 'dragon_east'] },
 
       // 5) КЕЙСЫ ПО РАРИТЕТНОСТИ (Голубой -> Синий -> Фиолетовый -> Розовый -> Красный)
-      { id: 'r1',  cat: 'rarity', name: 'Голубой кейс',       chest: 'ocean',    priceTenths: 50,    heroFruit: 'ice',        pool: ['rocket', 'spin', 'blade', 'spring', 'bomb', 'smoke', 'spike', 'flame', 'ice', 'sand'] },
-      { id: 'r2',  cat: 'rarity', name: 'Синий кейс',         chest: 'ocean',    priceTenths: 150,   heroFruit: 'light',      pool: ['dark', 'diamond', 'eagle', 'rubber', 'ghost', 'light', 'magma', 'quake', 'spider', 'love'] },
-      { id: 'r3',  cat: 'rarity', name: 'Фиолетовый кейс',    chest: 'cyber',    priceTenths: 495,   heroFruit: 'portal',     pool: ['creation', 'sound', 'phoenix', 'blizzard', 'shadow', 'mammoth', 'gravity', 'pain', 'portal', 'buddha'] },
-      { id: 'r4',  cat: 'rarity', name: 'Розовый кейс',       chest: 'mythic',   priceTenths: 1800,  heroFruit: 'yeti',       pool: ['spirit', 'lightning', 'trex', 'dough', 'gas', 'yeti', 'hellfire', 'tiger', 'control', 'venom'] },
-      { id: 'r5',  cat: 'rarity', name: 'Красный кейс',       chest: 'hell',     priceTenths: 9830, heroFruit: 'dragon_west',pool: ['venom', 'magnet', 'kitsune', 'dragon_east', 'dragon_west'] },
+      { id: 'r1',  cat: 'rarity', name: 'Голубой кейс',       chest: 'ocean',    priceTenths: 15,    heroFruit: 'ice',        pool: ['rocket', 'spin', 'blade', 'spring', 'bomb', 'smoke', 'spike', 'flame', 'ice', 'sand'] },
+      { id: 'r2',  cat: 'rarity', name: 'Синий кейс',         chest: 'ocean',    priceTenths: 45,   heroFruit: 'light',      pool: ['dark', 'diamond', 'eagle', 'rubber', 'ghost', 'light', 'magma', 'quake', 'spider', 'love'] },
+      { id: 'r3',  cat: 'rarity', name: 'Фиолетовый кейс',    chest: 'cyber',    priceTenths: 295,   heroFruit: 'portal',     pool: ['creation', 'sound', 'phoenix', 'blizzard', 'shadow', 'mammoth', 'gravity', 'pain', 'portal', 'buddha'] },
+      { id: 'r4',  cat: 'rarity', name: 'Розовый кейс',       chest: 'mythic',   priceTenths: 1870,  heroFruit: 'yeti',       pool: ['spirit', 'lightning', 'trex', 'dough', 'gas', 'yeti', 'hellfire', 'tiger', 'control', 'venom'] },
+      { id: 'r5',  cat: 'rarity', name: 'Красный кейс',       chest: 'hell',     priceTenths: 18025, heroFruit: 'dragon_west',pool: ['venom', 'magnet', 'kitsune', 'dragon_east', 'dragon_west'] },
+
+      // 6) ЭКСТРИМ-КЕЙСЫ (высокий риск, редкий джекпот)
+      { id: 'sk1', cat: 'extreme', isSink: true, name: 'Чёрная дыра',       chest: 'hell',     priceTenths: 130,  heroFruit: 'dragon_west', badge: '💀 РИСК', pool: ['quake', 'love', 'phoenix', 'shadow', 'gravity', 'buddha', 'kitsune', 'dragon_west'] },
+      { id: 'sk2', cat: 'extreme', isSink: true, name: 'Бермудский риф',    chest: 'ocean',    priceTenths: 280,  heroFruit: 'yeti',        badge: '💀 РИСК', pool: ['creation', 'phoenix', 'blizzard', 'shadow', 'portal', 'dough', 'gas', 'yeti'] },
+      { id: 'sk3', cat: 'extreme', isSink: true, name: 'Пиратская ловушка', chest: 'tropical', priceTenths: 680,  heroFruit: 'tiger',       badge: '💀 РИСК', pool: ['blizzard', 'shadow', 'pain', 'buddha', 'lightning', 'trex', 'gas', 'tiger'] },
+      { id: 'sk4', cat: 'extreme', isSink: true, name: 'Проклятый сундук',  chest: 'mythic',   priceTenths: 975, heroFruit: 'dragon_east', badge: '💀 РИСК', pool: ['pain', 'gravity', 'buddha', 'portal', 'trex', 'dough', 'venom', 'dragon_east'] },
+      { id: 'sk5', cat: 'extreme', isSink: true, name: 'Бездна Левиафана',  chest: 'cyber',    priceTenths: 2520, heroFruit: 'magnet',      badge: '💀 РИСК', pool: ['lightning', 'trex', 'dough', 'gas', 'yeti', 'control', 'venom', 'magnet'] },
+      { id: 'sk6', cat: 'extreme', isSink: true, name: 'Вулкан Адмирала',   chest: 'hell',     priceTenths: 4895, heroFruit: 'dragon_west', badge: '💀 РИСК', pool: ['dough', 'gas', 'yeti', 'hellfire', 'tiger', 'venom', 'kitsune', 'dragon_west'] },
 
       // 6) МАГНИТНЫЕ КЕЙСЫ (Новые электромагнитные кейсы с Magnet и Perm Magnet)
-      { id: 'm1', cat: 'magnet', isMagnet: true, name: 'Магнитный Импульс', chest: 'magnet', priceTenths: 70, heroFruit: 'magnet', badge: '🧲 МАГНИТ', pool: ['rocket', 'flame', 'ice', 'light', 'magma', 'quake', 'gravity', 'control', 'magnet'] },
-      { id: 'm2', cat: 'magnet', isMagnet: true, name: 'Магнитный Шторм', chest: 'magnet', priceTenths: 475, heroFruit: 'magnet', badge: '⚡ ПОЛЮС', pool: ['quake', 'sound', 'blizzard', 'portal', 'buddha', 'gravity', 'lightning', 'dough', 'control', 'magnet'] },
-      { id: 'm3', cat: 'magnet', isMagnet: true, name: 'Полярный Магнит', chest: 'magnet', priceTenths: 1450, heroFruit: 'magnet', badge: '🧲 ТОП', pool: ['gravity', 'spirit', 'lightning', 'trex', 'dough', 'gas', 'yeti', 'control', 'venom', 'magnet', 'kitsune'] },
-      { id: 'm4', cat: 'magnet', isMagnet: true, name: 'PERM МАГНИТ', chest: 'magnet', priceTenths: 210, heroFruit: 'perm_magnet', badge: '🌟 PERM МАГНИТ', pool: ['perm_rocket', 'perm_flame', 'perm_ice', 'perm_light', 'perm_magma', 'perm_gravity', 'perm_portal', 'perm_buddha', 'perm_control', 'perm_magnet'] },
+      { id: 'm1', cat: 'magnet', isMagnet: true, name: 'Магнитный Импульс', chest: 'magnet', priceTenths: 25, heroFruit: 'magnet', badge: '🧲 МАГНИТ', pool: ['rocket', 'flame', 'ice', 'light', 'magma', 'quake', 'gravity', 'control', 'magnet'] },
+      { id: 'm2', cat: 'magnet', isMagnet: true, name: 'Магнитный Шторм', chest: 'magnet', priceTenths: 170, heroFruit: 'magnet', badge: '⚡ ПОЛЮС', pool: ['quake', 'sound', 'blizzard', 'portal', 'buddha', 'gravity', 'lightning', 'dough', 'control', 'magnet'] },
+      { id: 'm3', cat: 'magnet', isMagnet: true, name: 'Полярный Магнит', chest: 'magnet', priceTenths: 1285, heroFruit: 'magnet', badge: '🧲 ТОП', pool: ['gravity', 'spirit', 'lightning', 'trex', 'dough', 'gas', 'yeti', 'control', 'venom', 'magnet', 'kitsune'] },
+      { id: 'm4', cat: 'magnet', isMagnet: true, name: 'PERM МАГНИТ', chest: 'magnet', priceTenths: 6440, heroFruit: 'perm_magnet', badge: '🌟 PERM МАГНИТ', pool: ['perm_rocket', 'perm_flame', 'perm_ice', 'perm_light', 'perm_magma', 'perm_gravity', 'perm_portal', 'perm_buddha', 'perm_control', 'perm_magnet'] },
     ];
 
     // Встроенные промокоды удалены — работают только промокоды, созданные игроками!
@@ -1861,12 +1945,12 @@
       const imgKey = (f.isPerm || f.isSkin) ? f.baseId : f.id;
       if (REAL_FRUIT_IMGS[imgKey]) {
         if (f.isSkin) {
-          return `<div class="relative w-full h-full flex items-center justify-center"><img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain rounded-xl drop-shadow-[0_0_14px_rgba(236,72,153,0.8)]" style="filter:${f.skinFilter || 'hue-rotate(120deg) saturate(1.8)'};" /><span class="absolute -bottom-0.5 right-0 px-1 py-[1px] rounded bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400 text-white text-[7px] font-black leading-none shadow">SKIN</span></div>`;
+          return `<div class="relative w-full h-full flex items-center justify-center p-0.5"><img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]" style="filter:${f.skinFilter || 'hue-rotate(90deg) saturate(1.2)'};" /><span class="absolute -bottom-0.5 right-0 px-1.5 py-[1px] rounded-md bg-gradient-to-r from-sky-400 via-purple-400 to-amber-300 text-slate-950 text-[7px] font-black leading-none shadow">SKIN</span></div>`;
         }
         if (f.isPerm) {
-          return `<div class="relative w-full h-full flex items-center justify-center"><img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain rounded-xl drop-shadow-[0_0_12px_rgba(74,222,128,0.75)]" /><span class="absolute -bottom-0.5 right-0 px-1 py-[1px] rounded bg-gradient-to-r from-emerald-400 to-amber-300 text-slate-950 text-[7px] font-black leading-none shadow">PERM</span></div>`;
+          return `<div class="relative w-full h-full flex items-center justify-center p-0.5"><img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.65)]" /><span class="absolute -bottom-0.5 right-0 px-1.5 py-[1px] rounded-md bg-gradient-to-r from-emerald-400 to-amber-300 text-slate-950 text-[7px] font-black leading-none shadow">PERM</span></div>`;
         }
-        return `<img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain rounded-xl drop-shadow-[0_6px_14px_rgba(0,0,0,0.55)]" />`;
+        return `<div class="relative w-full h-full flex items-center justify-center p-0.5"><img src="${REAL_FRUIT_IMGS[imgKey]}" alt="${f.name}" class="w-full h-full object-contain drop-shadow-[0_5px_12px_rgba(0,0,0,0.65)]" style="filter:contrast(1.04) saturate(1.06);" /></div>`;
       }
       let extra = '';
       if (f.style === 'ears') {
@@ -1941,6 +2025,8 @@
       userPromos: [],
       claimedQuests: [],
       recentBattles: [],
+      dailyStreak: 0,
+      lastDailyClaimAt: 0,
       lastFreeCaseAt: 0,
       robloxNick: '',
       soundOn: true,
@@ -2045,15 +2131,37 @@
       return Math.abs(v * 10 - Math.round(v * 10)) > 0.001 ? v.toFixed(2) : v.toFixed(1);
     }
     // Все 44 Перманентных фрукта (Пермы) в игре!
-    const PERM_FRUITS = FRUITS.map(f => ({
-      ...f,
-      id: 'perm_' + f.id,
-      baseId: f.id,
-      isPerm: true,
-      name: 'Perm ' + f.name,
-      ru: 'Перм ' + f.ru,
-      priceTenths: Math.round(f.priceTenths * 3.0)
-    }));
+    const PERM_VALUE_TENTHS = {
+      dragon_west: 350000, dragon_east: 325000, kitsune: 270000, control: 270000,
+      magnet: 235000, venom: 190000, tiger: 205000, yeti: 205000,
+      spirit: 176500, gas: 172500, shadow: 165000, dough: 160000,
+      trex: 150000, lightning: 140000, portal: 130000, buddha: 120000,
+      hellfire: 170000, mammoth: 140000, gravity: 135000, pain: 125000,
+      blizzard: 110000, phoenix: 95000, sound: 90000, creation: 80000,
+      love: 70000, spider: 65000, quake: 60000, magma: 55000,
+      light: 47500, ghost: 42500, rubber: 37500, ice: 32500,
+      dark: 30000, diamond: 27500, sand: 25000, eagle: 22500,
+      flame: 20000, blade: 12500, spike: 10000, smoke: 7500,
+      bomb: 6000, spring: 5000, spin: 3750, rocket: 2500
+    };
+    function fmtTierValFromTenths(t) {
+      const m = t / 50;
+      if (m >= 1000) return (m / 1000).toFixed(2).replace(/\.?0+$/, '') + 'B';
+      return m.toFixed(1).replace(/\.0$/, '') + 'M';
+    }
+    const PERM_FRUITS = FRUITS.map(f => {
+      const pt = PERM_VALUE_TENTHS[f.id] || Math.round(f.priceTenths * 5);
+      return {
+        ...f,
+        id: 'perm_' + f.id,
+        baseId: f.id,
+        isPerm: true,
+        val: fmtTierValFromTenths(pt),
+        name: 'Perm ' + f.name,
+        ru: 'Перм ' + f.ru,
+        priceTenths: pt
+      };
+    });
     // 12 Хроматических Скинов Blox Fruits!
     const SKIN_FRUITS = SKIN_DEFS.map(s => {
       const base = FRUITS.find(f => f.id === s.baseId) || FRUITS[0];
@@ -2065,7 +2173,8 @@
         skinFilter: s.skinFilter,
         name: s.name,
         ru: s.ru,
-        priceTenths: Math.round(base.priceTenths * s.mult)
+        val: s.val || base.val,
+        priceTenths: s.priceTenths || Math.round(base.priceTenths * (s.mult || 1.8))
       };
     });
     const ALL_FRUITS_AND_PERMS = [...FRUITS, ...PERM_FRUITS, ...SKIN_FRUITS];
@@ -2334,11 +2443,11 @@
     let pendingDropsList = [];
 
     function getPrizeCardBg(f) {
-      if (f.priceTenths >= 13000) return 'radial-gradient(circle at 50% 25%, rgba(250,204,21,0.55) 0%, rgba(120,53,15,0.28) 55%, #161423 100%)';
-      if (f.priceTenths >= 2400) return 'radial-gradient(circle at 50% 25%, rgba(244,63,94,0.5) 0%, rgba(136,19,55,0.25) 55%, #161423 100%)';
-      if (f.priceTenths >= 700) return 'radial-gradient(circle at 50% 25%, rgba(168,85,247,0.5) 0%, rgba(88,28,135,0.25) 55%, #161423 100%)';
-      if (f.priceTenths >= 150) return 'radial-gradient(circle at 50% 25%, rgba(56,189,248,0.45) 0%, rgba(12,74,110,0.22) 55%, #161423 100%)';
-      return 'radial-gradient(circle at 50% 25%, rgba(148,163,184,0.35) 0%, rgba(30,41,59,0.22) 55%, #161423 100%)';
+      if (f.priceTenths >= 30000) return 'radial-gradient(circle at 50% 28%, rgba(250,204,21,0.34) 0%, rgba(45,32,18,0.45) 58%, #13111f 100%)';
+      if (f.priceTenths >= 3750) return 'radial-gradient(circle at 50% 28%, rgba(192,132,252,0.34) 0%, rgba(42,24,72,0.45) 58%, #13111f 100%)';
+      if (f.priceTenths >= 500) return 'radial-gradient(circle at 50% 28%, rgba(139,92,246,0.30) 0%, rgba(32,22,62,0.45) 58%, #13111f 100%)';
+      if (f.priceTenths >= 60) return 'radial-gradient(circle at 50% 28%, rgba(56,189,248,0.28) 0%, rgba(16,38,64,0.45) 58%, #13111f 100%)';
+      return 'radial-gradient(circle at 50% 28%, rgba(148,163,184,0.22) 0%, rgba(24,30,46,0.45) 58%, #13111f 100%)';
     }
 
     function updateCaseSpinButton() {
@@ -2411,7 +2520,7 @@
         }).join('');
       }
 
-      const chanceMap = Object.fromEntries(getPoolChances(c.pool, !!c.is5050, !!c.isMagnet).map(x => [x.id, x.chance]));
+      const chanceMap = Object.fromEntries(getPoolChances(c.pool, !!c.is5050, !!c.isMagnet, !!c.isSink).map(x => [x.id, x.chance]));
       const sortedPool = [...c.pool].map(getFruit).sort((a, b) => b.priceTenths - a.priceTenths);
       document.getElementById('casePrizesGrid').innerHTML = sortedPool.map(f => {
         const pct = chanceMap[f.id] || 0;
@@ -2443,19 +2552,19 @@
       renderCasePage();
     }
 
-    function getPoolChances(pool, is5050 = false, isMagnet = false) {
+    function getPoolChances(pool, is5050 = false, isMagnet = false, isSink = false) {
       if (is5050 && pool.length === 2) {
-        return [{ id: pool[0], chance: 52 }, { id: pool[1], chance: 48 }];
+        return [{ id: pool[0], chance: 60 }, { id: pool[1], chance: 40 }];
       }
-      // Строгий анти-дюп баланс шансов (у магнитных кейсов шансы на топ-фрукты дополнительно понижены!)
-      const exp = isMagnet ? 1.68 : 1.48;
+      // Строгий баланс шансов: у экстрим-кейсов повышенный риск (exp=2.15), у магнитных — 1.68, у обычных — 1.48
+      const exp = isSink ? 2.15 : (isMagnet ? 1.68 : 1.48);
       const weights = pool.map(id => 1 / Math.pow(Math.max(10, getFruit(id).priceTenths), exp));
       const total = weights.reduce((a, b) => a + b, 0);
       return pool.map((id, i) => ({ id, chance: (weights[i] / total) * 100 }));
     }
 
-    function pickWeightedFromPool(pool, is5050 = false, isMagnet = false) {
-      const chances = getPoolChances(pool, is5050, isMagnet);
+    function pickWeightedFromPool(pool, is5050 = false, isMagnet = false, isSink = false) {
+      const chances = getPoolChances(pool, is5050, isMagnet, isSink);
       let r = Math.random() * 100;
       for (let i = 0; i < chances.length; i++) {
         r -= chances[i].chance;
@@ -2465,7 +2574,7 @@
     }
 
     function rollFruitFromCase(c) {
-      return getFruit(pickWeightedFromPool(c.pool, !!c.is5050, !!c.isMagnet));
+      return getFruit(pickWeightedFromPool(c.pool, !!c.is5050, !!c.isMagnet, !!c.isSink));
     }
 
     function runCaseSpin() {
@@ -2531,7 +2640,7 @@
       const pool = activeCaseObj.pool;
       pendingDropsList = [];
       for (let k = 0; k < count; k++) {
-        const wonF = getFruit(pickWeightedFromPool(pool, !!activeCaseObj.is5050, !!activeCaseObj.isMagnet));
+        const wonF = getFruit(pickWeightedFromPool(pool, !!activeCaseObj.is5050, !!activeCaseObj.isMagnet, !!activeCaseObj.isSink));
         pendingDropsList.push(wonF);
         if (!state.bestDrop || wonF.priceTenths > (state.bestDrop.priceTenths || 0)) {
           state.bestDrop = { fruitId: wonF.id, caseName: activeCaseObj.name, priceTenths: wonF.priceTenths };
@@ -2544,12 +2653,12 @@
       const rowH = count === 1 ? 'h-40' : 'h-28';
       const cardH = count === 1 ? 'h-[126px]' : 'h-[92px]';
       const imgSz = count === 1 ? 'w-16 h-16 mt-1' : 'w-11 h-11';
-      const winIndex = 34;
-      const baseDur = caseFastMode ? 1.6 : 4.8;
+      const winIndex = 28;
+      const baseDur = caseFastMode ? 2.4 : 6.8;
 
       multiBox.innerHTML = pendingDropsList.map((wonF, k) => {
         const items = [];
-        for (let i = 0; i < 42; i++) {
+        for (let i = 0; i < 36; i++) {
           const f = i === winIndex ? wonF : getFruit(pool[Math.floor(Math.random() * pool.length)]);
           items.push(`<div class="w-[104px] ${cardH} shrink-0 rounded-2xl border ${i === winIndex ? 'border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.45)]' : 'border-white/10'} flex flex-col items-center justify-between p-1.5" style="background:${getPrizeCardBg(f)};">
             <div class="${imgSz}">${renderFruitCube(f)}</div>
@@ -2667,10 +2776,13 @@
         state.lastEnergyAt = Date.now();
       }
       const activeEv = getCurrentFarmClickEvent();
-      const gainTenths = Math.round(0.1 * activeEv.mult * 1000) / 1000;
+      const nextClickNum = (state.totalClicks || 0) + 1;
+      const isCrit = (nextClickNum % 15 === 0);
+      const critMult = isCrit ? 5 : 1;
+      const gainTenths = Math.round(0.1 * activeEv.mult * critMult * 1000) / 1000;
       state.energy -= 1;
       state.balanceTenths = Math.round((state.balanceTenths + gainTenths) * 1000) / 1000;
-      state.totalClicks += 1;
+      state.totalClicks = nextClickNum;
       saveState();
       renderGlobalHeader();
 
@@ -2679,8 +2791,9 @@
         const r = btn.getBoundingClientRect();
         const x = clientX !== null ? clientX : r.left + r.width / 2;
         const y = clientY !== null ? clientY : r.top + r.height / 2;
-        spawnFloat(x, y, `+${(0.01 * activeEv.mult).toFixed(3).replace(/0+$/, '').replace(/\.$/, '')} BFF`);
-        playTone(540 + Math.random() * 80, 0.05, 'sine', 0.045);
+        const valStr = (0.01 * activeEv.mult * critMult).toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
+        spawnFloat(x, y, isCrit ? `⚡ КРИТ ×5! +${valStr} BFF` : `+${valStr} BFF`);
+        playTone(isCrit ? 880 : (540 + Math.random() * 80), isCrit ? 0.12 : 0.05, isCrit ? 'triangle' : 'sine', isCrit ? 0.075 : 0.045);
         renderFarmStats();
       }
     }
@@ -2840,9 +2953,10 @@
     // ==========================================
     function renderShop() {
       const q = (state.shopSearch || '').trim().toLowerCase();
-      const filtered = FRUITS.filter(f => {
+      const shopCatalog = FRUITS.filter(f => f.priceTenths >= 625);
+      const filtered = shopCatalog.filter(f => {
         const okRarity = state.shopRarity === 'all' || f.rarity === state.shopRarity;
-        const okQuery = !q || f.name.toLowerCase().includes(q) || f.ru.toLowerCase().includes(q);
+        const okQuery = !q || f.name.toLowerCase().includes(q) || (f.ru || '').toLowerCase().includes(q);
         return okRarity && okQuery;
       });
 
@@ -2855,7 +2969,7 @@
       grid.innerHTML = filtered.map(f => `
         <div class="panel rounded-2xl p-3 flex flex-col justify-between gap-2.5 border border-white/10">
           <div class="flex items-center justify-between gap-1">
-            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full border ${RARITY_STYLES[f.rarity]}">${f.rarity}</span>
+            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full border ${f.isSkin ? 'text-sky-200 bg-sky-500/20 border-sky-400/40' : RARITY_STYLES[f.rarity]}">${f.isSkin ? '🎨 Скин' : f.rarity}</span>
             <span class="text-[10px] font-black text-amber-300">${f.val}</span>
           </div>
           <div class="rounded-xl py-3 flex items-center justify-center relative overflow-hidden" style="background: radial-gradient(circle, ${f.c1}44 0%, rgba(14,13,22,0.95) 76%);">
@@ -2890,6 +3004,58 @@
           showToast(`🛒 ${f.name} добавлен в Инвентарь!`);
           renderGlobalHeader();
           renderShop();
+        });
+      });
+    }
+
+    function renderSkinShop() {
+      const inp = document.getElementById('skinShopSearchInput');
+      const q = (inp ? inp.value : '').trim().toLowerCase();
+      const filtered = SKIN_FRUITS.filter(f => !q || f.name.toLowerCase().includes(q) || (f.ru || '').toLowerCase().includes(q));
+      const grid = document.getElementById('skinShopGrid');
+      if (!grid) return;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-400 py-8">Скины не найдены</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(f => `
+        <div class="panel rounded-2xl p-3 flex flex-col justify-between gap-2.5 border border-sky-400/20">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[9px] font-extrabold px-2 py-0.5 rounded-full border text-sky-200 bg-sky-500/20 border-sky-400/40">🎨 Скин</span>
+            <span class="text-[10px] font-black text-amber-300">${f.val}</span>
+          </div>
+          <div class="rounded-xl py-3 flex items-center justify-center relative overflow-hidden" style="background:${getPrizeCardBg(f)};">
+            <div class="w-20 h-20">${renderFruitCube(f)}</div>
+          </div>
+          <div>
+            <div class="text-xs font-black text-white truncate">${f.name}</div>
+            <div class="text-[10px] text-slate-400 truncate">${f.ru}</div>
+          </div>
+          <button
+            type="button"
+            data-buy-skin="${f.id}"
+            ${state.balanceTenths < f.priceTenths ? 'disabled' : ''}
+            class="w-full py-2 rounded-xl bg-gradient-to-r from-sky-600/80 to-purple-600/80 hover:brightness-110 text-white text-xs font-extrabold border border-sky-300/30 transition disabled:opacity-35"
+          >
+            Купить • ${fmt(f.priceTenths)} <span class="bff-coin"></span>
+          </button>
+        </div>
+      `).join('');
+
+      grid.querySelectorAll('[data-buy-skin]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = getFruit(btn.dataset.buySkin);
+          if (!spendCoins(f.priceTenths, false)) {
+            showToast('⚠️ Недостаточно монет!');
+            return;
+          }
+          state.inventory.unshift({ uid: `inv_${Date.now()}_${Math.random().toString(36).slice(2,5)}`, fruitId: f.id, acquiredAt: Date.now() });
+          saveState();
+          playTone(820, 0.12, 'triangle', 0.07);
+          pushLiveDrop(f.id, 'Магазин скинов');
+          showToast(`🎨 Скин ${f.name} добавлен в Инвентарь!`);
+          renderGlobalHeader();
+          renderSkinShop();
         });
       });
     }
@@ -3087,14 +3253,14 @@
         // Запускаем плавную видимую вертикальную рулетку в каждой колонке игрока
         const reelStartTimer = setTimeout(() => {
           const itemH = 74;
-          const winIdx = 24;
+          const winIdx = 19;
           totals.forEach((p, pIdx) => {
             const track = document.getElementById(`battleReel_${pIdx}`);
             if (!track) return;
             const winFruit = p.drops[rIdx];
             const pool = cObj.pool;
             const cards = [];
-            for (let i = 0; i < 30; i++) {
+            for (let i = 0; i < 24; i++) {
               const f = i === winIdx ? winFruit : getFruit(pool[Math.floor(Math.random() * pool.length)]);
               cards.push(`
                 <div class="h-[68px] my-[3px] px-2 rounded-xl border ${i === winIdx ? 'border-amber-400/90 shadow-[0_0_12px_rgba(251,191,36,0.45)]' : 'border-white/10'} flex items-center gap-2 shrink-0" style="background:${getPrizeCardBg(f)};">
@@ -3111,7 +3277,7 @@
             void track.offsetHeight;
             const boxH = track.parentElement ? track.parentElement.clientHeight : 180;
             const targetY = -(winIdx * itemH - boxH / 2 + 37);
-            const dur = 4.2 + pIdx * 0.15;
+            const dur = 6.2 + pIdx * 0.2;
             track.style.transition = `transform ${dur}s cubic-bezier(0.08, 0.84, 0.14, 1)`;
             track.style.transform = `translateY(${targetY}px)`;
           });
@@ -3190,7 +3356,7 @@
             }, 350);
             battleRoundTimers.push(finishTimer);
           }
-        }, 4450 + totals.length * 160);
+        }, 6500 + totals.length * 220);
         battleRoundTimers.push(roundDoneTimer);
       }
 
@@ -4954,7 +5120,7 @@
 
     function switchTopupTab(tab) {
       const tabs = {
-        stars:   { btn: 'topupTabStarsBtn',   panel: 'topupStarsPanel',   title: '⭐ Пополнение звёздами' },
+        stars:   { btn: 'topupTabStarsBtn',   panel: 'topupStarsPanel',   title: '⭐ Пополнение (Звёзды и NFT)' },
         deposit: { btn: 'topupTabDepositBtn', panel: 'topupDepositPanel', title: '🍏 Внести фрукт за монеты' },
         promo:   { btn: 'topupTabPromoBtn',   panel: 'topupPromoPanel',   title: '🎟 Промокоды Blox Fruits' }
       };
@@ -5122,6 +5288,55 @@
       }
       document.getElementById('cashbackDisplay').innerHTML = `${fmt(state.cashbackTenths)} <span class="bff-coin"></span>`;
       document.getElementById('claimCashbackBtn').disabled = state.cashbackTenths < 1;
+
+      // Render 7-Day Daily Streak Calendar
+      const DAILY_REWARDS = [
+        { day: 1, tenths: 15, label: '+1.5', icon: '🪙' },
+        { day: 2, tenths: 30, label: '+3', icon: '🪙' },
+        { day: 3, tenths: 50, label: '+5', icon: '🪙' },
+        { day: 4, tenths: 80, label: '+8', icon: '💎' },
+        { day: 5, tenths: 120, label: '+12', icon: '💎' },
+        { day: 6, tenths: 180, label: '+18', icon: '🔥' },
+        { day: 7, tenths: 250, label: '+25 + 📦', icon: '🎁', freeCase: 'c2' }
+      ];
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      const nowMs = Date.now();
+      const lastDaily = state.lastDailyClaimAt || 0;
+      let curStreak = state.dailyStreak || 0;
+      if (lastDaily > 0 && (nowMs - lastDaily) > DAY_MS * 2) {
+        curStreak = 0;
+        state.dailyStreak = 0;
+      }
+      const leftDaily = (lastDaily + DAY_MS) - nowMs;
+      const canClaimDaily = leftDaily <= 0;
+      const nextDayIdx = curStreak % 7;
+
+      const dGrid = document.getElementById('dailyStreakGrid');
+      if (dGrid) {
+        dGrid.innerHTML = DAILY_REWARDS.map((d, idx) => {
+          const isDone = idx < (curStreak % 7) || (curStreak > 0 && curStreak % 7 === 0 && !canClaimDaily);
+          const isToday = canClaimDaily && idx === nextDayIdx;
+          const cls = isToday
+            ? 'bg-amber-400/20 border-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.3)] scale-[1.03]'
+            : (isDone ? 'bg-emerald-500/15 border-emerald-400/40 opacity-80' : 'bg-black/35 border-white/10 opacity-70');
+          return `
+            <div class="rounded-2xl p-2 border ${cls} flex flex-col items-center justify-center text-center gap-0.5 transition">
+              <div class="text-[9px] font-black uppercase text-slate-400">День ${d.day}</div>
+              <div class="text-lg leading-none my-0.5">${isDone ? '✅' : d.icon}</div>
+              <div class="text-[10px] font-black ${isToday ? 'text-amber-300' : 'text-white'}">${d.label}</div>
+            </div>`;
+        }).join('');
+      }
+      const dBtn = document.getElementById('claimDailyStreakBtn');
+      if (dBtn) {
+        if (canClaimDaily) {
+          dBtn.disabled = false;
+          dBtn.textContent = `🎁 Забрать день ${nextDayIdx + 1}`;
+        } else {
+          dBtn.disabled = true;
+          dBtn.textContent = `⏳ Через ${formatRemaining(leftDaily)}`;
+        }
+      }
 
       // Render chest artworks inside Bonus cards (1000026360.jpg)
       const subArt = document.getElementById('bonusSubArt');
@@ -5600,6 +5815,7 @@
       if (page === 'home') renderHome();
       if (page === 'farm') { renderFarmStats(); }
       if (page === 'shop') renderShop();
+      if (page === 'skinshop') renderSkinShop();
       if (page === 'games') renderGameArena();
       if (page === 'bonus') renderBonus();
       if (page === 'quests') renderQuests();
@@ -5742,6 +5958,7 @@
       });
 
       // Shop filters
+      document.getElementById('skinShopSearchInput')?.addEventListener('input', () => renderSkinShop());
       document.getElementById('shopSearchInput').addEventListener('input', (e) => {
         state.shopSearch = e.target.value;
         renderShop();
@@ -5932,6 +6149,33 @@
         showToast(`💸 Кешбэк +${fmt(amt)} 🪙 зачислен!`);
         renderGlobalHeader();
         renderBonus();
+      });
+
+      document.getElementById('claimDailyStreakBtn')?.addEventListener('click', () => {
+        const DAY_MS = 24 * 60 * 60 * 1000;
+        const nowMs = Date.now();
+        const lastDaily = state.lastDailyClaimAt || 0;
+        if (lastDaily > 0 && (lastDaily + DAY_MS) > nowMs) {
+          showToast(`⏳ Следующая награда через ${formatRemaining((lastDaily + DAY_MS) - nowMs)}`);
+          return;
+        }
+        const rewards = [15, 30, 50, 80, 120, 180, 250];
+        let streak = (lastDaily > 0 && (nowMs - lastDaily) > DAY_MS * 2) ? 0 : (state.dailyStreak || 0);
+        const dayIdx = streak % 7;
+        const bonusTenths = rewards[dayIdx];
+        state.dailyStreak = streak + 1;
+        state.lastDailyClaimAt = nowMs;
+        state.balanceTenths = Math.round((state.balanceTenths + bonusTenths) * 1000) / 1000;
+        saveState();
+        playTone(900, 0.16, 'triangle', 0.08);
+        renderGlobalHeader();
+        renderBonus();
+        if (dayIdx === 6) {
+          showToast('🎁 День 7! Получено +25 BFF и бесплатный кейс!');
+          openCaseModal('c2', true, 'daily');
+        } else {
+          showToast(`🔥 Серия день ${dayIdx + 1}: получено +${fmt(bonusTenths)} BFF!`);
+        }
       });
 
       document.getElementById('subChannelLinkBtn').addEventListener('click', () => {
