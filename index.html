@@ -1604,6 +1604,10 @@
           <input id="admPromoUsesInput" type="number" min="1" value="20" placeholder="Акт." class="px-2.5 py-2 rounded-xl bg-[#0d0b16] border border-white/10 text-xs font-bold text-white outline-none" />
         </div>
         <button id="admCreateFreePromoBtn" type="button" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black uppercase">✨ Создать промокод бесплатно</button>
+        <div class="pt-1 border-t border-white/10">
+          <div class="text-[10px] font-black uppercase text-slate-400 mb-1.5">📋 Промокоды и кто активировал</div>
+          <div id="admPromosLogList" class="flex flex-col gap-2 max-h-52 overflow-y-auto"></div>
+        </div>
       </div>
 
       <!-- 4. Быстрые инструменты -->
@@ -2540,12 +2544,12 @@
       const rowH = count === 1 ? 'h-40' : 'h-28';
       const cardH = count === 1 ? 'h-[126px]' : 'h-[92px]';
       const imgSz = count === 1 ? 'w-16 h-16 mt-1' : 'w-11 h-11';
-      const winIndex = 24;
-      const baseDur = caseFastMode ? 0.55 : 2.5;
+      const winIndex = 34;
+      const baseDur = caseFastMode ? 1.6 : 4.8;
 
       multiBox.innerHTML = pendingDropsList.map((wonF, k) => {
         const items = [];
-        for (let i = 0; i < 32; i++) {
+        for (let i = 0; i < 42; i++) {
           const f = i === winIndex ? wonF : getFruit(pool[Math.floor(Math.random() * pool.length)]);
           items.push(`<div class="w-[104px] ${cardH} shrink-0 rounded-2xl border ${i === winIndex ? 'border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.45)]' : 'border-white/10'} flex flex-col items-center justify-between p-1.5" style="background:${getPrizeCardBg(f)};">
             <div class="${imgSz}">${renderFruitCube(f)}</div>
@@ -2570,9 +2574,9 @@
         void tr.offsetWidth;
         const containerW = tr.parentElement.clientWidth;
         const targetX = -(winIndex * itemW - containerW / 2 + 52);
-        const durK = baseDur + k * (caseFastMode ? 0.06 : 0.16);
+        const durK = baseDur + k * (caseFastMode ? 0.12 : 0.28);
         if (durK > maxDur) maxDur = durK;
-        tr.style.transition = `transform ${durK}s cubic-bezier(0.12, 0.85, 0.18, 1)`;
+        tr.style.transition = `transform ${durK}s cubic-bezier(0.08, 0.85, 0.14, 1)`;
         tr.style.transform = `translateX(${targetX}px)`;
       });
       playTone(460, 0.12, 'triangle', 0.06);
@@ -3080,20 +3084,20 @@
         activeBattleView.resultCls = 'text-purple-300';
         renderGameArena();
 
-        // Запускаем вертикальную рулетку в каждой колонке игрока
+        // Запускаем плавную видимую вертикальную рулетку в каждой колонке игрока
         const reelStartTimer = setTimeout(() => {
           const itemH = 74;
-          const winIdx = 14;
+          const winIdx = 24;
           totals.forEach((p, pIdx) => {
             const track = document.getElementById(`battleReel_${pIdx}`);
             if (!track) return;
             const winFruit = p.drops[rIdx];
             const pool = cObj.pool;
             const cards = [];
-            for (let i = 0; i < 18; i++) {
+            for (let i = 0; i < 30; i++) {
               const f = i === winIdx ? winFruit : getFruit(pool[Math.floor(Math.random() * pool.length)]);
               cards.push(`
-                <div class="h-[68px] my-[3px] px-2 rounded-xl border ${i === winIdx ? 'border-amber-400/80' : 'border-white/10'} flex items-center gap-2 shrink-0" style="background:${getPrizeCardBg(f)};">
+                <div class="h-[68px] my-[3px] px-2 rounded-xl border ${i === winIdx ? 'border-amber-400/90 shadow-[0_0_12px_rgba(251,191,36,0.45)]' : 'border-white/10'} flex items-center gap-2 shrink-0" style="background:${getPrizeCardBg(f)};">
                   <div class="w-11 h-11 shrink-0">${renderFruitCube(f)}</div>
                   <div class="min-w-0 text-left">
                     <div class="text-[10px] font-black text-white truncate">${f.name}</div>
@@ -3105,17 +3109,17 @@
             track.style.transform = 'translateY(0px)';
             track.innerHTML = cards.join('');
             void track.offsetHeight;
-            const boxH = track.parentElement ? track.parentElement.clientHeight : 150;
+            const boxH = track.parentElement ? track.parentElement.clientHeight : 180;
             const targetY = -(winIdx * itemH - boxH / 2 + 37);
-            const dur = 1.55 + pIdx * 0.08;
-            track.style.transition = `transform ${dur}s cubic-bezier(0.12, 0.85, 0.18, 1)`;
+            const dur = 4.2 + pIdx * 0.15;
+            track.style.transition = `transform ${dur}s cubic-bezier(0.08, 0.84, 0.14, 1)`;
             track.style.transform = `translateY(${targetY}px)`;
           });
           playTone(460 + rIdx * 40, 0.1, 'triangle', 0.055);
-        }, 40);
+        }, 50);
         battleRoundTimers.push(reelStartTimer);
 
-        // Завершение текущего раунда
+        // Завершение текущего раунда (после полной плавной остановки всех барабанов)
         const roundDoneTimer = setTimeout(() => {
           if (!activeBattleView) { battleRunning = false; return; }
           activeBattleView.roundSpinning = false;
@@ -3124,7 +3128,7 @@
           renderGameArena();
 
           if (rIdx + 1 < totalRounds) {
-            const pauseTimer = setTimeout(() => runNextBattleRound(rIdx + 1), 650);
+            const pauseTimer = setTimeout(() => runNextBattleRound(rIdx + 1), 1100);
             battleRoundTimers.push(pauseTimer);
           } else {
             // Финал батла!
@@ -3186,7 +3190,7 @@
             }, 350);
             battleRoundTimers.push(finishTimer);
           }
-        }, 1850 + totals.length * 80);
+        }, 4450 + totals.length * 160);
         battleRoundTimers.push(roundDoneTimer);
       }
 
@@ -3506,7 +3510,7 @@
 
             let stageContent = '';
             if (isRunningOrDone && activeBattleView.roundSpinning && p) {
-              stageContent = `<div id="battleReel_${idx}" class="w-full px-2 flex flex-col will-change-transform z-10"></div>`;
+              stageContent = `<div id="battleReel_${idx}" class="absolute top-0 left-0 right-0 px-2 flex flex-col will-change-transform z-10"></div>`;
             } else if (isRunningOrDone && p && liveDropsSoFar.length > 0) {
               const lastFr = liveDropsSoFar[liveDropsSoFar.length - 1];
               stageContent = `
@@ -3545,7 +3549,7 @@
                     <span class="bff-coin"></span> <span>${sumVal}</span>
                   </div>
                 </div>
-                <div class="relative h-[160px] bg-black/45 border-t border-white/5 flex items-center justify-center overflow-hidden">
+                <div class="relative h-[180px] bg-black/45 border-t border-white/5 flex items-center justify-center overflow-hidden">
                   <div class="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[2px] bg-gradient-to-r from-transparent via-amber-400/90 to-transparent shadow-[0_0_12px_rgba(251,191,36,0.75)] z-20"></div>
                   ${stageContent}
                 </div>
@@ -4979,6 +4983,65 @@
       if (sel && sel.options.length === 0) {
         sel.innerHTML = ALL_FRUITS_AND_PERMS.map(f => `<option value="${f.id}">${f.name} — ${fmt(f.priceTenths)} BFF</option>`).join('');
       }
+      const admPromosEl = document.getElementById('admPromosLogList');
+      if (admPromosEl) {
+        const list = state.userPromos || [];
+        if (!list.length) {
+          admPromosEl.innerHTML = '<div class="text-[11px] text-slate-500 text-center py-2">Промокодов пока нет</div>';
+        } else {
+          admPromosEl.innerHTML = list.map((p, idx) => {
+            const used = p.used || 0;
+            const maxU = p.maxUses || 1;
+            const pct = Math.min(100, Math.round((used / maxU) * 100));
+            const acts = Array.isArray(p.activations) ? p.activations : [];
+            const rewardTxt = p.type === 'case'
+              ? `Кейс: ${(CASES.find(c => c.id === p.caseId)?.name || 'Кейс')}`
+              : `+${fmt(p.amountTenths)} BFF`;
+            const usersHtml = acts.length
+              ? acts.map(a => `<span class="px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-400/35 text-[10px] font-bold text-sky-200">${a.user}${a.at ? ` · ${a.at}` : ''}</span>`).join('')
+              : '<span class="text-[10px] text-slate-500">Пока никто не активировал</span>';
+            return `
+              <div class="rounded-xl bg-[#0d0b16] border border-sky-400/20 p-2.5 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <button type="button" data-adm-copy-promo="${p.code}" class="text-xs font-black text-white tracking-wider hover:text-sky-300 truncate" title="Скопировать код">${p.code}</button>
+                    <span class="text-[10px] font-bold text-amber-300 shrink-0">${rewardTxt}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="px-2 py-0.5 rounded-full ${used >= maxU ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/20 text-emerald-300'} text-[10px] font-black tabular-nums">${used} из ${maxU}</span>
+                    <button type="button" data-adm-del-promo="${idx}" class="w-6 h-6 rounded-lg bg-rose-500/15 hover:bg-rose-500/35 text-rose-300 text-[10px] font-black" title="Удалить промокод">🗑</button>
+                  </div>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-white/5 overflow-hidden">
+                  <div class="h-full rounded-full ${used >= maxU ? 'bg-rose-500' : 'bg-gradient-to-r from-sky-400 to-emerald-400'}" style="width:${pct}%"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1 pt-0.5">
+                  <span class="text-[10px] font-bold text-slate-400 mr-0.5">Ввели:</span>
+                  ${usersHtml}
+                </div>
+              </div>`;
+          }).join('');
+          admPromosEl.querySelectorAll('[data-adm-copy-promo]').forEach(b => {
+            b.addEventListener('click', () => {
+              navigator.clipboard?.writeText(b.dataset.admCopyPromo).catch(() => {});
+              showToast(`📋 Код ${b.dataset.admCopyPromo} скопирован!`);
+            });
+          });
+          admPromosEl.querySelectorAll('[data-adm-del-promo]').forEach(b => {
+            b.addEventListener('click', () => {
+              if (!isAdminUser()) return;
+              const i = parseInt(b.dataset.admDelPromo, 10);
+              if (!isNaN(i) && state.userPromos && state.userPromos[i]) {
+                const delCode = state.userPromos[i].code;
+                state.userPromos.splice(i, 1);
+                saveState(); renderBonus(); renderAdminModal();
+                showToast(`🗑 Промокод ${delCode} удалён`);
+              }
+            });
+          });
+        }
+      }
+
       const reqList = document.getElementById('admRequestsList');
       if (reqList) {
         const wds = (state.withdrawals || []).map(w => ({ kind: 'wd', id: w.uid, title: `Вывод: ${getFruit(w.fruitId).name} (${w.nick || 'Без ника'})`, status: w.status || 'Ожидает' }));
@@ -5773,7 +5836,10 @@
         if (state.usedPromos.includes(code)) { showToast('⚠️ Ты уже активировал этот код'); return; }
         found.used += 1;
         if (!Array.isArray(found.activations)) found.activations = [];
-        const actUser = document.getElementById('headerUsername')?.textContent || '@Игрок';
+        const tgU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+        const actUser = (tgU && tgU.username)
+          ? '@' + tgU.username
+          : ((tgU && tgU.first_name) ? tgU.first_name : (document.getElementById('headerUsername')?.textContent || '@Игрок'));
         const actTime = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
         found.activations.unshift({ user: actUser, at: actTime });
         state.usedPromos.push(code);
@@ -6186,7 +6252,7 @@
         const uses = Math.max(1, parseInt(document.getElementById('admPromoUsesInput')?.value || '20', 10));
         if (!state.userPromos) state.userPromos = [];
         state.userPromos.unshift({ code, type: 'coins', amountTenths: amt * 10, maxUses: uses, used: 0, activations: [] });
-        saveState(); renderBonus(); renderProfile();
+        saveState(); renderBonus(); renderProfile(); renderAdminModal();
         try { navigator.clipboard.writeText(code); } catch (e) {}
         showToast(`🛡 Бесплатный промокод ${code} (+${amt} BFF × ${uses}) создан!`);
       });
