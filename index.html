@@ -1227,6 +1227,8 @@
       flex-direction: column;
       gap: 0.65rem;
     }
+
+    #toast, .toast { z-index: 20000 !important; }
 </style>
 </head>
 <body class="pb-14">
@@ -3045,6 +3047,7 @@
           <button id="admGiveUserBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase transition shadow">➕ Прибавить BFF</button>
           <button id="admTakeUserBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-500 hover:brightness-110 text-white text-xs font-black uppercase transition shadow">➖ Забрать BFF</button>
         </div>
+        <div id="admCoinResultStatus" class="hidden rounded-xl px-3 py-1.5 text-[11px] font-black text-center"></div>
       </div>
 
       <!-- 0.65 Выдать бесплатные кейсы игроку (по @юзу, ID или себе) -->
@@ -4012,6 +4015,10 @@
       return u.trim().replace(/^@/, '').toLowerCase();
     }
 
+    function safeOnlineKey(uid) {
+      return String(uid || 'guest').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64);
+    }
+
     function getMyUidKey() {
       const id = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || '';
       if (id) return `tg_${id}`;
@@ -4322,22 +4329,25 @@
     function cloudPushDrop(player, fruitId, caseName) {
       if (!getCloudBase()) return;
       const key = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-      const myUid = isAdminPrivacyOn() ? '' : getMyUidKey();
+      const myUid = isAdminPrivacyOn() ? '' : safeOnlineKey(getMyUidKey());
       const dispPlayer = isAdminPrivacyOn() ? 'Аноним' : String(player || 'Игрок').slice(0, 24);
       cloudReq(`live_drops/${key}`, 'PUT', {
         player: dispPlayer,
         uid: myUid,
         fruitId: String(fruitId || 'rocket').slice(0, 32),
         caseName: String(caseName || 'Кейс').slice(0, 28),
-        ts: Date.now()
+        ts: { '.sv': 'timestamp' }
       });
-      if (myUid) {
+      if (myUid && String(myUid).startsWith('tg_')) {
         const lvl = Math.max(1, 1 + Math.floor(((state.casesOpened || 0) + (state.gamesPlayed || 0)) / 5));
-        cloudReq(`public_profiles/${myUid}`, 'PUT', {
+        cloudReq(`public_profiles/${myUid}`, 'PATCH', {
+          tgId: getMyNumericTgId() || String(myUid).replace(/^tg_/, ''),
           name: dispPlayer,
           lvl,
+          balanceTenths: Math.max(0, Math.round(Number(state.balanceTenths || 0))),
           casesOpened: Number(state.casesOpened || 0),
           totalClicks: Number(state.totalClicks || 0),
+          invCount: Array.isArray(state.inventory) ? state.inventory.length : 0,
           bestDropId: (state.bestDrop && state.bestDrop.fruitId) ? state.bestDrop.fruitId : String(fruitId || 'rocket'),
           bestDropCase: (state.bestDrop && state.bestDrop.caseName) ? state.bestDrop.caseName : String(caseName || 'Кейс'),
           ts: Date.now()
@@ -4545,12 +4555,12 @@
             }
           }
           window._lastMaintData = gData.maintenance;
-          if (typeof applyMaintenanceState === 'function') {
-            applyMaintenanceState(gData.maintenance, false);
+          if (typeof window.applyMaintenanceState === 'function') {
+            window.applyMaintenanceState(gData.maintenance, false);
           }
           if (gData.abuseEvt && gData.abuseEvt.id && gData.abuseEvt.id !== window._lastAbuseEvtId && (Date.now() - Number(gData.abuseEvt.ts || 0) < 15000)) {
             window._lastAbuseEvtId = gData.abuseEvt.id;
-            runGlobalAbuseEffect(gData.abuseEvt);
+            window.runGlobalAbuseEffect(gData.abuseEvt);
           }
           if (gData.sfx && gData.sfx.id && gData.sfx.id !== window._lastGlobalSfxId && (Date.now() - Number(gData.sfx.ts || 0) < 12000)) {
             window._lastGlobalSfxId = gData.sfx.id;
@@ -4635,9 +4645,9 @@
             state.appliedGrantIds.push('prk_' + uidPrank.id);
             saveState();
             if (uidPrank.type === 'ice_freeze') {
-              runGlobalAbuseEffect({ id: uidPrank.id, type: 'prank_freeze' });
+              window.runGlobalAbuseEffect({ id: uidPrank.id, type: 'prank_freeze' });
             } else if (uidPrank.type === 'salute_eyes') {
-              runGlobalAbuseEffect({ id: uidPrank.id, type: 'prank_eyes' });
+              window.runGlobalAbuseEffect({ id: uidPrank.id, type: 'prank_eyes' });
               launchConfetti(55);
             }
           }
@@ -4688,7 +4698,7 @@
               state.verifiedReferrals = cloudRefCount;
               saveState();
               renderProfile();
-              if (state.activePage === 'bonus') renderBonusPage();
+              if (state.activePage === 'bonus') renderBonus();
               showToast(`👥 Новый реферал засчитан (+${diff})! Открыт Реферальный кейс!`);
             }
           }
@@ -4696,22 +4706,25 @@
             let addedRef = 0, addedAdm = 0;
             if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
             Object.entries(uidGrantsObj).forEach(([gid, g]) => {
-              const key = `uid_${gid}`;
-              if (!g || state.appliedGrantIds.includes(key)) return;
+              const key = `g_${gid}`;
+              const oldKey = `uid_${gid}`;
+              if (!g || state.appliedGrantIds.includes(key) || state.appliedGrantIds.includes(oldKey) || state.appliedGrantIds.includes(gid)) return;
               const amt = Number(g.amount || 0);
               if (amt !== 0 && !isNaN(amt)) {
                 state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + amt * 10) * 1000) / 1000);
                 state.appliedGrantIds.push(key);
                 if (g.reason === 'referral') addedRef += amt;
                 else addedAdm += amt;
+                cloudReq(`user_grants_uid/${myTgId}/${encodeURIComponent(gid)}`, 'DELETE');
               }
             });
             if (addedRef !== 0 || addedAdm !== 0) {
               saveState();
               renderGlobalHeader();
               renderProfile();
+              if (typeof window.syncMyProfileStatsToCloud === 'function') window.syncMyProfileStatsToCloud(true);
               if (addedRef !== 0) showToast(`🎉 За приглашённого друга начислено +${addedRef} BFF!`);
-              if (addedAdm !== 0) showToast(`💰 Тебе начислено ${addedAdm > 0 ? '+' : ''}${addedAdm} BFF!`);
+              if (addedAdm !== 0) showToast(`💰 Баланс изменён админом: ${addedAdm > 0 ? '+' : ''}${addedAdm} BFF!`);
             }
           }
           applyGiftedCaseGrants(uidCaseGrantsObj, 'ucase');
@@ -4762,9 +4775,9 @@
             state.appliedGrantIds.push('prk_' + uPrank.id);
             saveState();
             if (uPrank.type === 'ice_freeze') {
-              runGlobalAbuseEffect({ id: uPrank.id, type: 'prank_freeze' });
+              window.runGlobalAbuseEffect({ id: uPrank.id, type: 'prank_freeze' });
             } else if (uPrank.type === 'salute_eyes') {
-              runGlobalAbuseEffect({ id: uPrank.id, type: 'prank_eyes' });
+              window.runGlobalAbuseEffect({ id: uPrank.id, type: 'prank_eyes' });
               launchConfetti(55);
             }
           }
@@ -4779,19 +4792,23 @@
             let added = 0;
             if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
             Object.entries(grantsObj).forEach(([gid, g]) => {
-              if (!g || state.appliedGrantIds.includes(gid)) return;
+              const key = `g_${gid}`;
+              const oldKey = `uid_${gid}`;
+              if (!g || state.appliedGrantIds.includes(key) || state.appliedGrantIds.includes(oldKey) || state.appliedGrantIds.includes(gid)) return;
               const amt = Number(g.amount || 0);
               if (amt !== 0 && !isNaN(amt)) {
                 state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + amt * 10) * 1000) / 1000);
-                state.appliedGrantIds.push(gid);
+                state.appliedGrantIds.push(key);
                 added += amt;
+                cloudReq(`user_grants/${encodeURIComponent(myUname)}/${encodeURIComponent(gid)}`, 'DELETE');
               }
             });
             if (added !== 0) {
               saveState();
               renderGlobalHeader();
               renderProfile();
-              showToast(`💰 Тебе начислено ${added > 0 ? '+' : ''}${added} BFF!`);
+              if (typeof window.syncMyProfileStatsToCloud === 'function') window.syncMyProfileStatsToCloud(true);
+              showToast(`💰 Баланс изменён админом: ${added > 0 ? '+' : ''}${added} BFF!`);
             }
           }
         }
@@ -4821,17 +4838,26 @@
           }
         }
 
-        // 3. Global LIVE Drops
+        // 3. Global LIVE Drops (сортировка по серверному времени + автоочистка старых >30 записей)
         if (dropsObj && typeof dropsObj === 'object') {
-          const arr = Object.values(dropsObj)
-            .filter(d => d && d.fruitId)
-            .sort((a, b) => (b.ts || 0) - (a.ts || 0))
-            .slice(0, 10)
-            .map(d => ({ player: d.player || 'Игрок', uid: d.uid || '', fruitId: d.fruitId, caseName: d.caseName || 'Кейс' }));
-          if (arr.length) {
-            liveDrops = arr;
-            renderLiveFeed();
+          const entries = Object.entries(dropsObj)
+            .filter(([, d]) => d && d.fruitId)
+            .sort((a, b) => Number(b[1].ts || 0) - Number(a[1].ts || 0));
+          if (entries.length > 30) {
+            entries.slice(25).forEach(([oldK]) => cloudReq(`live_drops/${encodeURIComponent(oldK)}`, 'DELETE'));
           }
+          const arr = entries.slice(0, 12).map(([, d]) => ({
+            player: d.player || 'Игрок',
+            uid: d.uid || '',
+            fruitId: d.fruitId,
+            caseName: d.caseName || 'Кейс',
+            ts: Number(d.ts || 0)
+          }));
+          liveDrops = arr;
+          renderLiveFeed();
+        } else if (dropsObj === null && liveDrops.length > 0 && !pendingSyncDrops.length) {
+          liveDrops = [];
+          renderLiveFeed();
         }
 
         // 4. Global Top Clickers (строго с проверкой clicksResetEpoch — старые клики не вернутся!)
@@ -5295,12 +5321,16 @@
     }
 
     function pushLiveDrop(fruitId, caseName) {
-      const myName = (document.getElementById('headerUsername') && document.getElementById('headerUsername').textContent) || '@Farmer';
-      liveDrops.unshift({ player: myName, fruitId, caseName: caseName || 'Кейс' });
-      if (liveDrops.length > 8) liveDrops.pop();
+      const tgU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+      const myName = (tgU && tgU.username)
+        ? ('@' + tgU.username)
+        : ((tgU && tgU.first_name) || (document.getElementById('headerUsername') && document.getElementById('headerUsername').textContent) || 'Игрок');
+      const dispName = isAdminPrivacyOn() ? 'Аноним' : String(myName).slice(0, 24);
+      liveDrops.unshift({ player: dispName, uid: isAdminPrivacyOn() ? '' : getMyUidKey(), fruitId, caseName: caseName || 'Кейс', ts: Date.now() });
+      if (liveDrops.length > 12) liveDrops.length = 12;
       pendingSyncDrops.unshift({ fruitId, caseName: caseName || 'Кейс' });
       if (pendingSyncDrops.length > 6) pendingSyncDrops.pop();
-      cloudPushDrop(myName, fruitId, caseName || 'Кейс');
+      cloudPushDrop(dispName, fruitId, caseName || 'Кейс');
       renderLiveFeed();
     }
 
@@ -6032,10 +6062,11 @@
         document.getElementById('caseSellAllBtn').textContent = `🪙 Продать (+${fmt(totalSell)})`;
         document.getElementById('casePageResultBox').classList.remove('hidden');
         document.getElementById('casePageResultBox').classList.add('flex');
-        window._lastPlayerAction = `🎁 Выбил ${leadWinner.name} из «${activeCaseObj.name}»`;
-        if (typeof sendOnlineHeartbeat === 'function') sendOnlineHeartbeat();
+        const _cName = (activeCaseObj && activeCaseObj.name) ? activeCaseObj.name : 'Кейс';
+        window._lastPlayerAction = `🎁 Выбил ${leadWinner.name} из «${_cName}»`;
+        if (typeof window.sendOnlineHeartbeat === 'function') window.sendOnlineHeartbeat();
         window._caseSpinBusy = false;
-        pushLiveDrop(leadWinner.id, `Кейс ${activeCaseObj.name}`);
+        pushLiveDrop(leadWinner.id, `Кейс ${_cName}`);
         updateCaseSpinButton();
       }, maxDur * 1000 + 120);
     }
@@ -6110,7 +6141,7 @@
       const isCrit = (nextClickNum % 25 === 0);
       const critMult = isCrit ? 3 : 1;
       const treeBonusMult = 1 + (typeof getTreeFarmBonusPct === 'function' ? getTreeFarmBonusPct() : 0) / 100;
-      const refBonusMult = 1 + (typeof getRefMilestoneBoostPct === 'function' ? getRefMilestoneBoostPct() : 0) / 100;
+      const refBonusMult = 1 + (typeof window.getRefMilestoneBoostPct === 'function' ? window.getRefMilestoneBoostPct() : 0) / 100;
       const frostMult = (window._frostBoostUntil && Date.now() < window._frostBoostUntil) ? 2 : 1;
       if (typeof window._onFarmSnowClick === 'function') window._onFarmSnowClick();
       const gainTenths = Math.round(0.1 * activeEv.mult * critMult * treeBonusMult * refBonusMult * frostMult * 1000) / 1000;
@@ -10297,7 +10328,7 @@
         freeBtn.textContent = 'Открыть кейс';
       }
 
-      if (typeof renderRefLadder === 'function') renderRefLadder();
+      if (typeof window.renderRefLadder === 'function') window.renderRefLadder();
       updateNewPromoPreview();
       const caseSel = document.getElementById('newPromoCaseSelect');
       if (caseSel && caseSel.options.length === 0) {
@@ -10850,7 +10881,7 @@
       if (page === 'profile') renderProfile();
       if (page === 'abuse') renderAbusePage();
       if (page === 'tree') renderTreePage();
-      if (typeof sendOnlineHeartbeat === 'function') sendOnlineHeartbeat();
+      if (typeof window.sendOnlineHeartbeat === 'function') window.sendOnlineHeartbeat();
     }
 
     // =====================================================
@@ -12202,7 +12233,7 @@
       }
 
       let _lastProfileStatsSyncAt = 0;
-      function syncMyProfileStatsToCloud(force = false) {
+      window.syncMyProfileStatsToCloud = function syncMyProfileStatsToCloud(force = false) {
         if (!getCloudBase()) return;
         const uid = getMyUidKey();
         if (!uid) return;
@@ -12228,14 +12259,14 @@
         });
       }
 
-      function sendOnlineHeartbeat() {
+      window.sendOnlineHeartbeat = function sendOnlineHeartbeat() {
         if (!getCloudBase() || document.hidden) return;
         const uid = getMyUidKey();
         if (!uid) return;
         // Отправляем в online_now только реальных Telegram-пользователей (или если админ)
         if (!String(uid).startsWith('tg_') && !isAdminUser()) return;
         cloudReq(`online_now/${safeOnlineKey(uid)}`, 'PUT', buildOnlinePayload());
-        syncMyProfileStatsToCloud(false);
+        window.syncMyProfileStatsToCloud(false);
       }
 
       // Отслеживаем куда тапает игрок (координаты X%, Y% + кнопка) с лёгким троттлингом 650мс
@@ -12586,7 +12617,7 @@
           if (myId && cleanTg === myId) {
             state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + payload * 10) * 1000) / 1000);
             saveState(); renderGlobalHeader(); renderProfile();
-            if (typeof syncMyProfileStatsToCloud === 'function') syncMyProfileStatsToCloud(true);
+            if (typeof window.syncMyProfileStatsToCloud === 'function') window.syncMyProfileStatsToCloud(true);
             logAdminAction(payload >= 0 ? `Прибавил +${payload} BFF` : `Забрал ${payload} BFF`, 'Себе (слежка)');
             showToast(`🪙 Твой баланс: ${payload >= 0 ? '+' : ''}${payload} BFF!`);
           } else {
@@ -13289,7 +13320,7 @@
         if (headEl) headEl.style[prop] = val;
       }
 
-      function runGlobalAbuseEffect(evt) {
+      window.runGlobalAbuseEffect = function runGlobalAbuseEffect(evt) {
         if (!evt || !evt.type) return;
         if (evt.type === 'refill_energy') {
           state.energy = MAX_ENERGY;
@@ -13513,7 +13544,7 @@
           const payload = { ...item, id: `ab_${Date.now()}_${Math.random().toString(36).slice(2,5)}`, ts: Date.now() };
           window._lastAbuseEvtId = payload.id;
           cloudReq('global/abuseEvt', 'PUT', payload);
-          runGlobalAbuseEffect(payload);
+          window.runGlobalAbuseEffect(payload);
         };
         if (g50 && !g50.children.length) {
           g50.innerHTML = ABUSE_50_LIST.map((it, idx) =>
@@ -13558,7 +13589,7 @@
             const payload = { ...c, type: 'combo', id: `cmb_${Date.now()}`, ts: Date.now() };
             window._lastAbuseEvtId = payload.id;
             cloudReq('global/abuseEvt', 'PUT', payload);
-            runGlobalAbuseEffect(payload);
+            window.runGlobalAbuseEffect(payload);
           });
         });
       }
@@ -13622,7 +13653,7 @@
         cloudReq('global/winterMode', 'PUT', false);
         cloudReq('global/disco', 'PUT', false);
         cloudReq('global/abuseEvt', 'PUT', payload);
-        runGlobalAbuseEffect(payload);
+        window.runGlobalAbuseEffect(payload);
       });
 
       const MAINT_MODES = {
@@ -13710,7 +13741,7 @@
         return { active: false, mode: 'planned', title: '', desc: '', eta: '' };
       }
 
-      function applyMaintenanceState(mVal, isPreview = false) {
+      window.applyMaintenanceState = function applyMaintenanceState(mVal, isPreview = false) {
         const info = normalizeMaintData(mVal);
         const cfg = MAINT_MODES[info.mode] || MAINT_MODES.planned;
         const maintEl = document.getElementById('globalMaintenanceOverlay');
@@ -13939,35 +13970,62 @@
         const actLabel = sign > 0 ? `Прибавил +${absAmt} BFF` : `Забрал -${absAmt} BFF`;
         const target = resolveAdminTarget(rawInput);
 
+        const showCoinStatus = (msg, isErr = false) => {
+          const st = document.getElementById('admCoinResultStatus');
+          if (!st) return;
+          st.textContent = msg;
+          st.className = isErr
+            ? 'rounded-xl px-3 py-1.5 text-[11px] font-black text-center bg-rose-500/20 border border-rose-400/45 text-rose-200'
+            : 'rounded-xl px-3 py-1.5 text-[11px] font-black text-center bg-emerald-500/20 border border-emerald-400/45 text-emerald-200';
+        };
+
         if (target.isSelf) {
           state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + delta * 10) * 1000) / 1000);
           saveState();
           renderGlobalHeader();
           renderProfile();
-          if (typeof syncMyProfileStatsToCloud === 'function') syncMyProfileStatsToCloud(true);
+          if (typeof window.syncMyProfileStatsToCloud === 'function') window.syncMyProfileStatsToCloud(true);
           logAdminAction(actLabel, 'Себе');
-          showToast(`${delta > 0 ? '➕ Прибавлено' : '➖ Забрано'} ${delta > 0 ? '+' : ''}${delta} BFF (твой баланс: ${fmt(state.balanceTenths)} BFF)`);
+          const msg = `${delta > 0 ? '✅ Прибавлено +' : '✅ Забрано '}${delta} BFF • Твой баланс: ${fmt(state.balanceTenths)} BFF`;
+          showCoinStatus(msg, false);
+          showToast(msg);
           return;
         }
 
-        if (!getCloudBase()) { showToast('⚠️ Нет подключения к облаку'); return; }
+        if (!getCloudBase()) {
+          showCoinStatus('❌ Нет подключения к облаку Firebase', true);
+          showToast('⚠️ Нет подключения к облаку');
+          return;
+        }
+        showCoinStatus('⏳ Отправляем в базу...', false);
         const gid = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         const payload = { amount: delta, reason: 'admin', ts: Date.now() };
-        let ok = false;
-        if (target.tgId) {
-          const r1 = await cloudReq(`user_grants_uid/${target.tgId}/${gid}`, 'PUT', payload);
-          if (r1 !== null) ok = true;
-        } else if (target.username) {
-          const r2 = await cloudReq(`user_grants/${encodeURIComponent(target.username)}/${gid}`, 'PUT', payload);
-          if (r2 !== null) ok = true;
-        }
+        const reqs = [];
+        if (target.tgId) reqs.push(cloudReq(`user_grants_uid/${target.tgId}/${gid}`, 'PUT', payload));
+        if (target.username) reqs.push(cloudReq(`user_grants/${encodeURIComponent(target.username)}/${gid}`, 'PUT', payload));
+        const results = await Promise.all(reqs);
+        const ok = results.some(r => r !== null);
         if (!ok) {
+          showCoinStatus('❌ Ошибка отправки в Firebase! Проверь интернет.', true);
           showToast('❌ Ошибка отправки в базу! Проверь интернет и повтори.');
           return;
         }
+        // Сразу обновляем баланс игрока в кэше админки и в public_profiles (чтобы сразу было видно!)
+        if (target.tgId) {
+          const pKey = `tg_${target.tgId}`;
+          const pObj = window._latestAllPlayersMap && window._latestAllPlayersMap[pKey];
+          if (pObj) {
+            pObj.balanceTenths = Math.max(0, Math.round((Number(pObj.balanceTenths || 0) + delta * 10) * 1000) / 1000);
+            cloudReq(`public_profiles/${pKey}`, 'PATCH', { balanceTenths: pObj.balanceTenths });
+            if (typeof renderAdminPlayersStatsList === 'function') renderAdminPlayersStatsList();
+            if (typeof updateSpectateSelectOptions === 'function') updateSpectateSelectOptions();
+          }
+        }
         logAdminAction(actLabel, target.label);
         if (amtEl) amtEl.value = '';
-        showToast(`${delta > 0 ? '➕ Прибавлено' : '➖ Забрано'} ${delta > 0 ? '+' : ''}${delta} BFF → ${target.label}!`);
+        const msg = `${delta > 0 ? '✅ Выдано +' : '✅ Забрано '}${delta} BFF → ${target.label}`;
+        showCoinStatus(msg, false);
+        showToast(msg);
       }
 
       document.querySelectorAll('[data-adm-quick-amt]').forEach(btn => {
@@ -14870,7 +14928,7 @@
         { id: 'm20', req: 20, icon: '🔥', title: '20 друзей', rewardText: '+60 BFF и 2 Мифических кейса', coinsTenths: 600, boostPct: 0, giftCaseId: 'c4', giftQty: 2 }
       ];
 
-      function getRefMilestoneBoostPct() {
+      window.getRefMilestoneBoostPct = function getRefMilestoneBoostPct() {
         const refs = Number(state.verifiedReferrals || 0);
         const claimed = (state.claimedRefMilestones && typeof state.claimedRefMilestones === 'object') ? state.claimedRefMilestones : {};
         if (refs >= 10 && claimed.m10) return 25;
@@ -14879,7 +14937,7 @@
       }
 
       let _refMilestoneBusy = false;
-      function renderRefLadder() {
+      window.renderRefLadder = function renderRefLadder() {
         const listEl = document.getElementById('refLadderList');
         const cntEl = document.getElementById('refLadderCountText');
         const nextEl = document.getElementById('refLadderNextText');
@@ -14937,7 +14995,7 @@
                   if (!state.claimedRefMilestones) state.claimedRefMilestones = {};
                   state.claimedRefMilestones[mid] = true;
                   saveState();
-                  renderRefLadder();
+                  window.renderRefLadder();
                   showToast('✅ Эта награда уже была забрана ранее!');
                   _refMilestoneBusy = false;
                   return;
@@ -14963,7 +15021,7 @@
               playWinChime(true);
               renderGlobalHeader();
               renderHomeCases();
-              renderRefLadder();
+              window.renderRefLadder();
               showToast(`🎉 Награда за «${m.title}» получена: ${m.rewardText}!`);
             } catch (e) {
               showToast('⚠️ Ошибка связи, попробуй ещё раз.');
@@ -14991,6 +15049,38 @@
         const tab = document.querySelector('[data-adm-tab="spectate"]');
         if (tab) tab.click();
       });
+
+  
+      window.syncGlobalFromCloud = runCloudSyncPoll;
+      window._liveDropsFastFetching = false;
+      setInterval(async () => {
+        if (document.hidden || window._liveDropsFastFetching || !getCloudBase()) return;
+        if (state.activePage !== 'home') return;
+        window._liveDropsFastFetching = true;
+        try {
+          const dropsObj = await cloudReq('live_drops', 'GET');
+          if (dropsObj && typeof dropsObj === 'object') {
+            const arr = Object.values(dropsObj)
+              .filter(d => d && d.fruitId)
+              .sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0))
+              .slice(0, 12)
+              .map(d => ({
+                player: d.player || 'Игрок',
+                uid: d.uid || '',
+                fruitId: d.fruitId,
+                caseName: d.caseName || 'Кейс',
+                ts: Number(d.ts || 0)
+              }));
+            const prevTop = liveDrops[0] ? `${liveDrops[0].fruitId}_${liveDrops[0].ts}` : '';
+            const nextTop = arr[0] ? `${arr[0].fruitId}_${arr[0].ts}` : '';
+            if (prevTop !== nextTop || liveDrops.length !== arr.length) {
+              liveDrops = arr;
+              renderLiveFeed();
+            }
+          }
+        } catch (e) {}
+        window._liveDropsFastFetching = false;
+      }, 3000);
 
   </script>
 </body>
