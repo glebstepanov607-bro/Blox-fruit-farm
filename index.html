@@ -1191,7 +1191,43 @@
     #fruitClickBtn {
       animation: rainbowGlow 5.5s ease-in-out infinite;
     }
-  </style>
+  
+    /* Clean Admin Panel Accordions */
+    #adminModal details.adm-acc {
+      border-radius: 1rem;
+      background: rgba(5, 12, 26, 0.62);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      overflow: hidden;
+    }
+    #adminModal details.adm-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.8rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 900;
+      color: #f8fafc;
+      user-select: none;
+    }
+    #adminModal details.adm-acc > summary::-webkit-details-marker { display: none; }
+    #adminModal details.adm-acc > summary::after {
+      content: '▾';
+      font-size: 13px;
+      color: #7dd3fc;
+      transition: transform 0.2s ease;
+    }
+    #adminModal details.adm-acc[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    #adminModal details.adm-acc > .adm-acc-body {
+      padding: 0 0.85rem 0.85rem 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+</style>
 </head>
 <body class="pb-14">
   <!-- Морозные сугробы по бокам и снизу экрана -->
@@ -2698,7 +2734,7 @@
       <div class="rounded-2xl p-3.5 bg-white/[0.04] border border-white/10 text-left">
         <div class="text-xs font-black text-white">Эти фрукты не выводятся напрямую (меньше 70 BFF)</div>
         <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
-          Выбери любых своих фруктов из инвентаря — их стоимость сложится. На эту сумму возьми до 5 фруктов от <b class="text-white">70 BFF</b>, которые можно вывести. Остаток зачислим на баланс.
+          Выбери свои фрукты из инвентаря — их стоимость сложится. Если не хватает до <b class="text-white">70 BFF</b> (или дороже), можешь <b class="text-amber-300">добавить монеты с баланса</b>! Остаток вернём на баланс.
         </p>
       </div>
 
@@ -2714,6 +2750,24 @@
         <div id="exchGiveGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-40 overflow-y-auto pr-0.5"></div>
       </div>
 
+      <!-- ДОБАВИТЬ МОНЕТЫ С БАЛАНСА (если не хватает до вывода) -->
+      <div class="rounded-2xl p-3 bg-gradient-to-br from-amber-950/40 to-purple-950/35 border border-amber-400/35 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-black uppercase tracking-wider text-amber-300">🪙 Доплатить монетами BFF</span>
+          <span class="text-[10.5px] font-bold text-slate-300">Баланс: <b id="exchMyBalText" class="text-amber-200 tabular-nums">0</b> BFF</span>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="exchAddCoinsInput" type="text" inputmode="decimal" placeholder="Сколько BFF добавить (напр. 25)" class="flex-1 px-3 py-2 rounded-xl bg-[#090d1b] border border-amber-400/35 text-xs font-bold text-white outline-none focus:border-amber-300" />
+          <button id="exchTopUp70Btn" type="button" class="px-3 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 text-[10.5px] font-black shrink-0 transition">🎯 До 70 BFF</button>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-exch-add-coins="10" class="py-1 rounded-lg bg-white/10 hover:bg-amber-500/25 border border-white/10 text-[10px] font-black text-amber-200">+10 BFF</button>
+          <button type="button" data-exch-add-coins="25" class="py-1 rounded-lg bg-white/10 hover:bg-amber-500/25 border border-white/10 text-[10px] font-black text-amber-200">+25 BFF</button>
+          <button type="button" data-exch-add-coins="max" class="py-1 rounded-lg bg-white/10 hover:bg-amber-500/25 border border-white/10 text-[10px] font-black text-emerald-200">Макс</button>
+          <button type="button" data-exch-add-coins="0" class="py-1 rounded-lg bg-white/10 hover:bg-rose-500/25 border border-white/10 text-[10px] font-black text-rose-200">Сброс</button>
+        </div>
+      </div>
+
       <!-- ПОЛУЧАЕШЬ ДЛЯ ВЫВОДА -->
       <div class="flex flex-col gap-2">
         <div class="flex items-center justify-between gap-2">
@@ -2726,7 +2780,7 @@
       <!-- Остаток на баланс + кнопка ОБМЕНЯТЬ -->
       <div class="pt-2 border-t border-white/10 flex flex-col gap-2.5">
         <div class="flex items-center justify-between text-xs">
-          <span class="text-slate-400 font-bold">На баланс (остаток):</span>
+          <span id="exchChangeLabel" class="text-slate-400 font-bold">На баланс (остаток):</span>
           <span class="font-black text-amber-300 tabular-nums flex items-center gap-1"><span class="bff-coin"></span> <span id="exchChangeText">0</span></span>
         </div>
         <button id="exchConfirmBtn" type="button" disabled class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-sky-500 hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-black uppercase tracking-widest shadow-lg transition">
@@ -2867,13 +2921,12 @@
           <button id="closeAdminBtn" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-500/35 border border-white/10 text-white font-black transition">✕</button>
         </div>
 
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 p-1 rounded-2xl bg-black/55 border border-sky-400/25">
-          <button type="button" data-adm-tab="players" class="py-2 rounded-xl text-[10px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition">👤 Игроки</button>
-          <button type="button" data-adm-tab="economy" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">💰 Баланс</button>
-          <button type="button" data-adm-tab="events" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">❄️ Ивенты</button>
-          <button type="button" data-adm-tab="abuse" class="py-2 rounded-xl text-[10px] font-extrabold text-rose-300 hover:text-white transition">😈 Абьюз</button>
-          <button type="button" data-adm-tab="maintenance" class="py-2 rounded-xl text-[10px] font-extrabold text-amber-300 hover:text-white transition">🛠 Тех. работы</button>
-          <button type="button" data-adm-tab="requests" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">📋 Заявки</button>
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 p-1.5 rounded-2xl bg-black/60 border border-sky-400/25">
+          <button type="button" data-adm-tab="players" class="py-2.5 rounded-xl text-[11px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition">👤 Игроки</button>
+          <button type="button" data-adm-tab="spectate" class="py-2.5 rounded-xl text-[11px] font-extrabold text-cyan-300 hover:text-white transition">👁 Слежка</button>
+          <button type="button" data-adm-tab="events" class="py-2.5 rounded-xl text-[11px] font-extrabold text-slate-200 hover:text-white transition">❄️ Ивенты</button>
+          <button type="button" data-adm-tab="maintenance" class="py-2.5 rounded-xl text-[11px] font-extrabold text-amber-300 hover:text-white transition">🛠 Тех. работы</button>
+          <button type="button" data-adm-tab="requests" class="py-2.5 rounded-xl text-[11px] font-extrabold text-slate-200 hover:text-white transition col-span-2 sm:col-span-1">📋 Логи и заявки</button>
         </div>
 
         <input id="admQuickSearchInput" type="search" placeholder="🔎 Быстрый поиск функции (бан, клики, инвентарь, кейс...)" class="w-full px-3 py-2 rounded-xl bg-[#071122] border border-sky-400/30 text-xs font-bold text-white placeholder:text-slate-400 outline-none focus:border-sky-400" />
@@ -2893,36 +2946,10 @@
         </div>
       </div>
 
-      <!-- 0.22 Быстрый запуск слежки за экраном игрока -->
-      <div class="rounded-2xl p-3.5 bg-gradient-to-br from-cyan-950/60 to-blue-950/50 border border-cyan-400/50 flex flex-col gap-2">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-black uppercase text-cyan-300 flex items-center gap-1.5">👁 LIVE-слежка за игроком</div>
-          <span class="text-[9.5px] font-bold text-cyan-200/80">Экран + клики + 2 прикола</span>
-        </div>
-        <div class="flex gap-1.5">
-          <select id="admSpectateSelect" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-[#071324] border border-cyan-400/35 text-xs font-bold text-white outline-none">
-            <option value="">Выбери игрока из списка...</option>
-          </select>
-          <button id="admStartSpectateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:brightness-110 text-slate-950 text-xs font-black shrink-0 shadow-lg">👁 Следить</button>
-        </div>
-        <div class="flex gap-1.5">
-          <input id="admSpectateManualInput" type="text" placeholder="Или введи @username / ID игрока для слежки..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-[11px] font-bold text-white outline-none focus:border-cyan-400" />
-        </div>
-      </div>
-
-      <!-- 0.25 LIVE-монитор: кто прямо сейчас сидит в веб-приложении и где играет -->
-      <div class="rounded-2xl p-3.5 bg-gradient-to-br from-emerald-950/45 to-sky-950/35 border border-emerald-400/40 flex flex-col gap-2">
-        <div class="flex items-center justify-between gap-2">
-          <div class="text-xs font-black uppercase text-emerald-300 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            🟢 Кто сейчас играет (LIVE)
-          </div>
-          <button id="admRefreshOnlineBtn" type="button" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-black text-emerald-200">↻ Обновить</button>
-        </div>
-        <div id="admOnlineNowBox" class="flex flex-col gap-1.5 max-h-48 overflow-y-auto text-xs">
-          <div class="text-[11px] text-slate-400 text-center py-2">Загрузка онлайна...</div>
-        </div>
-      </div>
+      <button type="button" id="admJumpSpectateBtn" class="w-full py-2.5 px-3.5 rounded-2xl bg-gradient-to-r from-cyan-500/25 to-sky-500/20 hover:brightness-125 border border-cyan-400/45 flex items-center justify-between text-xs font-black text-cyan-200 transition">
+        <span>👁 Открыть вкладку «Слежка за игроками»</span>
+        <span class="text-[10px] px-2 py-0.5 rounded-lg bg-cyan-500/25 text-cyan-100">LIVE →</span>
+      </button>
 
       <!-- 0.3 Управление админами (ТОЛЬКО для главного админа) -->
       <div id="admManageAdminsCard" class="hidden rounded-2xl p-3.5 bg-gradient-to-br from-amber-950/55 to-rose-950/45 border border-amber-400/45 flex flex-col gap-2.5">
@@ -2996,17 +3023,28 @@
       </div>
 
       <!-- 0.6 Выдать / Забрать монеты игроку по @юзу, ID или себе -->
-      <div class="rounded-2xl p-3.5 bg-black/45 border border-emerald-400/35 flex flex-col gap-2">
-        <div class="text-xs font-black uppercase text-emerald-300">💸 Прибавить / Забрать BFF (по @юзу, ID или себе)</div>
+      <div class="rounded-2xl p-3.5 bg-gradient-to-br from-emerald-950/55 via-[#091529] to-rose-950/35 border border-emerald-400/45 flex flex-col gap-2.5 shadow-lg">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-black uppercase text-emerald-300">💰 Выдать или забрать BFF</div>
+          <span class="text-[10px] font-bold text-slate-400">Работает мгновенно</span>
+        </div>
+        <select id="admQuickCoinTargetSelect" class="w-full px-3 py-2 rounded-xl bg-[#071324] border border-emerald-400/35 text-xs font-bold text-white outline-none">
+          <option value="">🙋 Себе (мой баланс)</option>
+        </select>
         <div class="flex gap-1.5">
-          <input id="admGiveUserNickInput" type="text" maxlength="40" placeholder="@username / ID (пусто = себе)" class="flex-1 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
-          <input id="admGiveUserAmtInput" type="text" inputmode="decimal" placeholder="Сумма BFF" class="w-24 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+          <input id="admGiveUserNickInput" type="text" maxlength="40" placeholder="Или введи @ник / ID / имя (пусто = себе)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#071324] border border-white/15 text-xs font-bold text-white outline-none focus:border-emerald-400" />
+          <input id="admGiveUserAmtInput" type="text" inputmode="decimal" placeholder="Сумма BFF" class="w-28 px-3 py-2 rounded-xl bg-[#071324] border border-amber-400/35 text-xs font-black text-amber-200 outline-none focus:border-amber-300" />
         </div>
-        <div class="grid grid-cols-2 gap-1.5">
-          <button id="admGiveUserBtn" type="button" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase transition">➕ Прибавить BFF</button>
-          <button id="admTakeUserBtn" type="button" class="py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase transition">➖ Забрать BFF</button>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-adm-quick-amt="10" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-500/25 text-[10.5px] font-black text-amber-200">10 BFF</button>
+          <button type="button" data-adm-quick-amt="50" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-500/25 text-[10.5px] font-black text-amber-200">50 BFF</button>
+          <button type="button" data-adm-quick-amt="100" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-500/25 text-[10.5px] font-black text-amber-200">100 BFF</button>
+          <button type="button" data-adm-quick-amt="1000" class="py-1.5 rounded-lg bg-white/10 hover:bg-amber-500/25 text-[10.5px] font-black text-amber-200">1000 BFF</button>
         </div>
-        <div class="text-[10px] text-slate-400">Оставь поле ника пустым — изменится твой баланс. Работают и @username, и цифровой Telegram ID.</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="admGiveUserBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase transition shadow">➕ Прибавить BFF</button>
+          <button id="admTakeUserBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-500 hover:brightness-110 text-white text-xs font-black uppercase transition shadow">➖ Забрать BFF</button>
+        </div>
       </div>
 
       <!-- 0.65 Выдать бесплатные кейсы игроку (по @юзу, ID или себе) -->
@@ -3098,10 +3136,10 @@
         <input id="admPlayerSearchInput" type="text" placeholder="🔍 Поиск игрока по нику, имени или ID..." class="w-full px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none focus:border-sky-400" />
         <div id="admPlayersLiveList" class="flex flex-col gap-1.5 max-h-64 overflow-y-auto text-xs"></div>
       </div>
-      </div>
+            <details class="adm-acc">
+        <summary>🎁 Фрукты, промокоды и расширенный баланс</summary>
+        <div class="adm-acc-body">
 
-      <!-- TAB 2: БАЛАНС, ФРУКТЫ И ПРОМОКОДЫ -->
-      <div data-adm-section="economy" class="hidden flex-col gap-3">
       <!-- 1. Баланс -->
       <div class="rounded-2xl p-3.5 bg-black/45 border border-amber-400/25 flex flex-col gap-2.5">
         <div class="text-xs font-black uppercase text-amber-300">💰 Управление балансом</div>
@@ -3149,6 +3187,47 @@
         <div class="pt-1 border-t border-white/10">
           <div class="text-[10px] font-black uppercase text-slate-400 mb-1.5">📋 Промокоды и кто активировал</div>
           <div id="admPromosLogList" class="flex flex-col gap-2 max-h-52 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      
+        </div>
+      </details>
+      </div>
+
+      <!-- TAB 1.5: 👁 СЛЕЖКА ЗА ИГРОКАМИ (ОТДЕЛЬНАЯ ВКЛАДКА) -->
+      <div data-adm-section="spectate" class="hidden flex-col gap-3">
+        <div class="rounded-2xl p-3 bg-cyan-950/40 border border-cyan-400/35 text-[11px] text-cyan-100/90 leading-snug">
+          👁 Выбери любого игрока онлайн или из списка ниже, чтобы в реальном времени видеть его экран, клики, баланс и управлять шансом/монетами/приколами.
+        </div>
+      <!-- 0.22 Быстрый запуск слежки за экраном игрока -->
+      <div class="rounded-2xl p-3.5 bg-gradient-to-br from-cyan-950/60 to-blue-950/50 border border-cyan-400/50 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-black uppercase text-cyan-300 flex items-center gap-1.5">👁 LIVE-слежка за игроком</div>
+          <span class="text-[9.5px] font-bold text-cyan-200/80">Экран + клики + 2 прикола</span>
+        </div>
+        <div class="flex gap-1.5">
+          <select id="admSpectateSelect" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-[#071324] border border-cyan-400/35 text-xs font-bold text-white outline-none">
+            <option value="">Выбери игрока из списка...</option>
+          </select>
+          <button id="admStartSpectateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:brightness-110 text-slate-950 text-xs font-black shrink-0 shadow-lg">👁 Следить</button>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="admSpectateManualInput" type="text" placeholder="Или введи @username / ID игрока для слежки..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-[11px] font-bold text-white outline-none focus:border-cyan-400" />
+        </div>
+      </div>
+
+      <!-- 0.25 LIVE-монитор: кто прямо сейчас сидит в веб-приложении и где играет -->
+      <div class="rounded-2xl p-3.5 bg-gradient-to-br from-emerald-950/45 to-sky-950/35 border border-emerald-400/40 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-black uppercase text-emerald-300 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            🟢 Кто сейчас играет (LIVE)
+          </div>
+          <button id="admRefreshOnlineBtn" type="button" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-black text-emerald-200">↻ Обновить</button>
+        </div>
+        <div id="admOnlineNowBox" class="flex flex-col gap-1.5 max-h-48 overflow-y-auto text-xs">
+          <div class="text-[11px] text-slate-400 text-center py-2">Загрузка онлайна...</div>
         </div>
       </div>
 
@@ -3223,10 +3302,10 @@
         </div>
       </div>
 
-      </div>
+            <details class="adm-acc">
+        <summary>😈 Безопасные приколы и комбо-эффекты</summary>
+        <div class="adm-acc-body">
 
-      <!-- TAB 4: 50 АДМИН-АБЬЮЗОВ + 10 ПРИКОЛОВ (60 ГЛОБАЛЬНЫХ КНОПОК!) -->
-      <div data-adm-section="abuse" class="hidden flex-col gap-3">
         <div class="flex items-center justify-between gap-2">
           <div class="text-xs font-black uppercase text-rose-300">😈 50 Админ-Абьюзов + 20 Приколов</div>
           <button id="admResetAllAbuseBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10px] font-black uppercase shadow">🧼 Сбросить всё</button>
@@ -3238,6 +3317,9 @@
         <div id="admPranks10Grid" class="grid grid-cols-2 gap-1.5"></div>
         <div class="text-[10px] font-black uppercase text-amber-300 pt-2 border-t border-white/10">💥 Безопасные КОМБО-режимы</div>
         <div id="admCombos10Grid" class="grid grid-cols-2 gap-1.5"></div>
+      
+        </div>
+      </details>
       </div>
 
       <!-- TAB 5: ТЕХНИЧЕСКИЕ РАБОТЫ -->
@@ -12446,6 +12528,14 @@
           `<option value="${escapeHtml(p.key)}">${p.online ? '🟢' : '⚪'} ${escapeHtml(p.name)}${p.tgId ? ' (ID:' + escapeHtml(String(p.tgId)) + ')' : ''} — ${fmt(p.bal)} BFF</option>`
         ).join('');
         if (prevVal && merged.has(prevVal)) sel.value = prevVal;
+        const coinSel = document.getElementById('admQuickCoinTargetSelect');
+        if (coinSel) {
+          const prevC = coinSel.value;
+          coinSel.innerHTML = '<option value="">🙋 Себе (мой баланс)</option>' + list.map(p =>
+            `<option value="${escapeHtml(p.key)}">${p.online ? '🟢' : '⚪'} ${escapeHtml(p.name)}${p.tgId ? ' (ID:' + escapeHtml(String(p.tgId)) + ')' : ''} — ${fmt(p.bal)} BFF</option>`
+          ).join('');
+          if (prevC && merged.has(prevC)) coinSel.value = prevC;
+        }
       }
 
       document.getElementById('admStartSpectateBtn')?.addEventListener('click', () => {
@@ -12491,9 +12581,25 @@
           if (uname) await cloudReq(`user_luck/${encodeURIComponent(uname)}`, 'PUT', { mult: payload, ts: Date.now() });
           logAdminAction(`Установил удачу ×${payload}`, specTargetObj.name); showToast(`🎯 Игроку ${specTargetObj.name} выставлена удача ×${payload}!`);
         } else if (kind === 'coins') {
-          if (tgId) await cloudReq(`user_grants_uid/${tgId}/${gid}`, 'PUT', { amount: payload, reason: 'admin', ts: Date.now() });
-          else if (uname) await cloudReq(`user_grants/${encodeURIComponent(uname)}/${gid}`, 'PUT', { amount: payload, reason: 'admin', ts: Date.now() });
-          logAdminAction(payload >= 0 ? `Прибавил +${payload} BFF` : `Забрал ${payload} BFF`, specTargetObj.name); showToast(`🪙 Игроку ${specTargetObj.name}: ${payload >= 0 ? '+' : ''}${payload} BFF!`);
+          const myId = String(getMyNumericTgId() || '');
+          const cleanTg = String(tgId || (specTargetUid || '').replace(/^tg_/, '')).trim();
+          if (myId && cleanTg === myId) {
+            state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + payload * 10) * 1000) / 1000);
+            saveState(); renderGlobalHeader(); renderProfile();
+            if (typeof syncMyProfileStatsToCloud === 'function') syncMyProfileStatsToCloud(true);
+            logAdminAction(payload >= 0 ? `Прибавил +${payload} BFF` : `Забрал ${payload} BFF`, 'Себе (слежка)');
+            showToast(`🪙 Твой баланс: ${payload >= 0 ? '+' : ''}${payload} BFF!`);
+          } else {
+            let sent = false;
+            if (/^\d+$/.test(cleanTg)) {
+              sent = (await cloudReq(`user_grants_uid/${cleanTg}/${gid}`, 'PUT', { amount: payload, reason: 'admin', ts: Date.now() })) !== null;
+            } else if (uname) {
+              sent = (await cloudReq(`user_grants/${encodeURIComponent(uname)}/${gid}`, 'PUT', { amount: payload, reason: 'admin', ts: Date.now() })) !== null;
+            }
+            if (!sent) { showToast('❌ Ошибка отправки монет игроку!'); return; }
+            logAdminAction(payload >= 0 ? `Прибавил +${payload} BFF` : `Забрал ${payload} BFF`, specTargetObj.name);
+            showToast(`🪙 Игроку ${specTargetObj.name}: ${payload >= 0 ? '+' : ''}${payload} BFF!`);
+          }
         } else if (kind === 'prank') {
           const pObj = { id: gid, type: payload, ts: Date.now() };
           if (tgId) await cloudReq(`user_pranks_uid/${tgId}`, 'PUT', pObj);
@@ -13041,11 +13147,14 @@
       document.querySelectorAll('[data-adm-tab]').forEach(tabBtn => {
         tabBtn.addEventListener('click', () => {
           const target = tabBtn.dataset.admTab;
+          if (target === 'spectate' && isAdminUser() && getCloudBase()) {
+            cloudReq('online_now', 'GET').then(o => renderAdminOnlineNow(o)).catch(() => {});
+          }
           document.querySelectorAll('[data-adm-tab]').forEach(b => {
             const active = b.dataset.admTab === target;
             b.className = active
-              ? 'py-2 rounded-xl text-[10px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition'
-              : 'py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition';
+              ? 'py-2.5 rounded-xl text-[11px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition' + (b.dataset.admTab === 'requests' ? ' col-span-2 sm:col-span-1' : '')
+              : 'py-2.5 rounded-xl text-[11px] font-extrabold text-slate-200 hover:text-white transition' + (b.dataset.admTab === 'requests' ? ' col-span-2 sm:col-span-1' : '');
           });
           document.querySelectorAll('[data-adm-section]').forEach(sec => {
             const show = sec.dataset.admSection === target;
@@ -13777,43 +13886,100 @@
       });
 
       // Bulletproof Give / Take BFF by @username, Telegram ID, or self (empty target)
+      function resolveAdminTarget(rawInput) {
+        const s = String(rawInput || '').trim();
+        if (!s) return { isSelf: true, tgId: getMyNumericTgId(), username: getMyCleanUsername(), label: 'Себе' };
+        const clean = s.replace(/^@/, '').trim();
+        const lower = clean.toLowerCase();
+        const strippedTg = lower.startsWith('tg_') && /^\d+$/.test(lower.slice(3)) ? lower.slice(3) : clean;
+        const myId = String(getMyNumericTgId() || '');
+        const myUn = String(getMyCleanUsername() || '');
+
+        if ((myId && strippedTg === myId) || (myUn && lower === myUn)) {
+          return { isSelf: true, tgId: myId, username: myUn, label: 'Себе' };
+        }
+        if (/^\d+$/.test(strippedTg)) {
+          return { isSelf: false, tgId: strippedTg, username: '', label: `ID ${strippedTg}` };
+        }
+        const pools = [window._latestOnlineMap || {}, window._latestAllPlayersMap || {}];
+        for (const pool of pools) {
+          for (const [k, p] of Object.entries(pool)) {
+            if (!p) continue;
+            const pId = String(p.tgId || k.replace(/^tg_/, '')).trim();
+            const pUn = String(p.username || '').replace(/^@/, '').toLowerCase().trim();
+            const pNm = String(p.name || '').replace(/^@/, '').toLowerCase().trim();
+            if (lower === pUn || lower === pNm || strippedTg === pId || lower === k.toLowerCase()) {
+              if ((myId && pId === myId) || (myUn && pUn && pUn === myUn)) {
+                return { isSelf: true, tgId: myId, username: myUn, label: 'Себе' };
+              }
+              return {
+                isSelf: false,
+                tgId: /^\d+$/.test(pId) ? pId : '',
+                username: pUn || '',
+                label: p.name || (pUn ? `@${pUn}` : `ID ${pId}`)
+              };
+            }
+          }
+        }
+        return { isSelf: false, tgId: '', username: lower.replace(/\s+/g, ''), label: `@${clean}` };
+      }
+
       async function handleAdminTransferCoins(sign) {
         if (!isAdminUser()) return;
+        const selEl = document.getElementById('admQuickCoinTargetSelect');
         const nickEl = document.getElementById('admGiveUserNickInput');
         const amtEl = document.getElementById('admGiveUserAmtInput');
-        const rawTarget = (nickEl?.value || '').trim().replace(/^@/, '').replace(/\s+/g, '');
+        const rawInput = (nickEl?.value || '').trim() || (selEl?.value || '').trim();
         const absAmt = Math.abs(parseAdmNum(amtEl?.value));
         if (!absAmt || absAmt <= 0) {
-          showToast('⚠️ Введи корректную сумму BFF (больше 0)!');
+          showToast('⚠️ Введи сумму BFF (или нажми 10 / 50 / 100 / 1000)!');
           return;
         }
         const delta = sign > 0 ? absAmt : -absAmt;
         const actLabel = sign > 0 ? `Прибавил +${absAmt} BFF` : `Забрал -${absAmt} BFF`;
+        const target = resolveAdminTarget(rawInput);
 
-        // Пустой ник = изменяем баланс себе!
-        if (!rawTarget) {
+        if (target.isSelf) {
           state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + delta * 10) * 1000) / 1000);
-          saveState(); renderGlobalHeader(); renderProfile();
+          saveState();
+          renderGlobalHeader();
+          renderProfile();
+          if (typeof syncMyProfileStatsToCloud === 'function') syncMyProfileStatsToCloud(true);
           logAdminAction(actLabel, 'Себе');
-          showToast(`💰 Твой баланс: ${delta > 0 ? '+' : ''}${delta} BFF!`);
+          showToast(`${delta > 0 ? '➕ Прибавлено' : '➖ Забрано'} ${delta > 0 ? '+' : ''}${delta} BFF (твой баланс: ${fmt(state.balanceTenths)} BFF)`);
           return;
         }
+
         if (!getCloudBase()) { showToast('⚠️ Нет подключения к облаку'); return; }
         const gid = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-        const isNumericId = /^\d+$/.test(rawTarget);
-        const path = isNumericId
-          ? `user_grants_uid/${rawTarget}/${gid}`
-          : `user_grants/${encodeURIComponent(rawTarget.toLowerCase())}/${gid}`;
-        const res = await cloudReq(path, 'PUT', { amount: delta, reason: 'admin', ts: Date.now() });
-        if (res === null) {
-          showToast('❌ Ошибка отправки в облако — проверь интернет и попробуй снова!');
+        const payload = { amount: delta, reason: 'admin', ts: Date.now() };
+        let ok = false;
+        if (target.tgId) {
+          const r1 = await cloudReq(`user_grants_uid/${target.tgId}/${gid}`, 'PUT', payload);
+          if (r1 !== null) ok = true;
+        } else if (target.username) {
+          const r2 = await cloudReq(`user_grants/${encodeURIComponent(target.username)}/${gid}`, 'PUT', payload);
+          if (r2 !== null) ok = true;
+        }
+        if (!ok) {
+          showToast('❌ Ошибка отправки в базу! Проверь интернет и повтори.');
           return;
         }
-        const tgtLabel = isNumericId ? `ID ${rawTarget}` : `@${rawTarget}`;
-        logAdminAction(actLabel, tgtLabel);
+        logAdminAction(actLabel, target.label);
         if (amtEl) amtEl.value = '';
-        showToast(`${delta > 0 ? '➕ Прибавлено' : '➖ Забрано'} ${delta > 0 ? '+' : ''}${delta} BFF (${tgtLabel})!`);
+        showToast(`${delta > 0 ? '➕ Прибавлено' : '➖ Забрано'} ${delta > 0 ? '+' : ''}${delta} BFF → ${target.label}!`);
       }
+
+      document.querySelectorAll('[data-adm-quick-amt]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById('admGiveUserAmtInput');
+          if (inp) inp.value = btn.dataset.admQuickAmt || '';
+        });
+      });
+      document.getElementById('admQuickCoinTargetSelect')?.addEventListener('change', (e) => {
+        const nickEl = document.getElementById('admGiveUserNickInput');
+        if (nickEl) nickEl.value = e.target.value ? e.target.value.replace(/^tg_/, '') : '';
+      });
       document.getElementById('admGiveUserBtn')?.addEventListener('click', () => handleAdminTransferCoins(1));
       document.getElementById('admTakeUserBtn')?.addEventListener('click', () => handleAdminTransferCoins(-1));
 
@@ -14049,6 +14215,9 @@
       window.openWithdrawExchangeModal = function(preselectUid = null) {
         exchSelectedGiveUids = new Set();
         exchSelectedGetIds = [];
+        window._exchAddedCoinsTenths = 0;
+        const addInp = document.getElementById('exchAddCoinsInput');
+        if (addInp) addInp.value = '';
         if (preselectUid && state.inventory.some(x => x.uid === preselectUid)) {
           exchSelectedGiveUids.add(preselectUid);
         }
@@ -14102,8 +14271,15 @@
           }).join('');
         }
 
+        const maxBalTenths = Math.max(0, Math.floor(Number(state.balanceTenths || 0)));
+        const addedCoinsTenths = Math.max(0, Math.min(maxBalTenths, Math.round(Number(window._exchAddedCoinsTenths || 0))));
+        window._exchAddedCoinsTenths = addedCoinsTenths;
+        const myBalEl = document.getElementById('exchMyBalText');
+        if (myBalEl) myBalEl.textContent = fmt(maxBalTenths);
+
+        const totalBudgetTenths = giveTotalTenths + addedCoinsTenths;
         const getTotalTenths = exchSelectedGetIds.reduce((sum, fid) => sum + getFruit(fid).priceTenths, 0);
-        const remainingTenths = giveTotalTenths - getTotalTenths;
+        const remainingTenths = totalBudgetTenths - getTotalTenths;
 
         const targets = [...FRUITS, ...SKIN_FRUITS].filter(f => f.priceTenths >= 700).sort((a, b) => a.priceTenths - b.priceTenths);
         getGrid.innerHTML = targets.map(f => {
@@ -14120,13 +14296,25 @@
           `;
         }).join('');
 
-        document.getElementById('exchGiveTotalText').textContent = fmt(giveTotalTenths);
+        document.getElementById('exchGiveTotalText').textContent = addedCoinsTenths > 0
+          ? `${fmt(giveTotalTenths)} + ${fmt(addedCoinsTenths)} 🪙`
+          : fmt(giveTotalTenths);
         document.getElementById('exchGetTotalText').textContent = fmt(getTotalTenths);
         document.getElementById('exchGetCountText').textContent = `${exchSelectedGetIds.length}/5`;
-        document.getElementById('exchChangeText').textContent = fmt(Math.max(0, remainingTenths));
+
+        const netCoinsDelta = giveTotalTenths - getTotalTenths; // < 0 means spending coins from balance, > 0 means refunding change
+        const chLbl = document.getElementById('exchChangeLabel');
+        const chVal = document.getElementById('exchChangeText');
+        if (netCoinsDelta < 0 && exchSelectedGetIds.length > 0) {
+          if (chLbl) chLbl.textContent = 'Спишется с баланса (доплата):';
+          if (chVal) { chVal.textContent = `-${fmt(-netCoinsDelta)}`; chVal.className = 'text-rose-300'; }
+        } else {
+          if (chLbl) chLbl.textContent = 'На баланс (остаток):';
+          if (chVal) { chVal.textContent = fmt(Math.max(0, netCoinsDelta)); chVal.className = 'text-amber-300'; }
+        }
 
         const confirmBtn = document.getElementById('exchConfirmBtn');
-        const canExchange = exchSelectedGiveUids.size > 0 && exchSelectedGetIds.length > 0 && remainingTenths >= 0;
+        const canExchange = exchSelectedGiveUids.size > 0 && exchSelectedGetIds.length > 0 && remainingTenths >= 0 && (-netCoinsDelta <= maxBalTenths);
         if (confirmBtn) confirmBtn.disabled = !canExchange;
 
         giveGrid.querySelectorAll('[data-exch-inc]').forEach(btn => {
@@ -14144,7 +14332,7 @@
               exchSelectedGiveUids.delete(remUid);
               let newGive = 0;
               exchSelectedGiveUids.forEach(u => { const it = state.inventory.find(x => x.uid === u); if (it) newGive += getFruit(it.fruitId).priceTenths; });
-              while (exchSelectedGetIds.reduce((s, id) => s + getFruit(id).priceTenths, 0) > newGive && exchSelectedGetIds.length) {
+              while (exchSelectedGetIds.reduce((s, id) => s + getFruit(id).priceTenths, 0) > (newGive + (window._exchAddedCoinsTenths || 0)) && exchSelectedGetIds.length) {
                 exchSelectedGetIds.pop();
               }
               renderWithdrawExchangeModal();
@@ -14160,7 +14348,11 @@
             } else {
               const f = getFruit(fid);
               if (exchSelectedGetIds.length >= 5) { showToast('⚠️ Максимум 5 фруктов за один обмен'); return; }
-              if (remainingTenths < f.priceTenths) { showToast(`⚠️ Не хватает стоимости! Выбери ещё фрукты в «Отдаёшь» (нужно ${fmt(f.priceTenths)} BFF)`); return; }
+              if (remainingTenths < f.priceTenths) {
+                const lack = f.priceTenths - remainingTenths;
+                showToast(`⚠️ Не хватает ${fmt(lack)} BFF! Добавь фрукты или доплати монетами с баланса.`);
+                return;
+              }
               exchSelectedGetIds.push(fid);
             }
             renderWithdrawExchangeModal();
@@ -14182,6 +14374,56 @@
         if (pm) { pm.classList.add('hidden'); pm.classList.remove('flex'); }
         openWithdrawExchangeModal();
       });
+      function setExchAddedCoinsTenths(tenths) {
+        const maxBal = Math.max(0, Math.floor(Number(state.balanceTenths || 0)));
+        const clamped = Math.max(0, Math.min(maxBal, Math.round(Number(tenths) || 0)));
+        window._exchAddedCoinsTenths = clamped;
+        const inp = document.getElementById('exchAddCoinsInput');
+        if (inp) inp.value = clamped > 0 ? String(Math.round(clamped) / 10) : '';
+        // Снимаем цели, если после уменьшения монет перестало хватать бюджета
+        let giveFruits = 0;
+        exchSelectedGiveUids.forEach(u => { const it = state.inventory.find(x => x.uid === u); if (it) giveFruits += getFruit(it.fruitId).priceTenths; });
+        while (exchSelectedGetIds.reduce((s, id) => s + getFruit(id).priceTenths, 0) > (giveFruits + clamped) && exchSelectedGetIds.length) {
+          exchSelectedGetIds.pop();
+        }
+        renderWithdrawExchangeModal();
+      }
+
+      document.getElementById('exchAddCoinsInput')?.addEventListener('input', (e) => {
+        const cleaned = String(e.target.value || '').trim().replace(',', '.').replace(/\s+/g, '');
+        const bff = parseFloat(cleaned);
+        const maxBal = Math.max(0, Math.floor(Number(state.balanceTenths || 0)));
+        const t = Number.isFinite(bff) && bff > 0 ? Math.min(maxBal, Math.round(bff * 10)) : 0;
+        window._exchAddedCoinsTenths = t;
+        renderWithdrawExchangeModal();
+      });
+
+      document.getElementById('exchTopUp70Btn')?.addEventListener('click', () => {
+        let giveFruits = 0;
+        exchSelectedGiveUids.forEach(u => { const it = state.inventory.find(x => x.uid === u); if (it) giveFruits += getFruit(it.fruitId).priceTenths; });
+        const need = Math.max(0, 700 - giveFruits);
+        if (need <= 0) {
+          showToast('✅ Фруктов уже хватает на 70+ BFF!');
+          return;
+        }
+        if (Number(state.balanceTenths || 0) < need) {
+          setExchAddedCoinsTenths(state.balanceTenths || 0);
+          showToast(`⚠️ Добавил весь баланс (${fmt(state.balanceTenths || 0)} BFF), до 70 BFF нужно ещё ${fmt(need - (state.balanceTenths || 0))}.`);
+          return;
+        }
+        setExchAddedCoinsTenths(need);
+        showToast(`🎯 Добавлено +${fmt(need)} BFF с баланса — теперь ровно 70 BFF!`);
+      });
+
+      document.querySelectorAll('[data-exch-add-coins]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.exchAddCoins;
+          if (val === '0') setExchAddedCoinsTenths(0);
+          else if (val === 'max') setExchAddedCoinsTenths(state.balanceTenths || 0);
+          else setExchAddedCoinsTenths((window._exchAddedCoinsTenths || 0) + Math.round(Number(val) * 10));
+        });
+      });
+
       document.getElementById('exchConfirmBtn')?.addEventListener('click', () => {
         let giveTotal = 0;
         const toRemove = [...exchSelectedGiveUids];
@@ -14189,17 +14431,26 @@
           const it = state.inventory.find(x => x.uid === uid);
           if (it) giveTotal += getFruit(it.fruitId).priceTenths;
         });
+        const maxBal = Math.max(0, Math.floor(Number(state.balanceTenths || 0)));
+        const addedCoins = Math.max(0, Math.min(maxBal, Math.round(Number(window._exchAddedCoinsTenths || 0))));
         const getTotal = exchSelectedGetIds.reduce((s, fid) => s + getFruit(fid).priceTenths, 0);
-        if (!toRemove.length || !exchSelectedGetIds.length || giveTotal < getTotal) return;
+        const totalBudget = giveTotal + addedCoins;
+        const coinsNeeded = Math.max(0, getTotal - giveTotal);
+        if (!toRemove.length || !exchSelectedGetIds.length || totalBudget < getTotal || coinsNeeded > maxBal) return;
 
         state.inventory = state.inventory.filter(x => !exchSelectedGiveUids.has(x.uid));
         exchSelectedGetIds.forEach(fid => {
           state.inventory.unshift({ uid: 'exch_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), fruitId: fid });
         });
-        const change = Math.max(0, giveTotal - getTotal);
-        if (change > 0) {
-          state.balanceTenths = Math.round((state.balanceTenths + change) * 1000) / 1000;
+        if (coinsNeeded > 0) {
+          state.balanceTenths = Math.max(0, Math.round((state.balanceTenths - coinsNeeded) * 1000) / 1000);
+        } else {
+          const change = Math.max(0, giveTotal - getTotal);
+          if (change > 0) {
+            state.balanceTenths = Math.round((state.balanceTenths + change) * 1000) / 1000;
+          }
         }
+        window._exchAddedCoinsTenths = 0;
         saveState();
         launchConfetti(36);
         playWinChime(true);
@@ -14733,6 +14984,12 @@
         } else {
           window.open(tgShare, '_blank');
         }
+      });
+
+  
+      document.getElementById('admJumpSpectateBtn')?.addEventListener('click', () => {
+        const tab = document.querySelector('[data-adm-tab="spectate"]');
+        if (tab) tab.click();
       });
 
   </script>
