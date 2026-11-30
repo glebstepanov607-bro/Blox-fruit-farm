@@ -1860,6 +1860,23 @@
       <!-- PAGE 6: КВЕСТЫ (BLOX FRUITS QUEST BOARD) -->
       <!-- ===================================== -->
       <section id="page-quests" class="page-section hidden flex-col gap-4">
+        <!-- НОВОЕ ОБНОВЛЕНИЕ: 🏆 ЗИМНИЙ БОЕВОЙ ПРОПУСК 2027 (5 уровней наград!) -->
+        <div class="rounded-3xl p-4 sm:p-5 border border-cyan-300/45 bg-gradient-to-br from-[#07213a] via-[#0c1d38] to-[#13142c] shadow-[0_12px_34px_rgba(56,189,248,0.22)] flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/45 text-[10px] font-black uppercase text-cyan-200">
+                ❄️ НОВОЕ ОБНОВЛЕНИЕ • WINTER PASS 2027
+              </div>
+              <h3 class="text-lg font-black text-white mt-1">🏆 Зимний Боевой Пропуск</h3>
+              <p class="text-[11px] text-slate-300">1 клик = 1 XP • 1 кейс = 25 XP. Прокачивай пропуск и забирай награды!</p>
+            </div>
+            <div class="px-3.5 py-2 rounded-2xl bg-black/45 border border-cyan-300/35 text-right">
+              <div class="text-[9px] font-bold uppercase text-cyan-200">Твой опыт</div>
+              <div id="winterPassXpText" class="text-base font-black text-amber-300 tabular-nums">0 XP</div>
+            </div>
+          </div>
+          <div id="winterPassLevelsGrid" class="grid grid-cols-1 sm:grid-cols-5 gap-2"></div>
+        </div>
         <div
           class="rounded-3xl p-5 sm:p-6 border border-amber-400/25 relative overflow-hidden shadow-2xl"
           style="background: radial-gradient(circle at 85% 20%, rgba(250,204,21,0.28) 0%, transparent 48%), radial-gradient(circle at 12% 85%, rgba(168,85,247,0.30) 0%, transparent 52%), linear-gradient(135deg, #171128 0%, #100d1c 60%, #1c132d 100%);"
@@ -2694,6 +2711,102 @@
     </div>
   </div>
 
+  <!-- ADMIN SPECTATE PLAYER MODAL (Слежка за экраном игрока + Удача + Монеты + 2 Прикола) -->
+  <div id="adminSpectateModal" class="fixed inset-0 z-[10060] hidden items-center justify-center bg-black/88 backdrop-blur-lg px-3 py-4 overflow-y-auto" style="filter:none !important; transform:none !important;">
+    <div class="rounded-3xl max-w-md w-full p-4 sm:p-5 border border-cyan-400/55 bg-gradient-to-b from-[#0b1f38] via-[#0a1529] to-[#070e1d] shadow-[0_0_40px_rgba(56,189,248,0.3)] flex flex-col gap-3.5 my-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <div class="min-w-0">
+            <div class="text-[9px] font-black uppercase tracking-widest text-cyan-300">👁 LIVE-СЛЕЖКА ЗА ЭКРАНОМ</div>
+            <h3 id="specPlayerTitle" class="text-sm font-black text-white truncate">Игрок</h3>
+          </div>
+        </div>
+        <button id="closeSpecModalBtn" type="button" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold shrink-0">✕</button>
+      </div>
+
+      <div class="rounded-2xl p-3.5 bg-[#040c1a] border-2 border-cyan-400/40 shadow-inner flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 border-b border-white/10 pb-2">
+          <span id="specStatusLine" class="text-emerald-300 font-black">🟢 Онлайн</span>
+          <span id="specDeviceLine">📱 Android • 🇷🇺 RU</span>
+        </div>
+
+        <div id="specLiveTouchPad" class="relative rounded-xl p-3 bg-gradient-to-b from-sky-950/80 via-[#07162c] to-indigo-950/70 border border-cyan-400/40 text-center min-h-[126px] flex flex-col items-center justify-center overflow-hidden">
+          <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(56,189,248,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.35) 1px, transparent 1px); background-size: 22px 22px;"></div>
+          <div class="relative z-10 text-[9px] font-black uppercase text-sky-300">Экран игрока (видны тапы в реальном времени):</div>
+          <div id="specCurrentScreen" class="relative z-10 text-base font-black text-white mt-0.5">🏠 Главная / Кейсы</div>
+          <div id="specLastAction" class="relative z-10 text-[10.5px] text-amber-200 font-bold mt-1">Ожидание действий...</div>
+          <div id="specLastTapLabel" class="relative z-10 text-[10px] text-cyan-200 font-extrabold mt-1 px-2 py-0.5 rounded-full bg-black/50 border border-cyan-400/30">👆 Последний тап: пока нет</div>
+          <!-- Живая точка клика игрока (X%, Y%) -->
+          <div id="specTapDot" class="hidden pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center" style="left:50%; top:50%;">
+            <span class="absolute w-9 h-9 rounded-full bg-cyan-400/45 animate-ping"></span>
+            <span class="relative w-5 h-5 rounded-full bg-amber-400 border-2 border-white shadow-[0_0_14px_#facc15] flex items-center justify-center text-[10px]">👆</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5 text-center">
+          <div class="rounded-xl p-2 bg-white/5 border border-white/10">
+            <div class="text-[9px] text-slate-400 font-bold">Баланс</div>
+            <div id="specBalance" class="text-xs font-black text-amber-300 tabular-nums">0 BFF</div>
+          </div>
+          <div class="rounded-xl p-2 bg-white/5 border border-white/10">
+            <div class="text-[9px] text-slate-400 font-bold">Инвентарь</div>
+            <div id="specInvCnt" class="text-xs font-black text-sky-300 tabular-nums">0 шт.</div>
+          </div>
+          <div class="rounded-xl p-2 bg-white/5 border border-white/10">
+            <div class="text-[9px] text-slate-400 font-bold">Удача</div>
+            <div id="specLuckVal" class="text-xs font-black text-emerald-300 tabular-nums">×1.0</div>
+          </div>
+          <div class="rounded-xl p-2 bg-white/5 border border-white/10">
+            <div class="text-[9px] text-slate-400 font-bold">Энергия</div>
+            <div id="specEnergy" class="text-xs font-black text-cyan-200 tabular-nums">100</div>
+          </div>
+          <div class="rounded-xl p-2 bg-white/5 border border-white/10">
+            <div class="text-[9px] text-slate-400 font-bold">Кейсы</div>
+            <div id="specCases" class="text-xs font-black text-purple-300 tabular-nums">0</div>
+          </div>
+          <div class="rounded-xl p-2 bg-white/5 border border-white/10">
+            <div class="text-[9px] text-slate-400 font-bold">Клики</div>
+            <div id="specClicks" class="text-xs font-black text-orange-300 tabular-nums">0</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl p-3 bg-black/45 border border-purple-400/35 flex flex-col gap-2">
+        <div class="text-[10px] font-black uppercase text-purple-300">🎯 Подкрутить шанс / удачу игроку</div>
+        <div class="grid grid-cols-5 gap-1">
+          <button type="button" data-spec-luck="0" class="py-1.5 rounded-lg bg-rose-600/40 hover:bg-rose-600/65 border border-rose-400/40 text-[10px] font-black text-rose-100">×0</button>
+          <button type="button" data-spec-luck="0.5" class="py-1.5 rounded-lg bg-orange-500/30 hover:bg-orange-500/50 border border-orange-400/40 text-[10px] font-black text-orange-100">×0.5</button>
+          <button type="button" data-spec-luck="1" class="py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-black text-white">×1</button>
+          <button type="button" data-spec-luck="3" class="py-1.5 rounded-lg bg-sky-500/30 hover:bg-sky-500/50 border border-sky-400/40 text-[10px] font-black text-sky-100">×3</button>
+          <button type="button" data-spec-luck="8" class="py-1.5 rounded-lg bg-emerald-500/35 hover:bg-emerald-500/55 border border-emerald-400/40 text-[10px] font-black text-emerald-100">×8</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl p-3 bg-black/45 border border-amber-400/35 flex flex-col gap-2">
+        <div class="text-[10px] font-black uppercase text-amber-300">🪙 Принести монетки игроку (мгновенно)</div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-spec-coins="10" class="py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/45 border border-emerald-400/35 text-[10.5px] font-black text-emerald-200">+10</button>
+          <button type="button" data-spec-coins="50" class="py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/45 border border-emerald-400/35 text-[10.5px] font-black text-emerald-200">+50</button>
+          <button type="button" data-spec-coins="250" class="py-1.5 rounded-lg bg-amber-500/25 hover:bg-amber-500/45 border border-amber-400/35 text-[10.5px] font-black text-amber-200">+250</button>
+          <button type="button" data-spec-coins="1000" class="py-1.5 rounded-lg bg-orange-500/30 hover:bg-orange-500/50 border border-orange-400/35 text-[10.5px] font-black text-orange-200">+1000</button>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="specCustomCoinsInput" type="number" step="1" placeholder="Своя сумма BFF..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+          <button id="specCustomCoinsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10.5px] font-black uppercase">Выдать</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl p-3 bg-black/45 border border-fuchsia-400/35 flex flex-col gap-2">
+        <div class="text-[10px] font-black uppercase text-fuchsia-300">🤡 2 личных прикола (только этому игроку)</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="specPrankIceBtn" type="button" class="py-2.5 px-2 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 border border-cyan-300/45 text-cyan-100 text-[11px] font-black transition">🧊 Заморозить (4с)</button>
+          <button id="specPrankSaluteBtn" type="button" class="py-2.5 px-2 rounded-xl bg-fuchsia-500/25 hover:bg-fuchsia-500/45 border border-fuchsia-300/45 text-fuchsia-100 text-[11px] font-black transition">🎆 Салют + Глаза 👀</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- USER BAN OVERLAY -->
   <div id="userBanOverlay" class="fixed inset-0 z-[10020] hidden items-center justify-center bg-[#060914]/95 backdrop-blur-xl px-5 text-center">
     <div class="max-w-sm w-full rounded-3xl p-6 border border-rose-500/45 bg-gradient-to-b from-[#1f1022] to-[#0a0d18] shadow-2xl flex flex-col items-center gap-3">
@@ -2704,27 +2817,31 @@
     </div>
   </div>
 
-  <!-- ADMIN PANEL MODAL -->
-  <div id="adminModal" class="fixed inset-0 z-[10050] hidden items-center justify-center bg-black/85 backdrop-blur-md px-3 py-4 overflow-y-auto">
-    <div class="rounded-3xl max-w-lg w-full p-5 border border-rose-500/45 bg-gradient-to-b from-[#1e1226] to-[#0f0c18] shadow-2xl flex flex-col gap-4 my-auto max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-600 to-amber-500 flex items-center justify-center text-lg shadow-lg">🛡</div>
-          <div>
-            <div class="text-[9px] font-black uppercase tracking-widest text-rose-300">ЗАКРЫТАЯ ПАНЕЛЬ УПРАВЛЕНИЯ</div>
-            <h3 class="text-base font-black text-white">Панель управления</h3>
+  <!-- ADMIN PANEL MODAL (Удобная закреплённая шапка + быстрый поиск функций!) -->
+  <div id="adminModal" class="fixed inset-0 z-[10050] hidden items-center justify-center bg-black/88 backdrop-blur-md px-2.5 py-3 overflow-y-auto">
+    <div class="rounded-3xl max-w-lg w-full border border-sky-400/45 bg-gradient-to-b from-[#0f1c33] via-[#0c1426] to-[#080d1a] shadow-[0_0_50px_rgba(14,165,233,0.28)] flex flex-col my-auto max-h-[92vh] overflow-y-auto px-4 pb-5 pt-0 gap-3.5">
+      <!-- Закреплённая (sticky) шапка + вкладки + поиск -->
+      <div class="sticky top-0 z-30 bg-[#0d182d]/96 backdrop-blur-xl pt-4 pb-3 -mx-4 px-4 border-b border-sky-400/25 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-orange-500 flex items-center justify-center text-lg shadow-lg">🛡</div>
+            <div>
+              <div class="text-[9px] font-black uppercase tracking-widest text-sky-300">ПАНЕЛЬ УПРАВЛЕНИЯ PRO</div>
+              <h3 class="text-sm sm:text-base font-black text-white leading-tight">Админ-панель</h3>
+            </div>
           </div>
+          <button id="closeAdminBtn" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-500/35 border border-white/10 text-white font-black transition">✕</button>
         </div>
-        <button id="closeAdminBtn" type="button" class="w-8 h-8 rounded-xl bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white font-bold">✕</button>
-      </div>
 
-      <!-- Удобные 5 вкладок админ-панели -->
-      <div class="grid grid-cols-3 sm:grid-cols-5 gap-1 p-1.5 rounded-2xl bg-black/55 border border-sky-400/25 shrink-0" style="flex-shrink:0;">
-        <button type="button" data-adm-tab="players" class="py-2 rounded-xl text-[10px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition">👤 Игроки</button>
-        <button type="button" data-adm-tab="economy" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">💰 Баланс</button>
-        <button type="button" data-adm-tab="events" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">❄️ Ивенты</button>
-        <button type="button" data-adm-tab="abuse" class="py-2 rounded-xl text-[10px] font-extrabold text-rose-300 hover:text-white transition">😈 Абьюз 70</button>
-        <button type="button" data-adm-tab="requests" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">📋 Заявки</button>
+        <div class="grid grid-cols-5 gap-1 p-1 rounded-2xl bg-black/55 border border-sky-400/25">
+          <button type="button" data-adm-tab="players" class="py-2 rounded-xl text-[9.5px] sm:text-[10px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition">👤 Игроки</button>
+          <button type="button" data-adm-tab="economy" class="py-2 rounded-xl text-[9.5px] sm:text-[10px] font-extrabold text-slate-300 hover:text-white transition">💰 Баланс</button>
+          <button type="button" data-adm-tab="events" class="py-2 rounded-xl text-[9.5px] sm:text-[10px] font-extrabold text-slate-300 hover:text-white transition">❄️ Ивенты</button>
+          <button type="button" data-adm-tab="abuse" class="py-2 rounded-xl text-[9.5px] sm:text-[10px] font-extrabold text-rose-300 hover:text-white transition">😈 Абьюз</button>
+          <button type="button" data-adm-tab="requests" class="py-2 rounded-xl text-[9.5px] sm:text-[10px] font-extrabold text-slate-300 hover:text-white transition">📋 Заявки</button>
+        </div>
+
+        <input id="admQuickSearchInput" type="search" placeholder="🔎 Быстрый поиск функции (бан, клики, инвентарь, кейс...)" class="w-full px-3 py-2 rounded-xl bg-[#071122] border border-sky-400/30 text-xs font-bold text-white placeholder:text-slate-400 outline-none focus:border-sky-400" />
       </div>
 
       <!-- TAB 1: ИГРОКИ (Статистика, BFF, Кейсы, Подкрутка шансов, Обнуление, Рассылка) -->
@@ -2820,6 +2937,9 @@
         </div>
         <button id="admWipeInvAllBtn" type="button" class="w-full py-2 rounded-xl bg-rose-600/25 hover:bg-rose-600/45 border border-rose-400/45 text-rose-200 text-[11px] font-black uppercase transition">
           💥 Очистить инвентари ВСЕМ игрокам
+        </button>
+        <button id="admResetAllClicksBtn" type="button" class="w-full py-2 rounded-xl bg-sky-600/25 hover:bg-sky-600/45 border border-sky-400/45 text-sky-200 text-[11px] font-black uppercase transition">
+          👆 Обнулить клики ВСЕМ в кликере (новый турнир)
         </button>
       </div>
 
@@ -3574,6 +3694,8 @@
       lastUserResetEpoch: 0,
       lastGlobalInvResetEpoch: 0,
       lastUserInvResetEpoch: 0,
+      lastGlobalClicksResetEpoch: 0,
+      claimedPassLevels: [],
       appliedGrantIds: [],
       activePage: 'home',
       activeGame: 'battles',
@@ -4133,6 +4255,15 @@
             saveState(); renderProfile(); renderGlobalHeader();
             showToast('🎒 Админ очистил инвентари всех игроков!');
           }
+          const gClicksEpoch = Number(gData.clicksResetEpoch || 0);
+          if (gClicksEpoch > (state.lastGlobalClicksResetEpoch || 0)) {
+            state.totalClicks = 0;
+            state.lastGlobalClicksResetEpoch = gClicksEpoch;
+            saveState();
+            if (state.activePage === 'farm') renderFarmStats();
+            renderProfile(); renderGlobalHeader();
+            showToast('👆 Админ обнулил клики всех игроков! Начался новый турнир!');
+          }
           if (gData.massNyGift && gData.massNyGift.id) {
             const mgKey = 'mny_' + gData.massNyGift.id;
             if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
@@ -4271,6 +4402,18 @@
             saveState(); renderGlobalHeader(); renderProfile();
             showToast(`💰 Админ установил твой баланс: ${fmt(state.balanceTenths)} BFF`);
           }
+          const uidPrank = await cloudReq(`user_pranks_uid/${myTgId}`, 'GET');
+          if (uidPrank && uidPrank.id && (Date.now() - Number(uidPrank.ts || 0) < 30000) && !((state.appliedGrantIds || []).includes('prk_' + uidPrank.id))) {
+            if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
+            state.appliedGrantIds.push('prk_' + uidPrank.id);
+            saveState();
+            if (uidPrank.type === 'ice_freeze') {
+              runGlobalAbuseEffect({ id: uidPrank.id, type: 'prank_freeze' });
+            } else if (uidPrank.type === 'salute_eyes') {
+              runGlobalAbuseEffect({ id: uidPrank.id, type: 'prank_eyes' });
+              launchConfetti(55);
+            }
+          }
           const uidInvEpoch = Number(await cloudReq(`user_inv_resets_uid/${myTgId}`, 'GET') || 0);
           if (uidInvEpoch > (state.lastUserInvResetEpoch || 0)) {
             state.inventory = [];
@@ -4375,6 +4518,18 @@
             state.balanceTenths = Math.max(0, Math.round(Number(uSetBal.bff || 0) * 10));
             saveState(); renderGlobalHeader(); renderProfile();
             showToast(`💰 Админ установил твой баланс: ${fmt(state.balanceTenths)} BFF`);
+          }
+          const uPrank = await cloudReq(`user_pranks/${myUname}`, 'GET');
+          if (uPrank && uPrank.id && (Date.now() - Number(uPrank.ts || 0) < 30000) && !((state.appliedGrantIds || []).includes('prk_' + uPrank.id))) {
+            if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
+            state.appliedGrantIds.push('prk_' + uPrank.id);
+            saveState();
+            if (uPrank.type === 'ice_freeze') {
+              runGlobalAbuseEffect({ id: uPrank.id, type: 'prank_freeze' });
+            } else if (uPrank.type === 'salute_eyes') {
+              runGlobalAbuseEffect({ id: uPrank.id, type: 'prank_eyes' });
+              launchConfetti(55);
+            }
           }
           const uInvEpoch = Number(await cloudReq(`user_inv_resets/${myUname}`, 'GET') || 0);
           if (uInvEpoch > (state.lastUserInvResetEpoch || 0)) {
@@ -5593,6 +5748,8 @@
         document.getElementById('caseSellAllBtn').textContent = `🪙 Продать (+${fmt(totalSell)})`;
         document.getElementById('casePageResultBox').classList.remove('hidden');
         document.getElementById('casePageResultBox').classList.add('flex');
+        window._lastPlayerAction = `🎁 Выбил ${leadWinner.name} из «${activeCaseObj.name}»`;
+        if (typeof sendOnlineHeartbeat === 'function') sendOnlineHeartbeat();
         pushLiveDrop(leadWinner.id, `Кейс ${activeCaseObj.name}`);
         updateCaseSpinButton();
       }, maxDur * 1000 + 120);
@@ -9861,7 +10018,8 @@
 
       const list = document.getElementById('myPromosList');
       const cntBadge = document.getElementById('myPromosCountBadge');
-      const promos = state.userPromos || [];
+      const myCreatorUid = getMyUidKey();
+      const promos = (state.userPromos || []).filter(p => p && p.creatorUid && p.creatorUid === myCreatorUid);
       if (cntBadge) cntBadge.textContent = `${promos.length} шт.`;
       if (list) {
         if (!promos.length) {
@@ -9906,7 +10064,66 @@
     // ==========================================
     // PAGE 6: QUESTS
     // ==========================================
+    const WINTER_PASS_LEVELS = [
+      { lvl: 1, xp: 150,  icon: '🪙', label: '+5 BFF',               type: 'bff',  val: 5 },
+      { lvl: 2, xp: 500,  icon: '💰', label: '+15 BFF',              type: 'bff',  val: 15 },
+      { lvl: 3, xp: 1200, icon: '🎄', label: 'Кейс Снежный Подарок', type: 'case', val: 'ny1' },
+      { lvl: 4, xp: 2500, icon: '💎', label: '+40 BFF',              type: 'bff',  val: 40 },
+      { lvl: 5, xp: 5000, icon: '🦅', label: 'Скин Glacier Eagle',   type: 'skin', val: 'skin_glacier_eagle' }
+    ];
+
+    function renderWinterPass() {
+      const xpEl = document.getElementById('winterPassXpText');
+      const grid = document.getElementById('winterPassLevelsGrid');
+      if (!grid) return;
+      const xp = (state.totalClicks || 0) + (state.casesOpened || 0) * 25;
+      if (xpEl) xpEl.textContent = `${xp.toLocaleString('ru-RU')} XP`;
+      if (!Array.isArray(state.claimedPassLevels)) state.claimedPassLevels = [];
+
+      grid.innerHTML = WINTER_PASS_LEVELS.map(lv => {
+        const claimed = state.claimedPassLevels.includes(lv.lvl);
+        const ready = xp >= lv.xp && !claimed;
+        const pct = Math.min(100, Math.round((xp / lv.xp) * 100));
+        return `
+          <div class="rounded-2xl p-2.5 border flex flex-col justify-between gap-2 text-center ${claimed ? 'bg-emerald-500/15 border-emerald-400/40' : ready ? 'bg-cyan-500/20 border-amber-300 shadow-[0_0_14px_rgba(250,204,21,0.3)]' : 'bg-black/40 border-white/10'}">
+            <div>
+              <div class="text-[9px] font-black uppercase text-sky-300">Уровень ${lv.lvl} • ${lv.xp} XP</div>
+              <div class="text-2xl my-1">${lv.icon}</div>
+              <div class="text-[10.5px] font-black text-white leading-tight">${lv.label}</div>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-900 overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-400 to-amber-300" style="width:${pct}%"></div></div>
+            ${claimed ? '<span class="text-[10px] font-black text-emerald-300">✅ Забрано</span>' : ready ? `<button type="button" data-claim-pass="${lv.lvl}" class="py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 text-[10px] font-black uppercase">Забрать</button>` : `<span class="text-[9.5px] font-bold text-slate-400">${pct}%</span>`}
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-claim-pass]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const lvl = Number(btn.dataset.claimPass);
+          const lv = WINTER_PASS_LEVELS.find(x => x.lvl === lvl);
+          if (!lv || state.claimedPassLevels.includes(lvl)) return;
+          const curXp = (state.totalClicks || 0) + (state.casesOpened || 0) * 25;
+          if (curXp < lv.xp) return;
+          state.claimedPassLevels.push(lvl);
+          if (lv.type === 'bff') {
+            state.balanceTenths = Math.round((state.balanceTenths + lv.val * 10) * 1000) / 1000;
+          } else if (lv.type === 'case') {
+            if (!state.giftedCases) state.giftedCases = {};
+            state.giftedCases[lv.val] = (state.giftedCases[lv.val] || 0) + 1;
+          } else if (lv.type === 'skin') {
+            state.inventory.unshift({ uid: 'pass_' + Date.now(), fruitId: lv.val });
+          }
+          saveState();
+          cloudReq(`user_claims/${getMyUidKey()}/claimedPass`, 'PUT', state.claimedPassLevels);
+          launchConfetti(40); playWinChime(true);
+          renderGlobalHeader(); renderProfile(); renderWinterPass();
+          showToast(`🏆 Награда Winter Pass (Ур.${lv.lvl}): ${lv.label}!`);
+        });
+      });
+    }
+
     function renderQuests() {
+      renderWinterPass();
       const activeQ = getActiveQuests();
       const doneCount = state.claimedQuests.filter(id => activeQ.some(q => q.id === id)).length;
       document.getElementById('questsCounter').textContent = `${doneCount} / ${activeQ.length}`;
@@ -10957,6 +11174,7 @@
         state.balanceTenths -= totalCost;
         newPromoObj.activations = [];
         newPromoObj.usedBy = {};
+        newPromoObj.creatorUid = getMyUidKey();
         if (!Array.isArray(state.userPromos)) state.userPromos = [];
         state.userPromos.unshift(newPromoObj);
         cloudSavePromo(newPromoObj);
@@ -11636,17 +11854,20 @@
         snowduel: 'Снежная Дуэль'
       };
 
-      function sendOnlineHeartbeat() {
-        if (!getCloudBase() || document.hidden) return;
+      function safeOnlineKey(uid) {
+        return String(uid || 'guest').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64);
+      }
+
+      function buildOnlinePayload() {
         const uid = getMyUidKey();
-        if (!uid) return;
         const tgU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
         const uname = (tgU && tgU.username) ? ('@' + tgU.username) : '';
         const disp = uname || (tgU && tgU.first_name) || (document.getElementById('headerUsername')?.textContent || 'Игрок');
         const langRaw = (tgU && tgU.language_code) ? String(tgU.language_code).toLowerCase().slice(0, 5) : (navigator.language || 'ru').toLowerCase().slice(0, 2);
         const platRaw = (tg && tg.platform) ? String(tg.platform).toLowerCase() : (/android/i.test(navigator.userAgent) ? 'android' : /iphone|ipad/i.test(navigator.userAgent) ? 'ios' : 'web');
-        cloudReq(`online_now/${encodeURIComponent(uid)}`, 'PUT', {
-          uid,
+        return {
+          uid: safeOnlineKey(uid),
+          rawUid: uid,
           tgId: getMyNumericTgId() || '',
           username: uname,
           name: String(disp).slice(0, 32),
@@ -11654,18 +11875,79 @@
           platform: platRaw,
           page: state.activePage || 'home',
           game: state.activePage === 'games' ? (state.activeGame || '') : '',
+          activeCase: (activeCaseObj && !document.getElementById('caseModal')?.classList.contains('hidden')) ? activeCaseObj.name : '',
+          lastAction: window._lastPlayerAction || '',
+          tapX: typeof window._lastTapX === 'number' ? window._lastTapX : null,
+          tapY: typeof window._lastTapY === 'number' ? window._lastTapY : null,
+          tapLabel: window._lastTapLabel || '',
+          tapId: window._lastTapId || 0,
           balanceTenths: state.balanceTenths || 0,
-          ts: Date.now()
-        });
+          invCount: (state.inventory || []).length,
+          energy: state.infiniteEnergy ? '∞' : Math.round(state.energy || 0),
+          casesOpened: state.casesOpened || 0,
+          totalClicks: state.totalClicks || 0,
+          luckMult: Number(state.luckMult ?? 1),
+          ts: { '.sv': 'timestamp' }
+        };
       }
 
+      function sendOnlineHeartbeat() {
+        if (!getCloudBase() || document.hidden) return;
+        const uid = getMyUidKey();
+        if (!uid) return;
+        cloudReq(`online_now/${safeOnlineKey(uid)}`, 'PUT', buildOnlinePayload());
+      }
+
+      // Отслеживаем куда тапает игрок (координаты X%, Y% + кнопка) с лёгким троттлингом 650мс
+      let _lastTapSyncAt = 0;
+      document.addEventListener('pointerdown', (e) => {
+        try {
+          const w = Math.max(1, window.innerWidth);
+          const h = Math.max(1, window.innerHeight);
+          window._lastTapX = Math.max(2, Math.min(98, Math.round((e.clientX / w) * 100)));
+          window._lastTapY = Math.max(4, Math.min(96, Math.round((e.clientY / h) * 100)));
+          const btn = e.target && e.target.closest ? e.target.closest('button, a, input, select') : null;
+          let lbl = '';
+          if (btn) {
+            if (btn.id === 'fruitClickBtn') lbl = '🍏 Клик по фрукту';
+            else lbl = (btn.innerText || btn.getAttribute('title') || btn.getAttribute('aria-label') || btn.tagName || '').replace(/\s+/g, ' ').trim().slice(0, 34);
+          }
+          window._lastTapLabel = lbl || 'Экран';
+          window._lastTapId = Date.now();
+          if (Date.now() - _lastTapSyncAt >= 650 && getCloudBase() && !document.hidden) {
+            _lastTapSyncAt = Date.now();
+            const uid = getMyUidKey();
+            if (uid) {
+              cloudReq(`online_now/${safeOnlineKey(uid)}`, 'PATCH', {
+                tapX: window._lastTapX,
+                tapY: window._lastTapY,
+                tapLabel: window._lastTapLabel,
+                tapId: window._lastTapId,
+                page: state.activePage || 'home',
+                game: state.activePage === 'games' ? (state.activeGame || '') : '',
+                balanceTenths: state.balanceTenths || 0,
+                totalClicks: state.totalClicks || 0,
+                ts: { '.sv': 'timestamp' }
+              });
+            }
+          }
+        } catch (err) {}
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) sendOnlineHeartbeat();
+      });
+
       function renderAdminOnlineNow(onlineObj) {
-        const now = Date.now();
         const box = document.getElementById('admOnlineNowBox');
         const actEl = document.getElementById('admBotActiveUsers');
-        const activeList = (onlineObj && typeof onlineObj === 'object')
-          ? Object.values(onlineObj).filter(x => x && x.ts && (now - Number(x.ts) <= 25000)).sort((a, b) => (b.ts || 0) - (a.ts || 0))
-          : [];
+        const rawList = (onlineObj && typeof onlineObj === 'object') ? Object.values(onlineObj).filter(x => x && typeof x.ts === 'number') : [];
+        // Берём серверное время как максимум из Date.now() и самой свежей метки Firebase (защита от сбитых часов!)
+        const refNow = rawList.reduce((mx, x) => Math.max(mx, Number(x.ts || 0)), Date.now());
+        const activeList = rawList
+          .filter(x => (refNow - Number(x.ts)) <= 45000)
+          .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
         if (actEl) actEl.textContent = String(activeList.length);
         if (!box) return;
         if (!activeList.length) {
@@ -11685,10 +11967,11 @@
             ? `🎮 Играет: ${ONLINE_GAME_LABELS[p.game]}`
             : (ONLINE_PAGE_LABELS[p.page] || '🏠 В приложении');
           const targetVal = p.username ? p.username : (p.tgId || '');
-          const secAgo = Math.max(0, Math.round((now - Number(p.ts)) / 1000));
+          const secAgo = Math.max(0, Math.round((refNow - Number(p.ts)) / 1000));
           const langCode = String(p.lang || '').slice(0, 2);
           const langBadge = LANG_FLAGS[langCode] || (langCode ? `🌐 ${langCode.toUpperCase()}` : '🌐 —');
           const platBadge = fmtPlatform(p.platform);
+          const keyId = safeOnlineKey(p.uid);
           return `
             <div class="rounded-xl px-2.5 py-2 bg-black/50 border border-emerald-400/25 flex items-center justify-between gap-2">
               <div class="min-w-0">
@@ -11703,12 +11986,20 @@
                   <span class="px-1.5 py-0.2 rounded bg-white/10">${escapeHtml(platBadge)}</span>
                   <span class="text-amber-300 font-black">${fmt(p.balanceTenths || 0)} BFF</span>
                 </div>
-                <div class="text-[10px] text-sky-200 font-bold mt-0.5">${escapeHtml(where)} <span class="text-slate-500">(${secAgo}с назад)</span></div>
+                <div class="text-[10px] text-sky-200 font-bold mt-0.5">${escapeHtml(where)}${p.tapLabel ? ` • 👆 ${escapeHtml(p.tapLabel)}` : ''} <span class="text-slate-500">(${secAgo}с)</span></div>
               </div>
-              ${targetVal ? `<button type="button" data-pick-online="${escapeHtml(targetVal)}" title="Подставить игрока в поля админки" class="px-2 py-1 rounded-lg bg-sky-500/25 hover:bg-sky-500/45 border border-sky-400/35 text-[10px] font-black text-sky-200 shrink-0">🎯 Выбрать</button>` : ''}
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-spec-uid="${escapeHtml(keyId)}" title="Следить за экраном игрока" class="px-2 py-1 rounded-lg bg-cyan-500/30 hover:bg-cyan-500/50 border border-cyan-300/50 text-[10px] font-black text-cyan-100">👁 Следить</button>
+                ${targetVal ? `<button type="button" data-pick-online="${escapeHtml(targetVal)}" title="Подставить игрока в поля админки" class="px-2 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/40 border border-sky-400/35 text-[10px] font-black text-sky-200">🎯</button>` : ''}
+              </div>
             </div>
           `;
         }).join('');
+        window._latestOnlineMap = {};
+        activeList.forEach(p => { window._latestOnlineMap[safeOnlineKey(p.uid)] = p; });
+        box.querySelectorAll('[data-spec-uid]').forEach(btn => {
+          btn.addEventListener('click', () => openAdminSpectateModal(btn.dataset.specUid));
+        });
         box.querySelectorAll('[data-pick-online]').forEach(btn => {
           btn.addEventListener('click', () => {
             const val = btn.dataset.pickOnline;
@@ -11727,21 +12018,135 @@
         renderAdminOnlineNow(onlineObj);
       });
 
-      // Отправляем heartbeat при старте, каждые 7с, и обновляем онлайн в открытой админке каждые 4с
-      setTimeout(sendOnlineHeartbeat, 900);
-      setInterval(sendOnlineHeartbeat, 7000);
+      // Отправляем heartbeat при старте, каждые 6с, и обновляем онлайн в открытой админке каждые 3.5с
+      setTimeout(sendOnlineHeartbeat, 700);
+      setInterval(sendOnlineHeartbeat, 6000);
       setInterval(async () => {
         const m = document.getElementById('adminModal');
         if (m && !m.classList.contains('hidden') && isAdminUser() && getCloudBase()) {
           const onlineObj = await cloudReq('online_now', 'GET');
           renderAdminOnlineNow(onlineObj);
         }
-      }, 4500);
+      }, 3500);
       window.addEventListener('pagehide', () => {
         if (!getCloudBase()) return;
         const uid = getMyUidKey();
-        if (uid) cloudReq(`online_now/${encodeURIComponent(uid)}`, 'DELETE');
+        if (uid) cloudReq(`online_now/${safeOnlineKey(uid)}`, 'DELETE');
       });
+
+      // =====================================================
+      // РЕЖИМ СЛЕЖКИ ЗА ЭКРАНОМ ИГРОКА (LIVE 2.5с + Шанс + Монеты + 2 Прикола)
+      // =====================================================
+      let specTargetUid = null;
+      let specTargetObj = null;
+      let specInterval = null;
+
+      function renderSpectateScreen(p) {
+        if (!p) return;
+        specTargetObj = p;
+        const now = Date.now();
+        const secAgo = p.ts ? Math.max(0, Math.round((now - Number(p.ts)) / 1000)) : 999;
+        const isOnline = secAgo <= 45;
+        const LANG_F = { ru: '🇷🇺 RU', uk: '🇺🇦 UK', kk: '🇰🇿 KK', be: '🇧🇾 BE', en: '🇺🇸 EN' };
+        const lCode = String(p.lang || '').slice(0, 2);
+        const lStr = LANG_F[lCode] || (lCode ? `🌐 ${lCode.toUpperCase()}` : '🌐 —');
+        const pl = String(p.platform || '').toLowerCase();
+        const pStr = pl.includes('android') ? '📱 Android' : (pl.includes('ios') ? '🍎 iOS' : (pl.includes('tdesktop') || pl.includes('win') || pl.includes('mac') ? '💻 PC' : '🌐 Web'));
+
+        document.getElementById('specPlayerTitle').textContent = `${p.name || 'Игрок'}${p.tgId ? ' • ID ' + p.tgId : ''}`;
+        document.getElementById('specStatusLine').textContent = isOnline ? `🟢 Онлайн (${secAgo}с назад)` : '⚫ Не в сети';
+        document.getElementById('specDeviceLine').textContent = `${pStr} • ${lStr}`;
+
+        let screenTxt = (p.page === 'games' && p.game && ONLINE_GAME_LABELS[p.game])
+          ? `🎮 Играет: ${ONLINE_GAME_LABELS[p.game]}`
+          : (ONLINE_PAGE_LABELS[p.page] || '🏠 В приложении');
+        if (p.activeCase) screenTxt = `🎁 Открывает кейс: ${p.activeCase}`;
+        document.getElementById('specCurrentScreen').textContent = screenTxt;
+        document.getElementById('specLastAction').textContent = p.lastAction || 'Листает интерфейс...';
+        document.getElementById('specBalance').textContent = `${fmt(p.balanceTenths || 0)} BFF`;
+        document.getElementById('specInvCnt').textContent = `${p.invCount ?? 0} шт.`;
+        document.getElementById('specLuckVal').textContent = `×${Number(p.luckMult ?? 1)}`;
+        document.getElementById('specEnergy').textContent = String(p.energy ?? 100);
+        document.getElementById('specCases').textContent = String(p.casesOpened ?? 0);
+        document.getElementById('specClicks').textContent = String(p.totalClicks ?? 0);
+
+        const dot = document.getElementById('specTapDot');
+        const tapLblEl = document.getElementById('specLastTapLabel');
+        if (typeof p.tapX === 'number' && typeof p.tapY === 'number') {
+          if (dot) {
+            dot.style.left = `${p.tapX}%`;
+            dot.style.top = `${p.tapY}%`;
+            dot.classList.remove('hidden');
+          }
+          if (tapLblEl) {
+            tapLblEl.textContent = `👆 Тапнул: ${p.tapLabel || 'Экран'} (${p.tapX}%, ${p.tapY}%)`;
+          }
+        } else if (tapLblEl) {
+          tapLblEl.textContent = '👆 Последний тап: пока нет';
+        }
+      }
+
+      async function refreshSpectatePlayer() {
+        if (!specTargetUid || !getCloudBase()) return;
+        const fresh = await cloudReq(`online_now/${safeOnlineKey(specTargetUid)}`, 'GET');
+        if (fresh && typeof fresh === 'object') renderSpectateScreen(fresh);
+      }
+
+      function openAdminSpectateModal(uid) {
+        if (!isAdminUser() || !uid) return;
+        specTargetUid = uid;
+        const initial = (window._latestOnlineMap && window._latestOnlineMap[uid]) || { uid, name: uid };
+        renderSpectateScreen(initial);
+        const m = document.getElementById('adminSpectateModal');
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        refreshSpectatePlayer();
+        if (specInterval) clearInterval(specInterval);
+        specInterval = setInterval(refreshSpectatePlayer, 1500);
+      }
+
+      document.getElementById('closeSpecModalBtn')?.addEventListener('click', () => {
+        const m = document.getElementById('adminSpectateModal');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        if (specInterval) { clearInterval(specInterval); specInterval = null; }
+        specTargetUid = null;
+      });
+
+      const sendToSpecTarget = async (kind, payload) => {
+        if (!isAdminUser() || !specTargetObj) return;
+        const tgId = String(specTargetObj.tgId || '').trim();
+        const uname = String(specTargetObj.username || '').trim().replace(/^@/, '').toLowerCase();
+        if (!tgId && !uname) { showToast('⚠️ У игрока не определён Telegram ID / @username'); return; }
+        const gid = 'sp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        if (kind === 'luck') {
+          if (tgId) await cloudReq(`user_luck_uid/${tgId}`, 'PUT', { mult: payload, ts: Date.now() });
+          if (uname) await cloudReq(`user_luck/${encodeURIComponent(uname)}`, 'PUT', { mult: payload, ts: Date.now() });
+          showToast(`🎯 Игроку ${specTargetObj.name} выставлена удача ×${payload}!`);
+        } else if (kind === 'coins') {
+          if (tgId) await cloudReq(`user_grants_uid/${tgId}/${gid}`, 'PUT', { amount: payload, reason: 'admin', ts: Date.now() });
+          else if (uname) await cloudReq(`user_grants/${encodeURIComponent(uname)}/${gid}`, 'PUT', { amount: payload, reason: 'admin', ts: Date.now() });
+          showToast(`🪙 Игроку ${specTargetObj.name} отправлено +${payload} BFF!`);
+        } else if (kind === 'prank') {
+          const pObj = { id: gid, type: payload, ts: Date.now() };
+          if (tgId) await cloudReq(`user_pranks_uid/${tgId}`, 'PUT', pObj);
+          if (uname) await cloudReq(`user_pranks/${encodeURIComponent(uname)}`, 'PUT', pObj);
+          showToast(`🤡 Личный прикол отправлен игроку ${specTargetObj.name}!`);
+        }
+      };
+
+      document.querySelectorAll('[data-spec-luck]').forEach(btn => {
+        btn.addEventListener('click', () => sendToSpecTarget('luck', parseFloat(btn.dataset.specLuck)));
+      });
+      document.querySelectorAll('[data-spec-coins]').forEach(btn => {
+        btn.addEventListener('click', () => sendToSpecTarget('coins', parseFloat(btn.dataset.specCoins)));
+      });
+      document.getElementById('specCustomCoinsBtn')?.addEventListener('click', () => {
+        const val = parseFloat(document.getElementById('specCustomCoinsInput')?.value || '');
+        if (!val || isNaN(val)) { showToast('Введи сумму BFF'); return; }
+        sendToSpecTarget('coins', val);
+        if (document.getElementById('specCustomCoinsInput')) document.getElementById('specCustomCoinsInput').value = '';
+      });
+      document.getElementById('specPrankIceBtn')?.addEventListener('click', () => sendToSpecTarget('prank', 'ice_freeze'));
+      document.getElementById('specPrankSaluteBtn')?.addEventListener('click', () => sendToSpecTarget('prank', 'salute_eyes'));
 
       async function loadAdminCloudData() {
         if (!isAdminUser() || !getCloudBase()) return;
@@ -11758,6 +12163,12 @@
             cloudReq('online_now', 'GET')
           ]);
           renderAdminOnlineNow(onlineObj);
+          const profCnt = (profsObj && typeof profsObj === 'object') ? Object.keys(profsObj).length : 0;
+          const totEl2 = document.getElementById('admBotTotalUsers');
+          if (totEl2) {
+            const bestTot = Math.max(Number(urlBotTotalUsers || 0), profCnt);
+            totEl2.textContent = bestTot > 0 ? String(bestTot) : '0';
+          }
 
           // 1) Render Global Withdrawals in Balance tab & Requests tab
           const wds = (wdsObj && typeof wdsObj === 'object')
@@ -12004,7 +12415,7 @@
         const code = rawCode.length >= 2 ? rawCode : ('ADM' + Math.random().toString(36).slice(2, 7).toUpperCase());
         const amt = Math.max(1, parseInt(document.getElementById('admPromoAmtInput')?.value || '500', 10));
         const uses = Math.max(1, parseInt(document.getElementById('admPromoUsesInput')?.value || '20', 10));
-        const promoObj = { code, type: 'coins', amountTenths: amt * 10, maxUses: uses, used: 0, activations: [], usedBy: {}, createdAt: Date.now() };
+        const promoObj = { code, type: 'coins', amountTenths: amt * 10, maxUses: uses, used: 0, activations: [], usedBy: {}, creatorUid: getMyUidKey(), isAdminPromo: true, createdAt: Date.now() };
         if (!state.userPromos) state.userPromos = [];
         state.userPromos = state.userPromos.filter(p => normalizePromoCode(p.code) !== code);
         state.userPromos.unshift(promoObj);
@@ -12682,6 +13093,45 @@
           await cloudReq(`user_inv_resets/${encodeURIComponent(uname)}`, 'PUT', ts);
           showToast(`🎒 Инвентарь игрока @${uname} очищен!`);
         }
+      });
+
+      // Быстрый поиск по карточкам внутри админ-панели
+      document.getElementById('admQuickSearchInput')?.addEventListener('input', (e) => {
+        const q = (e.target.value || '').trim().toLowerCase();
+        document.querySelectorAll('#adminModal [data-adm-section] > div').forEach(card => {
+          if (!q) { card.style.display = ''; return; }
+          const txt = (card.textContent || '').toLowerCase();
+          card.style.display = txt.includes(q) ? '' : 'none';
+        });
+      });
+
+      // Обнуление кликов ВСЕМ игрокам в кликере (с двойным нажатием)
+      let _resetClicksArmed = 0;
+      document.getElementById('admResetAllClicksBtn')?.addEventListener('click', async () => {
+        if (!isAdminUser()) return;
+        const btn = document.getElementById('admResetAllClicksBtn');
+        const now = Date.now();
+        if (now - _resetClicksArmed > 5000) {
+          _resetClicksArmed = now;
+          if (btn) btn.textContent = '⚠️ НАЖМИ ЕЩЁ РАЗ — ОБНУЛИТЬ КЛИКИ ВСЕМ!';
+          setTimeout(() => {
+            if (btn && Date.now() - _resetClicksArmed >= 4900) btn.textContent = '👆 Обнулить клики ВСЕМ в кликере (новый турнир)';
+          }, 5000);
+          return;
+        }
+        _resetClicksArmed = 0;
+        if (btn) btn.textContent = '👆 Обнулить клики ВСЕМ в кликере (новый турнир)';
+        const ts = Date.now();
+        state.totalClicks = 0;
+        state.lastGlobalClicksResetEpoch = ts;
+        saveState();
+        await Promise.all([
+          cloudReq('global/clicksResetEpoch', 'PUT', ts),
+          cloudReq('leaderboard', 'DELETE')
+        ]);
+        if (state.activePage === 'farm') renderFarmStats();
+        renderProfile(); renderGlobalHeader();
+        showToast('👆 Клики ВСЕХ игроков и Топ-3 кликеров обнулены!');
       });
 
       let _wipeAllInvArmed = 0;
