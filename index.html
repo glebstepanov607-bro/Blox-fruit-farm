@@ -1209,12 +1209,24 @@
 
   <!-- Top Navigation Header -->
 
-  <!-- Global Maintenance Overlay (regular users only, admins bypass!) -->
-  <div id="globalMaintenanceOverlay" class="hidden fixed inset-0 z-[9998] bg-[#06101f]/95 backdrop-blur-xl flex-col items-center justify-center p-6 text-center gap-4">
-    <div class="text-6xl animate-bounce">🛠</div>
-    <h2 class="text-2xl font-black text-white uppercase tracking-wide">Технические работы</h2>
-    <p class="text-sm text-slate-300 max-w-sm">Обновляем Blox Fruits Farm, добавляем новые фишки и проверяем баланс. Скоро всё заработает!</p>
-    <div class="px-4 py-2 rounded-2xl bg-sky-500/20 border border-sky-400/40 text-xs font-black text-sky-200">Новости: @BloxFruitsFarmnovosti</div>
+  <!-- Global Maintenance Overlay (regular users only, admins bypass unless previewing) -->
+  <div id="globalMaintenanceOverlay" class="hidden fixed inset-0 z-[9998] bg-[#050a14]/96 backdrop-blur-xl flex-col items-center justify-center p-5 text-center">
+    <div id="maintCard" class="max-w-sm w-full rounded-3xl p-6 border border-sky-400/45 bg-gradient-to-b from-[#0f1d36] via-[#0a1324] to-[#060b16] shadow-[0_0_55px_rgba(14,165,233,0.3)] flex flex-col items-center gap-3.5 relative overflow-hidden">
+      <div id="maintTopStripe" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500"></div>
+      <div id="maintIconWrap" class="w-20 h-20 rounded-3xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-5xl shadow-lg animate-bounce">🛠</div>
+      <div id="maintBadge" class="px-3 py-1 rounded-full bg-sky-500/20 border border-sky-400/40 text-[10px] font-black uppercase tracking-widest text-sky-200">ПЛАНОВОЕ ОБСЛУЖИВАНИЕ</div>
+      <h2 id="maintTitle" class="text-xl sm:text-2xl font-black text-white uppercase tracking-wide leading-tight">Технические работы</h2>
+      <p id="maintDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Обновляем Blox Fruits Farm, добавляем новые фишки и проверяем баланс. Скоро всё заработает!</p>
+      <div id="maintEtaWrap" class="hidden px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-black text-amber-200">⏱ <span id="maintEtaText"></span></div>
+      <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden mt-1">
+        <div id="maintBar" class="h-full w-2/3 rounded-full bg-gradient-to-r from-sky-400 to-cyan-300 animate-pulse"></div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2 pt-1 w-full">
+        <div class="px-3.5 py-2 rounded-2xl bg-sky-500/15 border border-sky-400/35 text-[11px] font-black text-sky-200">📢 @BloxFruitsFarmnovosti</div>
+        <button id="maintRefreshBtn" type="button" class="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/15 text-[11px] font-black text-white transition">↻ Проверить</button>
+      </div>
+      <button id="maintPreviewCloseBtn" type="button" class="hidden mt-1 w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black transition">✕ Закрыть предпросмотр (админ)</button>
+    </div>
   </div>
   <header class="sticky top-0 z-40 px-2 pt-2 pb-1.5 bg-[#06101f]/95 backdrop-blur-xl">
     <div class="mx-auto max-w-6xl panel rounded-2xl px-2.5 sm:px-3 py-2 relative overflow-hidden" style="display:flex; flex-direction:column; gap:8px;">
@@ -2792,8 +2804,9 @@
           <button type="button" data-spec-coins="1000" class="py-1.5 rounded-lg bg-orange-500/30 hover:bg-orange-500/50 border border-orange-400/35 text-[10.5px] font-black text-orange-200">+1000</button>
         </div>
         <div class="flex gap-1.5">
-          <input id="specCustomCoinsInput" type="number" step="1" placeholder="Своя сумма BFF..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
-          <button id="specCustomCoinsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[10.5px] font-black uppercase">Выдать</button>
+          <input id="specCustomCoinsInput" type="text" inputmode="decimal" placeholder="Сумма BFF..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+          <button id="specCustomCoinsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[10.5px] font-black uppercase">➕ Дать</button>
+          <button id="specTakeCoinsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-[10.5px] font-black uppercase">➖ Забрать</button>
         </div>
       </div>
 
@@ -2833,12 +2846,13 @@
           <button id="closeAdminBtn" type="button" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-rose-500/35 border border-white/10 text-white font-black transition">✕</button>
         </div>
 
-        <div class="grid grid-cols-5 gap-1 p-1 rounded-2xl bg-black/55 border border-sky-400/25">
-          <button type="button" data-adm-tab="players" class="py-2 rounded-xl text-[9.5px] sm:text-[10px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition">👤 Игроки</button>
-          <button type="button" data-adm-tab="economy" class="py-2 rounded-xl text-[9.5px] sm:text-[10px] font-extrabold text-slate-300 hover:text-white transition">💰 Баланс</button>
-          <button type="button" data-adm-tab="events" class="py-2 rounded-xl text-[9.5px] sm:text-[10px] font-extrabold text-slate-300 hover:text-white transition">❄️ Ивенты</button>
-          <button type="button" data-adm-tab="abuse" class="py-2 rounded-xl text-[9.5px] sm:text-[10px] font-extrabold text-rose-300 hover:text-white transition">😈 Абьюз</button>
-          <button type="button" data-adm-tab="requests" class="py-2 rounded-xl text-[9.5px] sm:text-[10px] font-extrabold text-slate-300 hover:text-white transition">📋 Заявки</button>
+        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1 p-1 rounded-2xl bg-black/55 border border-sky-400/25">
+          <button type="button" data-adm-tab="players" class="py-2 rounded-xl text-[10px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition">👤 Игроки</button>
+          <button type="button" data-adm-tab="economy" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">💰 Баланс</button>
+          <button type="button" data-adm-tab="events" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">❄️ Ивенты</button>
+          <button type="button" data-adm-tab="abuse" class="py-2 rounded-xl text-[10px] font-extrabold text-rose-300 hover:text-white transition">😈 Абьюз</button>
+          <button type="button" data-adm-tab="maintenance" class="py-2 rounded-xl text-[10px] font-extrabold text-amber-300 hover:text-white transition">🛠 Тех. работы</button>
+          <button type="button" data-adm-tab="requests" class="py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition">📋 Заявки</button>
         </div>
 
         <input id="admQuickSearchInput" type="search" placeholder="🔎 Быстрый поиск функции (бан, клики, инвентарь, кейс...)" class="w-full px-3 py-2 rounded-xl bg-[#071122] border border-sky-400/30 text-xs font-bold text-white placeholder:text-slate-400 outline-none focus:border-sky-400" />
@@ -2943,15 +2957,18 @@
         </button>
       </div>
 
-      <!-- 0.6 Выдать монеты игроку по @юзу или Telegram ID -->
-      <div class="rounded-2xl p-3.5 bg-black/45 border border-emerald-400/30 flex flex-col gap-2">
-        <div class="text-xs font-black uppercase text-emerald-300">💸 Перевести / выдать BFF по @юзу или ID</div>
+      <!-- 0.6 Выдать / Забрать монеты игроку по @юзу, ID или себе -->
+      <div class="rounded-2xl p-3.5 bg-black/45 border border-emerald-400/35 flex flex-col gap-2">
+        <div class="text-xs font-black uppercase text-emerald-300">💸 Прибавить / Забрать BFF (по @юзу, ID или себе)</div>
         <div class="flex gap-1.5">
-          <input id="admGiveUserNickInput" type="text" maxlength="36" placeholder="@username или ID..." class="flex-1 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
-          <input id="admGiveUserAmtInput" type="number" step="1" placeholder="BFF" class="w-24 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
-          <button id="admGiveUserBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase shrink-0">Выдать</button>
+          <input id="admGiveUserNickInput" type="text" maxlength="40" placeholder="@username / ID (пусто = себе)" class="flex-1 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+          <input id="admGiveUserAmtInput" type="text" inputmode="decimal" placeholder="Сумма BFF" class="w-24 px-2.5 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
         </div>
-        <div class="text-[10px] text-slate-400">У кого нет @username — вводи просто цифровой Telegram ID (из Профиля).</div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="admGiveUserBtn" type="button" class="py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase transition">➕ Прибавить BFF</button>
+          <button id="admTakeUserBtn" type="button" class="py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase transition">➖ Забрать BFF</button>
+        </div>
+        <div class="text-[10px] text-slate-400">Оставь поле ника пустым — изменится твой баланс. Работают и @username, и цифровой Telegram ID.</div>
       </div>
 
       <!-- 0.65 Выдать бесплатные кейсы игроку (по @юзу, ID или себе) -->
@@ -3037,9 +3054,10 @@
           <button type="button" data-adm-coins="1000000" class="py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/35 text-[11px] font-black text-amber-200">+100K</button>
           <button id="admZeroBalBtn" type="button" class="py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 text-[11px] font-black text-rose-200">Обнулить</button>
         </div>
-        <div class="flex gap-2">
-          <input id="admCustomCoinsInput" type="number" step="1" placeholder="Своя сумма BFF..." class="flex-1 px-3 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
-          <button id="admGiveCustomCoinsBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black uppercase">Выдать</button>
+        <div class="flex gap-1.5">
+          <input id="admCustomCoinsInput" type="text" inputmode="decimal" placeholder="Своя сумма BFF..." class="flex-1 px-3 py-2 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
+          <button id="admGiveCustomCoinsBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-black uppercase shrink-0">➕</button>
+          <button id="admTakeCustomCoinsBtn" type="button" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black uppercase shrink-0">➖</button>
         </div>
       </div>
 
@@ -3165,8 +3183,79 @@
         <div id="admCombos10Grid" class="grid grid-cols-2 gap-1.5"></div>
       </div>
 
-      <!-- TAB 4: ЗАЯВКИ -->
+      <!-- TAB 5: ТЕХНИЧЕСКИЕ РАБОТЫ -->
+      <div data-adm-section="maintenance" class="hidden flex-col gap-3">
+        <!-- Статус тех. работ -->
+        <div id="admMaintStatusCard" class="rounded-2xl p-3.5 bg-gradient-to-br from-emerald-950/55 to-slate-950/75 border border-emerald-400/40 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-black uppercase tracking-wider text-slate-400">ТЕКУЩИЙ СТАТУС СЕРВЕРА</div>
+              <div id="admMaintStatusText" class="text-sm font-black text-emerald-300 mt-0.5">🟢 Игра открыта для всех</div>
+              <div id="admMaintStatusSub" class="text-[11px] text-slate-300 mt-0.5">Обычные игроки свободно заходят. Админы всегда обходят заглушку.</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="admMaintOffBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 text-xs font-black transition shadow-lg">🔓 Открыть игру (ВЫКЛ)</button>
+            <button id="admMaintPreviewBtn" type="button" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-black transition">👁 Предпросмотр экрана</button>
+          </div>
+        </div>
+
+        <!-- Настройка сообщения и времени -->
+        <div class="rounded-2xl p-3.5 bg-black/45 border border-sky-400/30 flex flex-col gap-2">
+          <div class="text-xs font-black uppercase text-sky-300">⚙️ Дополнительно (необязательно)</div>
+          <input id="admMaintEtaInput" type="text" maxlength="48" placeholder="⏱ Примерное время (напр. ~15 мин или До 19:00 МСК)" class="w-full px-3 py-2 rounded-xl bg-[#071122] border border-white/15 text-xs font-bold text-white outline-none focus:border-sky-400" />
+          <textarea id="admMaintCustomMsgInput" rows="2" maxlength="220" placeholder="✏️ Своё описание для игроков (оставь пустым — подставится готовый текст режима)" class="w-full px-3 py-2 rounded-xl bg-[#071122] border border-white/15 text-xs font-bold text-white outline-none focus:border-sky-400 resize-none"></textarea>
+        </div>
+
+        <!-- Выбор режима тех. работ -->
+        <div class="rounded-2xl p-3.5 bg-black/45 border border-amber-400/35 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-black uppercase text-amber-300">🛠 Выбери режим тех. работ</div>
+            <span class="text-[10px] font-bold text-slate-400">Включается сразу</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-adm-maint-mode="threat" class="p-3 rounded-2xl bg-gradient-to-br from-rose-600/30 to-red-950/60 hover:brightness-125 border border-rose-500/50 text-left transition flex flex-col gap-1">
+              <div class="text-sm font-black text-rose-200">🚨 Техническая угроза</div>
+              <div class="text-[10px] text-rose-100/80 leading-snug">Красный экран тревоги, экстренная защита аккаунтов</div>
+            </button>
+            <button type="button" data-adm-maint-mode="planned" class="p-3 rounded-2xl bg-gradient-to-br from-sky-600/30 to-blue-950/60 hover:brightness-125 border border-sky-400/45 text-left transition flex flex-col gap-1">
+              <div class="text-sm font-black text-sky-200">🛠 Плановые работы</div>
+              <div class="text-[10px] text-sky-100/80 leading-snug">Стандартное обслуживание серверов и базы</div>
+            </button>
+            <button type="button" data-adm-maint-mode="update" class="p-3 rounded-2xl bg-gradient-to-br from-purple-600/30 to-indigo-950/60 hover:brightness-125 border border-purple-400/45 text-left transition flex flex-col gap-1">
+              <div class="text-sm font-black text-purple-200">🚀 Установка обновы</div>
+              <div class="text-[10px] text-purple-100/80 leading-snug">Выкатываем новые кейсы, игры и функции</div>
+            </button>
+            <button type="button" data-adm-maint-mode="bugfix" class="p-3 rounded-2xl bg-gradient-to-br from-amber-600/30 to-orange-950/60 hover:brightness-125 border border-amber-400/45 text-left transition flex flex-col gap-1">
+              <div class="text-sm font-black text-amber-200">🐞 Срочный фикс бага</div>
+              <div class="text-[10px] text-amber-100/80 leading-snug">Экстренно чиним найденную ошибку</div>
+            </button>
+            <button type="button" data-adm-maint-mode="server" class="p-3 rounded-2xl bg-gradient-to-br from-yellow-600/30 to-rose-950/60 hover:brightness-125 border border-yellow-400/45 text-left transition flex flex-col gap-1">
+              <div class="text-sm font-black text-yellow-200">⚡ Сбой / перегрузка</div>
+              <div class="text-[10px] text-yellow-100/80 leading-snug">Слишком высокий онлайн или лаги базы</div>
+            </button>
+            <button type="button" data-adm-maint-mode="wipe_check" class="p-3 rounded-2xl bg-gradient-to-br from-emerald-600/30 to-teal-950/60 hover:brightness-125 border border-emerald-400/45 text-left transition flex flex-col gap-1">
+              <div class="text-sm font-black text-emerald-200">🛡 Античит и аудит</div>
+              <div class="text-[10px] text-emerald-100/80 leading-snug">Проверка балансов, инвентарей и защита</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: ЗАЯВКИ И ЛОГИ АДМИНОВ -->
       <div data-adm-section="requests" class="hidden flex-col gap-3">
+      <!-- 4.9 Журнал всех действий админов (Audit Log) -->
+      <div class="rounded-2xl p-3.5 bg-gradient-to-br from-sky-950/55 to-indigo-950/45 border border-sky-400/40 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-black uppercase text-sky-300">📜 Журнал действий админов</div>
+          <button id="admRefreshAuditBtn" type="button" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-black text-sky-200">↻ Обновить</button>
+        </div>
+        <div class="text-[10px] text-slate-400">Показывает в реальном времени, кто из админов, что и кому сделал.</div>
+        <div id="admAuditLogBox" class="flex flex-col gap-1.5 max-h-64 overflow-y-auto text-xs">
+          <div class="text-[11px] text-slate-400 text-center py-2">Загрузка журнала...</div>
+        </div>
+      </div>
+
       <!-- 5. Управление заявками на вывод/внесение -->
       <div class="rounded-2xl p-3.5 bg-black/45 border border-emerald-400/25 flex flex-col gap-2">
         <div class="text-xs font-black uppercase text-emerald-300">📋 Заявки на вывод и внесение</div>
@@ -4085,6 +4174,7 @@
         cloudReq(`leaderboard/${getMyUidKey()}`, 'PUT', {
           name: myName.slice(0, 24),
           clicks: Number(state.totalClicks || 0),
+          epoch: Number(state.lastGlobalClicksResetEpoch || 0),
           ts: Date.now()
         });
       }, 1800);
@@ -4256,11 +4346,14 @@
             showToast('🎒 Админ очистил инвентари всех игроков!');
           }
           const gClicksEpoch = Number(gData.clicksResetEpoch || 0);
+          window._activeClicksEpoch = gClicksEpoch;
           if (gClicksEpoch > (state.lastGlobalClicksResetEpoch || 0)) {
+            if (clickSyncTimer) { clearTimeout(clickSyncTimer); clickSyncTimer = null; }
             state.totalClicks = 0;
             state.lastGlobalClicksResetEpoch = gClicksEpoch;
+            botTopClickers = [];
             saveState();
-            if (state.activePage === 'farm') renderFarmStats();
+            if (state.activePage === 'farm') { renderFarmStats(); renderTopClickers(); }
             renderProfile(); renderGlobalHeader();
             showToast('👆 Админ обнулил клики всех игроков! Начался новый турнир!');
           }
@@ -4312,14 +4405,9 @@
               saveState();
             }
           }
-          const maintOn = !!gData.maintenance;
-          const maintEl = document.getElementById('globalMaintenanceOverlay');
-          const mBtn = document.getElementById('admMaintToggleBtn');
-          if (mBtn) mBtn.textContent = maintOn ? '🔒 Тех-работы: ВКЛ' : '🔒 Тех-работы: ВЫКЛ';
-          if (maintEl) {
-            const showMaint = maintOn && !isAdminUser();
-            maintEl.classList.toggle('hidden', !showMaint);
-            maintEl.classList.toggle('flex', showMaint);
+          window._lastMaintData = gData.maintenance;
+          if (typeof applyMaintenanceState === 'function') {
+            applyMaintenanceState(gData.maintenance, false);
           }
           if (gData.abuseEvt && gData.abuseEvt.id && gData.abuseEvt.id !== window._lastAbuseEvtId && (Date.now() - Number(gData.abuseEvt.ts || 0) < 15000)) {
             window._lastAbuseEvtId = gData.abuseEvt.id;
@@ -4597,17 +4685,18 @@
           }
         }
 
-        // 4. Global Top Clickers
-        if (lbObj && typeof lbObj === 'object') {
-          const topArr = Object.values(lbObj)
-            .filter(x => x && Number(x.clicks || 0) > 0)
-            .sort((a, b) => Number(b.clicks || 0) - Number(a.clicks || 0))
-            .slice(0, 10)
-            .map(x => ({ name: x.name || 'Игрок', clicks: Number(x.clicks || 0) }));
-          if (topArr.length) {
-            botTopClickers = topArr;
-            if (state.activePage === 'farm') renderTopClickers();
-          }
+        // 4. Global Top Clickers (строго с проверкой clicksResetEpoch — старые клики не вернутся!)
+        {
+          const reqEpoch = Number(window._activeClicksEpoch || state.lastGlobalClicksResetEpoch || 0);
+          const topArr = (lbObj && typeof lbObj === 'object')
+            ? Object.values(lbObj)
+                .filter(x => x && Number(x.clicks || 0) > 0 && Number(x.epoch || 0) >= reqEpoch)
+                .sort((a, b) => Number(b.clicks || 0) - Number(a.clicks || 0))
+                .slice(0, 10)
+                .map(x => ({ name: x.name || 'Игрок', clicks: Number(x.clicks || 0) }))
+            : [];
+          botTopClickers = topArr;
+          if (state.activePage === 'farm') renderTopClickers();
         }
 
         // 5. Global Waiting & Active Battles (real-time 2-4 player sync!)
@@ -5900,9 +5989,9 @@
         }
       });
       if ((state.totalClicks || 0) > 0) {
-        const existing = map.get(norm(myName));
-        const bestMyClicks = Math.max(state.totalClicks || 0, existing ? existing.clicks : 0);
-        map.set(norm(myName), { name: `${myName} (Ты)`, clicks: bestMyClicks, isMe: true });
+        map.set(norm(myName), { name: `${myName} (Ты)`, clicks: Number(state.totalClicks || 0), isMe: true });
+      } else {
+        map.delete(norm(myName));
       }
       const rivals = Array.from(map.values()).sort((a, b) => b.clicks - a.clicks);
       const listEl = document.getElementById('topClickersList');
@@ -11549,7 +11638,7 @@
           if (savedAct !== null) urlBotActiveUsers = parseInt(savedAct, 10);
         }
         const rawTop = params.get('top') || '';
-        if (rawTop) {
+        if (rawTop && !getCloudBase()) {
           botTopClickers = rawTop.split('|').map(item => {
             const idx = item.lastIndexOf(':');
             if (idx <= 0) return null;
@@ -12120,16 +12209,16 @@
         if (kind === 'luck') {
           if (tgId) await cloudReq(`user_luck_uid/${tgId}`, 'PUT', { mult: payload, ts: Date.now() });
           if (uname) await cloudReq(`user_luck/${encodeURIComponent(uname)}`, 'PUT', { mult: payload, ts: Date.now() });
-          showToast(`🎯 Игроку ${specTargetObj.name} выставлена удача ×${payload}!`);
+          logAdminAction(`Установил удачу ×${payload}`, specTargetObj.name); showToast(`🎯 Игроку ${specTargetObj.name} выставлена удача ×${payload}!`);
         } else if (kind === 'coins') {
           if (tgId) await cloudReq(`user_grants_uid/${tgId}/${gid}`, 'PUT', { amount: payload, reason: 'admin', ts: Date.now() });
           else if (uname) await cloudReq(`user_grants/${encodeURIComponent(uname)}/${gid}`, 'PUT', { amount: payload, reason: 'admin', ts: Date.now() });
-          showToast(`🪙 Игроку ${specTargetObj.name} отправлено +${payload} BFF!`);
+          logAdminAction(payload >= 0 ? `Прибавил +${payload} BFF` : `Забрал ${payload} BFF`, specTargetObj.name); showToast(`🪙 Игроку ${specTargetObj.name}: ${payload >= 0 ? '+' : ''}${payload} BFF!`);
         } else if (kind === 'prank') {
           const pObj = { id: gid, type: payload, ts: Date.now() };
           if (tgId) await cloudReq(`user_pranks_uid/${tgId}`, 'PUT', pObj);
           if (uname) await cloudReq(`user_pranks/${encodeURIComponent(uname)}`, 'PUT', pObj);
-          showToast(`🤡 Личный прикол отправлен игроку ${specTargetObj.name}!`);
+          logAdminAction(`Личный прикол (${payload})`, specTargetObj.name); showToast(`🤡 Личный прикол отправлен игроку ${specTargetObj.name}!`);
         }
       };
 
@@ -12140,13 +12229,77 @@
         btn.addEventListener('click', () => sendToSpecTarget('coins', parseFloat(btn.dataset.specCoins)));
       });
       document.getElementById('specCustomCoinsBtn')?.addEventListener('click', () => {
-        const val = parseFloat(document.getElementById('specCustomCoinsInput')?.value || '');
-        if (!val || isNaN(val)) { showToast('Введи сумму BFF'); return; }
+        const val = Math.abs(parseAdmNum(document.getElementById('specCustomCoinsInput')?.value));
+        if (!val) { showToast('Введи сумму BFF'); return; }
         sendToSpecTarget('coins', val);
+        if (document.getElementById('specCustomCoinsInput')) document.getElementById('specCustomCoinsInput').value = '';
+      });
+      document.getElementById('specTakeCoinsBtn')?.addEventListener('click', () => {
+        const val = Math.abs(parseAdmNum(document.getElementById('specCustomCoinsInput')?.value));
+        if (!val) { showToast('Введи сумму BFF'); return; }
+        sendToSpecTarget('coins', -val);
         if (document.getElementById('specCustomCoinsInput')) document.getElementById('specCustomCoinsInput').value = '';
       });
       document.getElementById('specPrankIceBtn')?.addEventListener('click', () => sendToSpecTarget('prank', 'ice_freeze'));
       document.getElementById('specPrankSaluteBtn')?.addEventListener('click', () => sendToSpecTarget('prank', 'salute_eyes'));
+
+      function getCurrentAdminLabel() {
+        const tgU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+        if (tgU && tgU.username) return '@' + tgU.username;
+        if (tgU && tgU.first_name) return `${tgU.first_name} (ID:${tgU.id || ''})`;
+        return 'Админ';
+      }
+
+      function parseAdmNum(raw) {
+        const cleaned = String(raw || '').replace(',', '.').replace(/[^0-9.-]/g, '').trim();
+        const v = parseFloat(cleaned);
+        return Number.isFinite(v) ? v : 0;
+      }
+
+      function logAdminAction(action, target = '', details = '') {
+        if (!getCloudBase() || !isAdminUser()) return;
+        const id = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        cloudReq(`admin_audit_log/${id}`, 'PUT', {
+          id,
+          admin: getCurrentAdminLabel(),
+          action: String(action || '').slice(0, 80),
+          target: String(target || '').slice(0, 48),
+          details: String(details || '').slice(0, 120),
+          ts: Date.now()
+        });
+      }
+
+      function renderAdminAuditLog(auditObj) {
+        const box = document.getElementById('admAuditLogBox');
+        if (!box) return;
+        const rows = (auditObj && typeof auditObj === 'object')
+          ? Object.values(auditObj).filter(x => x && x.action).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 60)
+          : [];
+        if (!rows.length) {
+          box.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-3">Журнал действий пока пуст.</div>';
+          return;
+        }
+        box.innerHTML = rows.map(r => {
+          const dt = r.ts ? new Date(r.ts).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '';
+          return `
+            <div class="rounded-xl px-2.5 py-2 bg-black/50 border border-sky-400/20 flex flex-col gap-0.5">
+              <div class="flex items-center justify-between gap-2 text-[10px]">
+                <span class="font-black text-amber-300 truncate">🛡 ${escapeHtml(r.admin || 'Админ')}</span>
+                <span class="text-slate-400 font-bold shrink-0">${escapeHtml(dt)}</span>
+              </div>
+              <div class="text-[11px] font-black text-white">${escapeHtml(r.action)}${r.target ? ` → <span class="text-sky-300">${escapeHtml(r.target)}</span>` : ''}</div>
+              ${r.details ? `<div class="text-[10px] text-slate-300">${escapeHtml(r.details)}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('admRefreshAuditBtn')?.addEventListener('click', async () => {
+        if (!isAdminUser() || !getCloudBase()) return;
+        const auditObj = await cloudReq('admin_audit_log', 'GET');
+        renderAdminAuditLog(auditObj);
+        showToast('📜 Журнал админов обновлён');
+      });
 
       async function loadAdminCloudData() {
         if (!isAdminUser() || !getCloudBase()) return;
@@ -12156,12 +12309,14 @@
         if (wdBox) wdBox.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-2">Загрузка заявок из облака...</div>';
         if (plBox) plBox.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-2">Загрузка игроков...</div>';
         try {
-          const [wdsObj, depsObj, profsObj, onlineObj] = await Promise.all([
+          const [wdsObj, depsObj, profsObj, onlineObj, auditObj] = await Promise.all([
             cloudReq('cloud_withdrawals', 'GET'),
             cloudReq('cloud_deposits', 'GET'),
             cloudReq('public_profiles', 'GET'),
-            cloudReq('online_now', 'GET')
+            cloudReq('online_now', 'GET'),
+            cloudReq('admin_audit_log', 'GET')
           ]);
+          renderAdminAuditLog(auditObj);
           renderAdminOnlineNow(onlineObj);
           const profCnt = (profsObj && typeof profsObj === 'object') ? Object.keys(profsObj).length : 0;
           const totEl2 = document.getElementById('admBotTotalUsers');
@@ -12297,8 +12452,9 @@
         btn.addEventListener('click', () => {
           if (!isAdminUser()) return;
           const add = parseInt(btn.dataset.admCoins, 10) || 0;
-          state.balanceTenths += add;
+          state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + add) * 1000) / 1000);
           saveState(); renderGlobalHeader(); renderProfile();
+          logAdminAction(`Выдал себе +${fmt(add)} BFF`, 'Себе');
           showToast(`🛡 Выдано +${fmt(add)} BFF`);
         });
       });
@@ -12306,16 +12462,21 @@
         if (!isAdminUser()) return;
         state.balanceTenths = 0;
         saveState(); renderGlobalHeader(); renderProfile();
+        logAdminAction('Обнулил свой баланс', 'Себе');
         showToast('🛡 Баланс обнулён');
       });
-      document.getElementById('admGiveCustomCoinsBtn')?.addEventListener('click', () => {
+      const applySelfCustomCoins = (sign) => {
         if (!isAdminUser()) return;
-        const v = parseFloat(document.getElementById('admCustomCoinsInput')?.value || '0');
-        if (!v || isNaN(v)) return;
-        state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + v * 10) * 10) / 10);
+        const absV = Math.abs(parseAdmNum(document.getElementById('admCustomCoinsInput')?.value));
+        if (!absV) { showToast('⚠️ Введи сумму BFF'); return; }
+        const v = sign > 0 ? absV : -absV;
+        state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + v * 10) * 1000) / 1000);
         saveState(); renderGlobalHeader(); renderProfile();
+        logAdminAction(v > 0 ? `Прибавил себе +${absV} BFF` : `Забрал у себя -${absV} BFF`, 'Себе');
         showToast(`🛡 Баланс изменён на ${v > 0 ? '+' : ''}${v} BFF`);
-      });
+      };
+      document.getElementById('admGiveCustomCoinsBtn')?.addEventListener('click', () => applySelfCustomCoins(1));
+      document.getElementById('admTakeCustomCoinsBtn')?.addEventListener('click', () => applySelfCustomCoins(-1));
       document.getElementById('admGiveFruitBtn')?.addEventListener('click', async () => {
         if (!isAdminUser()) return;
         const fid = document.getElementById('admFruitSelect')?.value;
@@ -12362,10 +12523,10 @@
         const payload = { banned: true, reason, ts: Date.now() };
         if (/^\d+$/.test(raw)) {
           await cloudReq(`banned_users_uid/${raw}`, 'PUT', payload);
-          showToast(`🚫 Забанен игрок ID ${raw}`);
+          logAdminAction('Забанил игрока', 'ID ' + raw, reason); showToast(`🚫 Забанен игрок ID ${raw}`);
         } else {
           await cloudReq(`banned_users/${encodeURIComponent(raw)}`, 'PUT', payload);
-          showToast(`🚫 Забанен игрок @${raw}`);
+          logAdminAction('Забанил игрока', '@' + raw, reason); showToast(`🚫 Забанен игрок @${raw}`);
         }
       });
 
@@ -12423,7 +12584,7 @@
         if (document.getElementById('admPromoCodeInput')) document.getElementById('admPromoCodeInput').value = '';
         saveState(); renderBonus(); renderProfile(); renderAdminModal();
         try { navigator.clipboard.writeText(code); } catch (e) {}
-        showToast(`🛡 Промокод ${code} (+${amt} BFF × ${uses}) создан для всех игроков!`);
+        logAdminAction(`Создал админ-промокод ${code}`, `+${amt} BFF × ${uses}`); showToast(`🛡 Промокод ${code} (+${amt} BFF × ${uses}) создан для всех игроков!`);
       });
       document.getElementById('admAddRefsBtn')?.addEventListener('click', () => {
         if (!isAdminUser()) return;
@@ -12488,8 +12649,8 @@
           document.querySelectorAll('[data-adm-tab]').forEach(b => {
             const active = b.dataset.admTab === target;
             b.className = active
-              ? 'py-2 rounded-xl text-[10.5px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition'
-              : 'py-2 rounded-xl text-[10.5px] font-extrabold text-slate-300 hover:text-white transition';
+              ? 'py-2 rounded-xl text-[10px] font-black bg-gradient-to-r from-sky-500 to-orange-500 text-white transition'
+              : 'py-2 rounded-xl text-[10px] font-extrabold text-slate-300 hover:text-white transition';
           });
           document.querySelectorAll('[data-adm-section]').forEach(sec => {
             const show = sec.dataset.admSection === target;
@@ -12960,13 +13121,224 @@
         runGlobalAbuseEffect(payload);
       });
 
-      document.getElementById('admMaintToggleBtn')?.addEventListener('click', async () => {
-        if (!isAdminUser()) return;
-        const cur = !!(await cloudReq('global/maintenance', 'GET'));
-        await cloudReq('global/maintenance', 'PUT', !cur);
+      const MAINT_MODES = {
+        planned: {
+          icon: '🛠',
+          badge: 'ПЛАНОВОЕ ОБСЛУЖИВАНИЕ',
+          title: 'Технические работы',
+          desc: 'Улучшаем серверы Blox Fruits Farm, оптимизируем скорость и проверяем базу данных. Скоро всё заработает!',
+          cardCls: 'border-sky-400/45 bg-gradient-to-b from-[#0f1d36] via-[#0a1324] to-[#060b16] shadow-[0_0_55px_rgba(14,165,233,0.3)]',
+          stripeCls: 'bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500',
+          iconWrapCls: 'bg-sky-500/20 border-sky-400/40',
+          badgeCls: 'bg-sky-500/20 border-sky-400/40 text-sky-200',
+          barCls: 'bg-gradient-to-r from-sky-400 to-cyan-300'
+        },
+        threat: {
+          icon: '🚨',
+          badge: 'КРИТИЧЕСКАЯ ТРЕВОГА • ЗАЩИТА',
+          title: 'Техническая угроза',
+          desc: 'Обнаружена подозрительная активность или попытка вмешательства. Доступ временно заблокирован системой безопасности для защиты аккаунтов и балансов игроков.',
+          cardCls: 'border-rose-500/70 bg-gradient-to-b from-[#2b0b14] via-[#18070d] to-[#0b0408] shadow-[0_0_65px_rgba(244,63,94,0.45)]',
+          stripeCls: 'bg-gradient-to-r from-rose-500 via-red-400 to-orange-500 animate-pulse',
+          iconWrapCls: 'bg-rose-500/25 border-rose-400/60',
+          badgeCls: 'bg-rose-500/25 border-rose-400/60 text-rose-200',
+          barCls: 'bg-gradient-to-r from-rose-500 to-red-400'
+        },
+        update: {
+          icon: '🚀',
+          badge: 'НОВОЕ ОБНОВЛЕНИЕ',
+          title: 'Установка обновления',
+          desc: 'Загружаем новые кейсы, функции и улучшения Blox Fruits Farm. Осталось совсем чуть-чуть!',
+          cardCls: 'border-purple-400/55 bg-gradient-to-b from-[#1e1038] via-[#120b24] to-[#080614] shadow-[0_0_60px_rgba(168,85,247,0.38)]',
+          stripeCls: 'bg-gradient-to-r from-fuchsia-400 via-purple-400 to-cyan-400',
+          iconWrapCls: 'bg-purple-500/25 border-purple-400/50',
+          badgeCls: 'bg-purple-500/25 border-purple-400/50 text-purple-200',
+          barCls: 'bg-gradient-to-r from-fuchsia-400 to-cyan-400'
+        },
+        bugfix: {
+          icon: '🐞',
+          badge: 'СРОЧНОЕ ИСПРАВЛЕНИЕ',
+          title: 'Экстренный фикс бага',
+          desc: 'Нашли критическую ошибку и срочно её исправляем, чтобы экономика и ваши инвентари остались в полной безопасности.',
+          cardCls: 'border-amber-400/55 bg-gradient-to-b from-[#2b1a09] via-[#191007] to-[#0c0804] shadow-[0_0_55px_rgba(245,158,11,0.35)]',
+          stripeCls: 'bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-300',
+          iconWrapCls: 'bg-amber-500/25 border-amber-400/50',
+          badgeCls: 'bg-amber-500/25 border-amber-400/50 text-amber-200',
+          barCls: 'bg-gradient-to-r from-amber-400 to-orange-400'
+        },
+        server: {
+          icon: '⚡',
+          badge: 'СТАТУС СЕРВЕРА',
+          title: 'Перегрузка / сбой сервера',
+          desc: 'Высокая нагрузка или временный сбой базы данных. Стабилизируем соединение — ваши монеты и предметы никуда не пропадут!',
+          cardCls: 'border-yellow-400/55 bg-gradient-to-b from-[#271b0b] via-[#180d12] to-[#0b070c] shadow-[0_0_55px_rgba(250,204,21,0.32)]',
+          stripeCls: 'bg-gradient-to-r from-yellow-400 via-amber-400 to-rose-500',
+          iconWrapCls: 'bg-yellow-500/20 border-yellow-400/50',
+          badgeCls: 'bg-yellow-500/20 border-yellow-400/50 text-yellow-200',
+          barCls: 'bg-gradient-to-r from-yellow-400 to-rose-400'
+        },
+        wipe_check: {
+          icon: '🛡',
+          badge: 'АУДИТ БЕЗОПАСНОСТИ',
+          title: 'Проверка баланса и античит',
+          desc: 'Проводим проверку транзакций, инвентарей и защиту от накрутки. После завершения проверки игра откроется автоматически.',
+          cardCls: 'border-emerald-400/50 bg-gradient-to-b from-[#0b2620] via-[#071815] to-[#040d0c] shadow-[0_0_55px_rgba(16,185,129,0.32)]',
+          stripeCls: 'bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400',
+          iconWrapCls: 'bg-emerald-500/20 border-emerald-400/45',
+          badgeCls: 'bg-emerald-500/20 border-emerald-400/45 text-emerald-200',
+          barCls: 'bg-gradient-to-r from-emerald-400 to-teal-300'
+        }
+      };
+
+      function normalizeMaintData(mVal) {
+        if (!mVal) return { active: false, mode: 'planned', title: '', desc: '', eta: '' };
+        if (mVal === true) return { active: true, mode: 'planned', title: '', desc: '', eta: '' };
+        if (typeof mVal === 'object') {
+          const modeKey = MAINT_MODES[mVal.mode] ? mVal.mode : 'planned';
+          return {
+            active: !!mVal.active,
+            mode: modeKey,
+            title: String(mVal.title || ''),
+            desc: String(mVal.desc || ''),
+            eta: String(mVal.eta || '')
+          };
+        }
+        return { active: false, mode: 'planned', title: '', desc: '', eta: '' };
+      }
+
+      function applyMaintenanceState(mVal, isPreview = false) {
+        const info = normalizeMaintData(mVal);
+        const cfg = MAINT_MODES[info.mode] || MAINT_MODES.planned;
+        const maintEl = document.getElementById('globalMaintenanceOverlay');
         const mBtn = document.getElementById('admMaintToggleBtn');
-        if (mBtn) mBtn.textContent = !cur ? '🔒 Тех-работы: ВКЛ' : '🔒 Тех-работы: ВЫКЛ';
-        showToast(!cur ? '🔒 Тех-работы ВКЛ (обычные игроки видят заглушку, админы заходят)' : '🔓 Тех-работы ВЫКЛ — игра открыта для всех!');
+        if (mBtn) mBtn.textContent = info.active ? `🔒 Тех. работы: ${cfg.icon} ВКЛ` : '🔒 Тех. работы: ВЫКЛ';
+
+        // Update Admin Tab Status Card
+        const stCard = document.getElementById('admMaintStatusCard');
+        const stText = document.getElementById('admMaintStatusText');
+        const stSub = document.getElementById('admMaintStatusSub');
+        if (stCard && stText && stSub) {
+          if (info.active) {
+            stCard.className = 'rounded-2xl p-3.5 bg-gradient-to-br from-rose-950/65 to-slate-950/80 border border-rose-500/55 flex flex-col gap-2.5';
+            stText.className = 'text-sm font-black text-rose-300 mt-0.5';
+            stText.textContent = `🔴 Активен режим: ${cfg.icon} ${info.title || cfg.title}`;
+            stSub.textContent = (info.eta ? `⏱ ${info.eta} • ` : '') + (info.desc || cfg.desc);
+          } else {
+            stCard.className = 'rounded-2xl p-3.5 bg-gradient-to-br from-emerald-950/55 to-slate-950/75 border border-emerald-400/40 flex flex-col gap-2.5';
+            stText.className = 'text-sm font-black text-emerald-300 mt-0.5';
+            stText.textContent = '🟢 Игра открыта для всех';
+            stSub.textContent = 'Обычные игроки свободно заходят. Админы всегда обходят заглушку.';
+          }
+        }
+        document.querySelectorAll('[data-adm-maint-mode]').forEach(btn => {
+          const isCur = info.active && btn.dataset.admMaintMode === info.mode;
+          btn.classList.toggle('ring-2', isCur);
+          btn.classList.toggle('ring-white', isCur);
+        });
+
+        // Update Player Overlay
+        if (maintEl) {
+          const card = document.getElementById('maintCard');
+          const stripe = document.getElementById('maintTopStripe');
+          const iconWrap = document.getElementById('maintIconWrap');
+          const badge = document.getElementById('maintBadge');
+          const title = document.getElementById('maintTitle');
+          const desc = document.getElementById('maintDesc');
+          const etaWrap = document.getElementById('maintEtaWrap');
+          const etaText = document.getElementById('maintEtaText');
+          const bar = document.getElementById('maintBar');
+          const prevClose = document.getElementById('maintPreviewCloseBtn');
+
+          if (card) card.className = `max-w-sm w-full rounded-3xl p-6 border flex flex-col items-center gap-3.5 relative overflow-hidden ${cfg.cardCls}`;
+          if (stripe) stripe.className = `absolute top-0 left-0 right-0 h-1.5 ${cfg.stripeCls}`;
+          if (iconWrap) {
+            iconWrap.className = `w-20 h-20 rounded-3xl border flex items-center justify-center text-5xl shadow-lg animate-bounce ${cfg.iconWrapCls}`;
+            iconWrap.textContent = cfg.icon;
+          }
+          if (badge) {
+            badge.className = `px-3 py-1 rounded-full border text-[10px] font-black uppercase tracking-widest ${cfg.badgeCls}`;
+            badge.textContent = cfg.badge;
+          }
+          if (title) title.textContent = info.title || cfg.title;
+          if (desc) desc.textContent = info.desc || cfg.desc;
+          if (etaWrap && etaText) {
+            if (info.eta) {
+              etaText.textContent = info.eta;
+              etaWrap.classList.remove('hidden');
+            } else {
+              etaWrap.classList.add('hidden');
+            }
+          }
+          if (bar) bar.className = `h-full w-2/3 rounded-full animate-pulse ${cfg.barCls}`;
+          if (prevClose) prevClose.classList.toggle('hidden', !isPreview);
+
+          const showMaint = isPreview || (info.active && !isAdminUser());
+          maintEl.classList.toggle('hidden', !showMaint);
+          maintEl.classList.toggle('flex', showMaint);
+        }
+      }
+
+      document.getElementById('maintPreviewCloseBtn')?.addEventListener('click', () => {
+        applyMaintenanceState(window._lastMaintData, false);
+      });
+
+      document.getElementById('maintRefreshBtn')?.addEventListener('click', async () => {
+        await syncGlobalFromCloud();
+        showToast('🔄 Статус сервера обновлён');
+      });
+
+      document.getElementById('admMaintToggleBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const tab = document.querySelector('[data-adm-tab="maintenance"]');
+        if (tab) tab.click();
+      });
+
+      document.querySelectorAll('[data-adm-maint-mode]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          if (!isAdminUser()) return;
+          const modeKey = btn.dataset.admMaintMode || 'planned';
+          const cfg = MAINT_MODES[modeKey] || MAINT_MODES.planned;
+          const eta = (document.getElementById('admMaintEtaInput')?.value || '').trim().slice(0, 48);
+          const customDesc = (document.getElementById('admMaintCustomMsgInput')?.value || '').trim().slice(0, 220);
+          const payload = {
+            active: true,
+            mode: modeKey,
+            title: cfg.title,
+            desc: customDesc || cfg.desc,
+            eta,
+            updatedAt: Date.now()
+          };
+          const ok = await cloudReq('global/maintenance', 'PUT', payload);
+          if (ok === null) return showToast('❌ Ошибка связи с базой! Попробуй ещё раз.');
+          window._lastMaintData = payload;
+          applyMaintenanceState(payload, false);
+          logAdminAction(`Тех. работы: ${cfg.title}`, 'Все игроки', eta ? `Время: ${eta}` : 'Без таймера');
+          showToast(`${cfg.icon} Включён режим: ${cfg.title} (админы заходят свободно)`);
+        });
+      });
+
+      document.getElementById('admMaintOffBtn')?.addEventListener('click', async () => {
+        if (!isAdminUser()) return;
+        const payload = { active: false, mode: 'planned', title: '', desc: '', eta: '', updatedAt: Date.now() };
+        const ok = await cloudReq('global/maintenance', 'PUT', payload);
+        if (ok === null) return showToast('❌ Ошибка связи с базой! Попробуй ещё раз.');
+        window._lastMaintData = payload;
+        applyMaintenanceState(payload, false);
+        logAdminAction('Тех. работы выключены', 'Все игроки', 'Игра открыта');
+        showToast('🔓 Тех. работы выключены — игра открыта для всех!');
+      });
+
+      document.getElementById('admMaintPreviewBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const cur = normalizeMaintData(window._lastMaintData);
+        const eta = (document.getElementById('admMaintEtaInput')?.value || '').trim().slice(0, 48);
+        const customDesc = (document.getElementById('admMaintCustomMsgInput')?.value || '').trim().slice(0, 220);
+        const previewData = cur.active
+          ? cur
+          : { active: true, mode: 'threat', title: MAINT_MODES.threat.title, desc: customDesc || MAINT_MODES.threat.desc, eta };
+        document.getElementById('adminModal')?.classList.add('hidden');
+        document.getElementById('adminModal')?.classList.remove('flex');
+        applyMaintenanceState(previewData, true);
       });
       document.querySelectorAll('[data-adm-sfx]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -13009,28 +13381,46 @@
         showToast(state.adminPrivacy ? '🕵️ Режим приватности ВКЛ — твой юз, ID, аватар и топ скрыты!' : '👁 Режим приватности ВЫКЛ');
       });
 
-      // Give coins by @username OR numeric Telegram ID
-      document.getElementById('admGiveUserBtn')?.addEventListener('click', () => {
+      // Bulletproof Give / Take BFF by @username, Telegram ID, or self (empty target)
+      async function handleAdminTransferCoins(sign) {
         if (!isAdminUser()) return;
-        const rawTarget = (document.getElementById('admGiveUserNickInput')?.value || '').trim().replace(/^@/, '');
-        const amt = parseFloat(document.getElementById('admGiveUserAmtInput')?.value || '0');
-        if (!rawTarget || !amt || isNaN(amt)) { showToast('⚠️ Введи @username или Telegram ID и сумму!'); return; }
-        if (document.getElementById('admGiveUserNickInput')) document.getElementById('admGiveUserNickInput').value = '';
-        if (document.getElementById('admGiveUserAmtInput')) document.getElementById('admGiveUserAmtInput').value = '';
-        const isNumericId = /^\d+$/.test(rawTarget);
-        if (getCloudBase()) {
-          const gid = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
-          if (isNumericId) {
-            cloudReq(`user_grants_uid/${rawTarget}/${gid}`, 'PUT', { amount: amt, reason: 'admin', ts: Date.now() });
-            showToast(`💸 Переведено ${amt > 0 ? '+' : ''}${amt} BFF игроку с ID ${rawTarget}!`);
-          } else {
-            cloudReq(`user_grants/${rawTarget.toLowerCase()}/${gid}`, 'PUT', { amount: amt, reason: 'admin', ts: Date.now() });
-            showToast(`💸 Выдано ${amt > 0 ? '+' : ''}${amt} BFF игроку @${rawTarget}!`);
-          }
-        } else {
-          showToast('⚠️ Нет подключения к облаку');
+        const nickEl = document.getElementById('admGiveUserNickInput');
+        const amtEl = document.getElementById('admGiveUserAmtInput');
+        const rawTarget = (nickEl?.value || '').trim().replace(/^@/, '').replace(/\s+/g, '');
+        const absAmt = Math.abs(parseAdmNum(amtEl?.value));
+        if (!absAmt || absAmt <= 0) {
+          showToast('⚠️ Введи корректную сумму BFF (больше 0)!');
+          return;
         }
-      });
+        const delta = sign > 0 ? absAmt : -absAmt;
+        const actLabel = sign > 0 ? `Прибавил +${absAmt} BFF` : `Забрал -${absAmt} BFF`;
+
+        // Пустой ник = изменяем баланс себе!
+        if (!rawTarget) {
+          state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + delta * 10) * 1000) / 1000);
+          saveState(); renderGlobalHeader(); renderProfile();
+          logAdminAction(actLabel, 'Себе');
+          showToast(`💰 Твой баланс: ${delta > 0 ? '+' : ''}${delta} BFF!`);
+          return;
+        }
+        if (!getCloudBase()) { showToast('⚠️ Нет подключения к облаку'); return; }
+        const gid = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        const isNumericId = /^\d+$/.test(rawTarget);
+        const path = isNumericId
+          ? `user_grants_uid/${rawTarget}/${gid}`
+          : `user_grants/${encodeURIComponent(rawTarget.toLowerCase())}/${gid}`;
+        const res = await cloudReq(path, 'PUT', { amount: delta, reason: 'admin', ts: Date.now() });
+        if (res === null) {
+          showToast('❌ Ошибка отправки в облако — проверь интернет и попробуй снова!');
+          return;
+        }
+        const tgtLabel = isNumericId ? `ID ${rawTarget}` : `@${rawTarget}`;
+        logAdminAction(actLabel, tgtLabel);
+        if (amtEl) amtEl.value = '';
+        showToast(`${delta > 0 ? '➕ Прибавлено' : '➖ Забрано'} ${delta > 0 ? '+' : ''}${delta} BFF (${tgtLabel})!`);
+      }
+      document.getElementById('admGiveUserBtn')?.addEventListener('click', () => handleAdminTransferCoins(1));
+      document.getElementById('admTakeUserBtn')?.addEventListener('click', () => handleAdminTransferCoins(-1));
 
       // Give free cases by @username, Telegram ID, or self
       document.getElementById('admGiveCaseBtn')?.addEventListener('click', () => {
@@ -13052,10 +13442,10 @@
         const gid = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
         if (/^\d+$/.test(rawTarget)) {
           cloudReq(`user_case_grants_uid/${rawTarget}/${gid}`, 'PUT', { caseId: cid, qty, ts: Date.now() });
-          showToast(`🎁 Выдан кейс ${cObj.name} ×${qty} игроку с ID ${rawTarget}!`);
+          logAdminAction(`Выдал кейс ${cObj.name} ×${qty}`, 'ID ' + rawTarget); showToast(`🎁 Выдан кейс ${cObj.name} ×${qty} игроку с ID ${rawTarget}!`);
         } else {
           cloudReq(`user_case_grants/${rawTarget.toLowerCase()}/${gid}`, 'PUT', { caseId: cid, qty, ts: Date.now() });
-          showToast(`🎁 Выдан кейс ${cObj.name} ×${qty} игроку @${rawTarget}!`);
+          logAdminAction(`Выдал кейс ${cObj.name} ×${qty}`, '@' + rawTarget); showToast(`🎁 Выдан кейс ${cObj.name} ×${qty} игроку @${rawTarget}!`);
         }
       });
       document.getElementById('admBroadcastBtn')?.addEventListener('click', () => {
@@ -13122,16 +13512,19 @@
         _resetClicksArmed = 0;
         if (btn) btn.textContent = '👆 Обнулить клики ВСЕМ в кликере (новый турнир)';
         const ts = Date.now();
+        if (clickSyncTimer) { clearTimeout(clickSyncTimer); clickSyncTimer = null; }
         state.totalClicks = 0;
         state.lastGlobalClicksResetEpoch = ts;
+        window._activeClicksEpoch = ts;
+        botTopClickers = [];
         saveState();
         await Promise.all([
           cloudReq('global/clicksResetEpoch', 'PUT', ts),
           cloudReq('leaderboard', 'DELETE')
         ]);
-        if (state.activePage === 'farm') renderFarmStats();
+        if (state.activePage === 'farm') { renderFarmStats(); renderTopClickers(); }
         renderProfile(); renderGlobalHeader();
-        showToast('👆 Клики ВСЕХ игроков и Топ-3 кликеров обнулены!');
+        logAdminAction('Обнулил клики ВСЕМ игрокам', 'ВСЕМ'); showToast('👆 Клики ВСЕХ игроков и Топ-3 кликеров обнулены!');
       });
 
       let _wipeAllInvArmed = 0;
@@ -13154,7 +13547,7 @@
         state.lastGlobalInvResetEpoch = ts;
         saveState(); renderProfile(); renderGlobalHeader();
         await cloudReq('global/invResetEpoch', 'PUT', ts);
-        showToast('💥 Инвентари ВСЕХ игроков очищены!');
+        logAdminAction('Очистил инвентари ВСЕМ', 'ВСЕМ'); showToast('💥 Инвентари ВСЕХ игроков очищены!');
       });
 
       document.getElementById('admResetUserBtn')?.addEventListener('click', () => {
