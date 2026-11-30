@@ -1804,6 +1804,27 @@
           <div id="bonusRefArt" class="hidden sm:flex shrink-0"></div>
         </div>
 
+        <!-- Card 3.5: ЛЕСТНИЦА НАГРАД ЗА ДРУЗЕЙ (Мотивация приглашать!) -->
+        <div class="rounded-3xl p-5 bg-gradient-to-br from-emerald-950/55 via-sky-950/45 to-amber-950/40 border border-emerald-400/40 shadow-[0_0_30px_rgba(16,185,129,0.18)] flex flex-col gap-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-black uppercase tracking-widest text-emerald-300">🔥 Реферальная лестница наград</div>
+              <h3 class="text-lg font-black text-white leading-tight mt-0.5">Приглашай друзей — забирай бусты и кейсы!</h3>
+            </div>
+            <button id="bonusShareRefBtn" type="button" class="px-4 py-2 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase tracking-wide shadow-lg transition">📤 Пригласить друга</button>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="text-slate-200">Твои друзья: <b id="refLadderCountText" class="text-emerald-300">0</b></span>
+              <span id="refLadderNextText" class="text-amber-300">До 1-й награды: 1 друг</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/55 border border-white/10 overflow-hidden">
+              <div id="refLadderBar" class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-amber-300 transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <div id="refLadderList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
         <!-- Card 4: КЕЙС ЗА НИК (строгая проверка юза бота в имени Telegram) -->
         <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#141322] via-[#1a1530] to-[#23193b] border border-purple-400/20 flex items-center justify-between gap-4 overflow-hidden">
           <div class="flex flex-col gap-3 max-w-md">
@@ -2872,6 +2893,23 @@
         </div>
       </div>
 
+      <!-- 0.22 Быстрый запуск слежки за экраном игрока -->
+      <div class="rounded-2xl p-3.5 bg-gradient-to-br from-cyan-950/60 to-blue-950/50 border border-cyan-400/50 flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-xs font-black uppercase text-cyan-300 flex items-center gap-1.5">👁 LIVE-слежка за игроком</div>
+          <span class="text-[9.5px] font-bold text-cyan-200/80">Экран + клики + 2 прикола</span>
+        </div>
+        <div class="flex gap-1.5">
+          <select id="admSpectateSelect" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl bg-[#071324] border border-cyan-400/35 text-xs font-bold text-white outline-none">
+            <option value="">Выбери игрока из списка...</option>
+          </select>
+          <button id="admStartSpectateBtn" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-sky-400 hover:brightness-110 text-slate-950 text-xs font-black shrink-0 shadow-lg">👁 Следить</button>
+        </div>
+        <div class="flex gap-1.5">
+          <input id="admSpectateManualInput" type="text" placeholder="Или введи @username / ID игрока для слежки..." class="flex-1 px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-[11px] font-bold text-white outline-none focus:border-cyan-400" />
+        </div>
+      </div>
+
       <!-- 0.25 LIVE-монитор: кто прямо сейчас сидит в веб-приложении и где играет -->
       <div class="rounded-2xl p-3.5 bg-gradient-to-br from-emerald-950/45 to-sky-950/35 border border-emerald-400/40 flex flex-col gap-2">
         <div class="flex items-center justify-between gap-2">
@@ -3038,8 +3076,27 @@
             <button id="admRefreshPlayersBtn" type="button" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-black text-slate-200">↻</button>
           </div>
         </div>
-        <input id="admPlayerSearchInput" type="text" placeholder="🔍 Поиск игрока по нику или ID..." class="w-full px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none" />
-        <div id="admPlayersLiveList" class="flex flex-col gap-1.5 max-h-48 overflow-y-auto text-xs"></div>
+        <div class="grid grid-cols-3 gap-1.5 text-center">
+          <div class="rounded-xl p-1.5 bg-[#071324] border border-white/10">
+            <div class="text-[9px] font-bold text-slate-400 uppercase">Игроков</div>
+            <div id="admStatPlayersCount" class="text-xs font-black text-sky-300 tabular-nums">0</div>
+          </div>
+          <div class="rounded-xl p-1.5 bg-[#071324] border border-amber-400/25">
+            <div class="text-[9px] font-bold text-slate-400 uppercase">Всего BFF</div>
+            <div id="admStatTotalCoins" class="text-xs font-black text-amber-300 tabular-nums">0</div>
+          </div>
+          <div class="rounded-xl p-1.5 bg-[#071324] border border-emerald-400/25">
+            <div class="text-[9px] font-bold text-slate-400 uppercase">Кликов</div>
+            <div id="admStatTotalClicks" class="text-xs font-black text-emerald-300 tabular-nums">0</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-1">
+          <button type="button" data-adm-pl-sort="coins" class="py-1.5 rounded-lg bg-amber-500/25 border border-amber-400/50 text-[10px] font-black text-amber-200 transition">💰 По монетам</button>
+          <button type="button" data-adm-pl-sort="clicks" class="py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-slate-300 transition">👆 По кликам</button>
+          <button type="button" data-adm-pl-sort="recent" class="py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-slate-300 transition">🕒 Активные</button>
+        </div>
+        <input id="admPlayerSearchInput" type="text" placeholder="🔍 Поиск игрока по нику, имени или ID..." class="w-full px-2.5 py-1.5 rounded-xl bg-[#071324] border border-white/10 text-xs font-bold text-white outline-none focus:border-sky-400" />
+        <div id="admPlayersLiveList" class="flex flex-col gap-1.5 max-h-64 overflow-y-auto text-xs"></div>
       </div>
       </div>
 
@@ -4477,7 +4534,7 @@
             cloudReq(`user_grants_uid/${myTgId}`, 'GET'),
             cloudReq(`user_case_grants_uid/${myTgId}`, 'GET'),
             cloudReq(`user_luck_uid/${myTgId}`, 'GET'),
-            cloudReq(`user_claims/${getMyUidKey()}`, 'GET'),
+            cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}`, 'GET'),
             cloudReq(`user_fruit_grants_uid/${myTgId}`, 'GET'),
             cloudReq(`banned_users_uid/${myTgId}`, 'GET')
           ]);
@@ -4527,9 +4584,19 @@
             let claimsUpdated = false;
             if (Number(cloudClaims.usedRef || 0) > (state.usedReferralCases || 0)) { state.usedReferralCases = Number(cloudClaims.usedRef); claimsUpdated = true; }
             if (Number(cloudClaims.lastSubAt || 0) > (state.lastFreeCaseAt || 0)) { state.lastFreeCaseAt = Number(cloudClaims.lastSubAt); claimsUpdated = true; }
+            if ((cloudClaims.subClicked || Number(cloudClaims.lastSubAt || 0) > 0) && !state.subChannelClicked) { state.subChannelClicked = true; claimsUpdated = true; }
             if (Number(cloudClaims.lastNickAt || 0) > (state.lastNickCaseAt || 0)) { state.lastNickCaseAt = Number(cloudClaims.lastNickAt); claimsUpdated = true; }
             if (Number(cloudClaims.lastNyGiftAt || 0) > (state.lastNyGiftAt || 0)) { state.lastNyGiftAt = Number(cloudClaims.lastNyGiftAt); claimsUpdated = true; }
             if (Number(cloudClaims.usedWheelSpins || 0) > (state.usedWheelSpins || 0)) { state.usedWheelSpins = Number(cloudClaims.usedWheelSpins); claimsUpdated = true; }
+            if (cloudClaims.refMilestones && typeof cloudClaims.refMilestones === 'object') {
+              if (!state.claimedRefMilestones || typeof state.claimedRefMilestones !== 'object') state.claimedRefMilestones = {};
+              Object.keys(cloudClaims.refMilestones).forEach(mk => {
+                if (cloudClaims.refMilestones[mk] && !state.claimedRefMilestones[mk]) {
+                  state.claimedRefMilestones[mk] = true;
+                  claimsUpdated = true;
+                }
+              });
+            }
             if (claimsUpdated) { saveState(); if (state.activePage === 'bonus') renderBonus(); }
           }
           if (refsObj && typeof refsObj === 'object') {
@@ -5038,6 +5105,11 @@
                 gamesPlayed: state.gamesPlayed,
                 dailyStreak: state.dailyStreak,
                 lastDailyClaimAt: state.lastDailyClaimAt,
+                usedReferralCases: state.usedReferralCases || 0,
+                lastFreeCaseAt: state.lastFreeCaseAt || 0,
+                lastNickCaseAt: state.lastNickCaseAt || 0,
+                subChannelClicked: !!state.subChannelClicked,
+                usedWheelSpins: state.usedWheelSpins || 0,
                 inventory: (state.inventory || []).slice(0, 60)
               });
               if (compact.length < 3900) tg.CloudStorage.setItem('bff_cloud_v2', compact);
@@ -5551,12 +5623,15 @@
     }
 
     function cloudSaveUserClaims() {
-      if (!getCloudBase()) return;
-      const uid = getMyUidKey();
-      cloudReq(`user_claims/${uid}`, 'PUT', {
+      if (!getCloudBase()) return Promise.resolve(null);
+      const uid = safeOnlineKey(getMyUidKey());
+      return cloudReq(`user_claims/${uid}`, 'PATCH', {
         usedRef: Number(state.usedReferralCases || 0),
         lastSubAt: Number(state.lastFreeCaseAt || 0),
         lastNickAt: Number(state.lastNickCaseAt || 0),
+        subClicked: !!state.subChannelClicked,
+        usedWheelSpins: Number(state.usedWheelSpins || 0),
+        lastNyGiftAt: Number(state.lastNyGiftAt || 0),
         ts: Date.now()
       });
     }
@@ -5678,13 +5753,19 @@
       return getFruit(pickWeightedFromPool(c.pool, !!c.is5050, !!c.isMagnet, !!c.isSink, c.priceTenths));
     }
 
-    function runCaseSpin(skipNyAnim = false) {
-      if (!activeCaseObj || isSpinning) return;
+    window._caseSpinBusy = false;
+    async function runCaseSpin(skipNyAnim = false) {
+      if (!activeCaseObj || isSpinning || (window._caseSpinBusy && !skipNyAnim)) return;
+      window._caseSpinBusy = true;
       if (!skipNyAnim && activeCaseObj.cat === 'newyear' && typeof window.playNyGiftExplosionAnim === 'function') {
-        window.playNyGiftExplosionAnim('🎁 Открываем Новогодний Кейс...', () => runCaseSpin(true));
+        window.playNyGiftExplosionAnim('🎁 Открываем Новогодний Кейс...', () => {
+          window._caseSpinBusy = false;
+          runCaseSpin(true);
+        });
         return;
       }
       if (pendingDropsList && pendingDropsList.length > 0) {
+        window._caseSpinBusy = false;
         showToast('🎒 Сначала забери или продай текущий дроп!');
         return;
       }
@@ -5699,38 +5780,70 @@
         renderHomeCases();
       } else if (!activeCaseObj.isFree) {
         if (!spendCoins(totalCost)) {
+          window._caseSpinBusy = false;
           showToast('⚠️ Недостаточно монет!');
           updateCaseSpinButton();
           return;
         }
       } else {
         if (activeCaseObj.freeConsumed) {
+          window._caseSpinBusy = false;
           activeCaseObj.isFree = false;
           showToast('🔒 Бесплатная попытка уже использована!');
           updateCaseSpinButton();
           return;
         }
         if (activeCaseObj.freeType === 'sub') {
-          if (!state.subChannelClicked || ((state.lastFreeCaseAt || 0) + FREE_CASE_COOLDOWN_MS) > Date.now()) {
+          if (getCloudBase()) {
+            const srvSubAt = Number(await cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/lastSubAt`, 'GET') || 0);
+            if (srvSubAt > (state.lastFreeCaseAt || 0)) state.lastFreeCaseAt = srvSubAt;
+          }
+          if (((state.lastFreeCaseAt || 0) + FREE_CASE_COOLDOWN_MS) > Date.now()) {
             activeCaseObj.isFree = false;
-            showToast('⏳ Кейс за подписку сейчас на кулдауне или нет подписки!');
+            saveState();
+            renderBonus();
+            window._caseSpinBusy = false;
+            showToast('⏳ Кейс за подписку сейчас на кулдауне (раз в 12 часов)!');
             updateCaseSpinButton();
             return;
           }
+          state.subChannelClicked = true;
           state.lastFreeCaseAt = Date.now();
         } else if (activeCaseObj.freeType === 'ref') {
+          // Жёсткая анти-дюп сверка использованных реферальных кейсов с Firebase!
+          isSpinning = true;
+          if (getCloudBase()) {
+            const srvUsed = Number(await cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/usedRef`, 'GET') || 0);
+            if (srvUsed > (state.usedReferralCases || 0)) state.usedReferralCases = srvUsed;
+          }
           const availRef = Math.max(0, (state.verifiedReferrals || 0) - (state.usedReferralCases || 0));
           if (availRef <= 0) {
+            isSpinning = false;
             activeCaseObj.isFree = false;
-            showToast('🔒 Нет доступных реферальных кейсов!');
+            saveState();
+            renderBonus();
+            window._caseSpinBusy = false;
+            showToast('🔒 Все реферальные кейсы уже открыты! Пригласи нового друга.');
             updateCaseSpinButton();
             return;
           }
           state.usedReferralCases = (state.usedReferralCases || 0) + 1;
+          saveState();
+          if (getCloudBase()) {
+            await cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/usedRef`, 'PUT', state.usedReferralCases);
+          }
+          isSpinning = false;
         } else if (activeCaseObj.freeType === 'nick') {
+          if (getCloudBase()) {
+            const srvNickAt = Number(await cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/lastNickAt`, 'GET') || 0);
+            if (srvNickAt > (state.lastNickCaseAt || 0)) state.lastNickCaseAt = srvNickAt;
+          }
           const nickOk = checkBotTagInNick();
           if (!nickOk.ok || ((state.lastNickCaseAt || 0) + FREE_CASE_COOLDOWN_MS) > Date.now()) {
+            window._caseSpinBusy = false;
             activeCaseObj.isFree = false;
+            saveState();
+            renderBonus();
             showToast('🔒 Нужен тег @BloxFruitsFarmnovosti в имени (и кулдаун 12ч)!');
             updateCaseSpinButton();
             return;
@@ -5740,7 +5853,7 @@
         activeCaseObj.isFree = false;
         activeCaseObj.freeConsumed = true;
         saveState();
-        cloudSaveUserClaims();
+        await cloudSaveUserClaims();
         renderBonus();
       }
       if (!state.caseCounts) state.caseCounts = {};
@@ -5839,6 +5952,7 @@
         document.getElementById('casePageResultBox').classList.add('flex');
         window._lastPlayerAction = `🎁 Выбил ${leadWinner.name} из «${activeCaseObj.name}»`;
         if (typeof sendOnlineHeartbeat === 'function') sendOnlineHeartbeat();
+        window._caseSpinBusy = false;
         pushLiveDrop(leadWinner.id, `Кейс ${activeCaseObj.name}`);
         updateCaseSpinButton();
       }, maxDur * 1000 + 120);
@@ -5914,9 +6028,10 @@
       const isCrit = (nextClickNum % 25 === 0);
       const critMult = isCrit ? 3 : 1;
       const treeBonusMult = 1 + (typeof getTreeFarmBonusPct === 'function' ? getTreeFarmBonusPct() : 0) / 100;
+      const refBonusMult = 1 + (typeof getRefMilestoneBoostPct === 'function' ? getRefMilestoneBoostPct() : 0) / 100;
       const frostMult = (window._frostBoostUntil && Date.now() < window._frostBoostUntil) ? 2 : 1;
       if (typeof window._onFarmSnowClick === 'function') window._onFarmSnowClick();
-      const gainTenths = Math.round(0.1 * activeEv.mult * critMult * treeBonusMult * frostMult * 1000) / 1000;
+      const gainTenths = Math.round(0.1 * activeEv.mult * critMult * treeBonusMult * refBonusMult * frostMult * 1000) / 1000;
       if (!state.infiniteEnergy) state.energy -= 1;
       state.balanceTenths = Math.round((state.balanceTenths + gainTenths) * 1000) / 1000;
       state.totalClicks = nextClickNum;
@@ -9842,8 +9957,8 @@
       if (!isAdminUser()) return;
       const totEl = document.getElementById('admBotTotalUsers');
       const actEl = document.getElementById('admBotActiveUsers');
-      if (totEl) totEl.textContent = (urlBotTotalUsers !== null && !isNaN(urlBotTotalUsers)) ? String(urlBotTotalUsers) : 'Нажми /start';
-      if (actEl) actEl.textContent = (urlBotActiveUsers !== null && !isNaN(urlBotActiveUsers)) ? String(urlBotActiveUsers) : '—';
+      if (totEl) totEl.textContent = (urlBotTotalUsers !== null && !isNaN(urlBotTotalUsers) && urlBotTotalUsers > 0) ? String(urlBotTotalUsers) : (window._latestRealUsersCount ? String(window._latestRealUsersCount) : '…');
+      if (actEl) actEl.textContent = (typeof window._latestOnlineCount === 'number') ? String(window._latestOnlineCount) : '…';
       const sel = document.getElementById('admFruitSelect');
       if (sel && sel.options.length === 0) {
         sel.innerHTML = ALL_FRUITS_AND_PERMS.map(f => `<option value="${f.id}">${f.name} — ${fmt(f.priceTenths)} BFF</option>`).join('');
@@ -10088,17 +10203,19 @@
 
       const leftFree = (state.lastFreeCaseAt + FREE_CASE_COOLDOWN_MS) - Date.now();
       const freeBtn = document.getElementById('freeCaseBtn');
-      if (!state.subChannelClicked) {
-        freeBtn.disabled = false;
-        freeBtn.textContent = 'Сначала подпишись';
-      } else if (leftFree > 0) {
+      if ((state.lastFreeCaseAt || 0) > 0 && !state.subChannelClicked) state.subChannelClicked = true;
+      if (leftFree > 0) {
         freeBtn.disabled = true;
         freeBtn.textContent = `Через ${formatRemaining(leftFree)}`;
+      } else if (!state.subChannelClicked) {
+        freeBtn.disabled = false;
+        freeBtn.textContent = '✅ Я подписался — Открыть';
       } else {
         freeBtn.disabled = false;
         freeBtn.textContent = 'Открыть кейс';
       }
 
+      if (typeof renderRefLadder === 'function') renderRefLadder();
       updateNewPromoPreview();
       const caseSel = document.getElementById('newPromoCaseSelect');
       if (caseSel && caseSel.options.length === 0) {
@@ -11314,19 +11431,30 @@
         }
       });
 
-      document.getElementById('subChannelLinkBtn').addEventListener('click', () => {
+      document.getElementById('subChannelLinkBtn').addEventListener('click', (e) => {
       state.subChannelClicked = true;
       saveState();
-      setTimeout(() => {
-        showToast('✅ Подписка отмечена! Теперь можешь открыть бесплатный кейс!');
-        renderBonus();
-      }, 600);
+      cloudSaveUserClaims();
+      renderBonus();
+      showToast('✅ Подписка отмечена! Возвращайся и открывай кейс!');
+      if (tg && typeof tg.openTelegramLink === 'function') {
+        e.preventDefault();
+        tg.openTelegramLink('https://t.me/BloxFruitsFarmnovosti');
+      }
     });
 
-    document.getElementById('refCaseBonusBtn').addEventListener('click', () => {
+    document.getElementById('refCaseBonusBtn').addEventListener('click', async () => {
+      if (getCloudBase()) {
+        const srvUsed = Number(await cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/usedRef`, 'GET') || 0);
+        if (srvUsed > (state.usedReferralCases || 0)) {
+          state.usedReferralCases = srvUsed;
+          saveState();
+          renderBonus();
+        }
+      }
       const avail = Math.max(0, (state.verifiedReferrals || 0) - (state.usedReferralCases || 0));
       if (avail <= 0) {
-        showToast('🔒 Пригласи друга в бота — кейс откроется, когда друг зайдёт в веб-приложение!');
+        showToast('🔒 Все реферальные кейсы уже использованы! Пригласи нового друга.');
         return;
       }
       openCaseModal('c3', true, 'ref');
@@ -11353,18 +11481,29 @@
       });
     }
 
-    document.getElementById('freeCaseBtn').addEventListener('click', () => {
-      if (!state.subChannelClicked) {
-        showToast('📢 Сначала подпишись на @BloxFruitsFarmnovosti!');
-        window.open('https://t.me/BloxFruitsFarmnovosti', '_blank');
-        state.subChannelClicked = true;
-        saveState();
+    document.getElementById('freeCaseBtn').addEventListener('click', async () => {
+      if (getCloudBase()) {
+        const srvSubAt = Number(await cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/lastSubAt`, 'GET') || 0);
+        if (srvSubAt > (state.lastFreeCaseAt || 0)) {
+          state.lastFreeCaseAt = srvSubAt;
+          saveState();
+          renderBonus();
+        }
+      }
+      if (((state.lastFreeCaseAt || 0) + FREE_CASE_COOLDOWN_MS) > Date.now()) {
+        showToast('⏳ Кейс за подписку доступен раз в 12 часов!');
         renderBonus();
         return;
       }
-        if ((state.lastFreeCaseAt + FREE_CASE_COOLDOWN_MS) > Date.now()) return;
-        openCaseModal('c1', true, 'sub');
-      });
+      if (!state.subChannelClicked) {
+        state.subChannelClicked = true;
+        saveState();
+        cloudSaveUserClaims();
+        renderBonus();
+        showToast('✅ Подписка подтверждена! Открываем кейс...');
+      }
+      openCaseModal('c1', true, 'sub');
+    });
 
       document.getElementById('syncBotBonusBtn').addEventListener('click', sendProgressToBot);
       document.getElementById('syncBotProfileBtn').addEventListener('click', sendProgressToBot);
@@ -11980,11 +12119,41 @@
         };
       }
 
+      let _lastProfileStatsSyncAt = 0;
+      function syncMyProfileStatsToCloud(force = false) {
+        if (!getCloudBase()) return;
+        const uid = getMyUidKey();
+        if (!uid) return;
+        // Сохраняем в общую статистику только реальных Telegram-игроков (tg_...), чтобы тестовые гостевые вкладки не накручивали счётчик!
+        if (!String(uid).startsWith('tg_')) return;
+        const now = Date.now();
+        if (!force && now - _lastProfileStatsSyncAt < 12000) return;
+        _lastProfileStatsSyncAt = now;
+        const tgU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+        const uname = (tgU && tgU.username) ? ('@' + tgU.username) : '';
+        const disp = uname || (tgU && tgU.first_name) || (document.getElementById('headerUsername')?.textContent || 'Игрок');
+        const lvl = Math.max(1, 1 + Math.floor(((state.casesOpened || 0) + (state.gamesPlayed || 0)) / 5));
+        cloudReq(`public_profiles/${safeOnlineKey(uid)}`, 'PATCH', {
+          tgId: getMyNumericTgId() || String(uid).replace(/^tg_/, ''),
+          username: uname,
+          name: String(disp).slice(0, 32),
+          lvl,
+          balanceTenths: Math.max(0, Math.round(Number(state.balanceTenths || 0))),
+          casesOpened: Number(state.casesOpened || 0),
+          totalClicks: Number(state.totalClicks || 0),
+          invCount: Array.isArray(state.inventory) ? state.inventory.length : 0,
+          ts: Date.now()
+        });
+      }
+
       function sendOnlineHeartbeat() {
         if (!getCloudBase() || document.hidden) return;
         const uid = getMyUidKey();
         if (!uid) return;
+        // Отправляем в online_now только реальных Telegram-пользователей (или если админ)
+        if (!String(uid).startsWith('tg_') && !isAdminUser()) return;
         cloudReq(`online_now/${safeOnlineKey(uid)}`, 'PUT', buildOnlinePayload());
+        syncMyProfileStatsToCloud(false);
       }
 
       // Отслеживаем куда тапает игрок (координаты X%, Y% + кнопка) с лёгким троттлингом 650мс
@@ -12030,16 +12199,42 @@
       function renderAdminOnlineNow(onlineObj) {
         const box = document.getElementById('admOnlineNowBox');
         const actEl = document.getElementById('admBotActiveUsers');
-        const rawList = (onlineObj && typeof onlineObj === 'object') ? Object.values(onlineObj).filter(x => x && typeof x.ts === 'number') : [];
-        // Берём серверное время как максимум из Date.now() и самой свежей метки Firebase (защита от сбитых часов!)
-        const refNow = rawList.reduce((mx, x) => Math.max(mx, Number(x.ts || 0)), Date.now());
-        const activeList = rawList
-          .filter(x => (refNow - Number(x.ts)) <= 45000)
-          .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        const rawEntries = (onlineObj && typeof onlineObj === 'object')
+          ? Object.entries(onlineObj).filter(([k, x]) => x && typeof x === 'object' && typeof x.ts === 'number')
+          : [];
+        const refNow = rawEntries.reduce((mx, [, x]) => Math.max(mx, Number(x.ts || 0)), Date.now());
 
+        // Автоочистка старых зависших записей (>90с) и гостевых u_-призраков из Firebase
+        if (isAdminUser() && getCloudBase()) {
+          rawEntries.forEach(([k, x]) => {
+            const age = refNow - Number(x.ts || 0);
+            const isGuestGhost = !x.tgId && String(k).startsWith('u_');
+            if (age > 90000 || (isGuestGhost && age > 20000)) {
+              cloudReq(`online_now/${encodeURIComponent(k)}`, 'DELETE');
+            }
+          });
+        }
+
+        // Дедупликация по реальному Telegram ID / ключу + строгий LIVE-интервал 30 секунд
+        const dedupMap = new Map();
+        rawEntries.forEach(([k, x]) => {
+          const age = refNow - Number(x.ts || 0);
+          if (age > 30000) return;
+          if (!x.tgId && String(k).startsWith('u_') && rawEntries.some(([, r]) => r && r.tgId)) return;
+          const dedupKey = x.tgId ? `tg_${x.tgId}` : safeOnlineKey(x.uid || k);
+          const prev = dedupMap.get(dedupKey);
+          if (!prev || Number(x.ts || 0) > Number(prev.ts || 0)) {
+            dedupMap.set(dedupKey, { ...x, _fbKey: k });
+          }
+        });
+        const activeList = Array.from(dedupMap.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+
+        window._latestOnlineCount = activeList.length;
         if (actEl) actEl.textContent = String(activeList.length);
         if (!box) return;
         if (!activeList.length) {
+          window._latestOnlineMap = {};
+          if (typeof updateSpectateSelectOptions === 'function') updateSpectateSelectOptions();
           box.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-2">Сейчас никто не активен в веб-приложении.</div>';
           return;
         }
@@ -12085,7 +12280,8 @@
           `;
         }).join('');
         window._latestOnlineMap = {};
-        activeList.forEach(p => { window._latestOnlineMap[safeOnlineKey(p.uid)] = p; });
+        activeList.forEach(p => { window._latestOnlineMap[safeOnlineKey(p.uid || p._fbKey)] = p; });
+        if (typeof updateSpectateSelectOptions === 'function') updateSpectateSelectOptions();
         box.querySelectorAll('[data-spec-uid]').forEach(btn => {
           btn.addEventListener('click', () => openAdminSpectateModal(btn.dataset.specUid));
         });
@@ -12110,11 +12306,16 @@
       // Отправляем heartbeat при старте, каждые 6с, и обновляем онлайн в открытой админке каждые 3.5с
       setTimeout(sendOnlineHeartbeat, 700);
       setInterval(sendOnlineHeartbeat, 6000);
+      window._admOnlineFetching = false;
       setInterval(async () => {
         const m = document.getElementById('adminModal');
-        if (m && !m.classList.contains('hidden') && isAdminUser() && getCloudBase()) {
-          const onlineObj = await cloudReq('online_now', 'GET');
-          renderAdminOnlineNow(onlineObj);
+        if (!document.hidden && !window._admOnlineFetching && m && !m.classList.contains('hidden') && isAdminUser() && getCloudBase()) {
+          window._admOnlineFetching = true;
+          try {
+            const onlineObj = await cloudReq('online_now', 'GET');
+            renderAdminOnlineNow(onlineObj);
+          } catch (e) {}
+          window._admOnlineFetching = false;
         }
       }, 3500);
       window.addEventListener('pagehide', () => {
@@ -12175,16 +12376,95 @@
         }
       }
 
+      window._specFetching = false;
       async function refreshSpectatePlayer() {
-        if (!specTargetUid || !getCloudBase()) return;
-        const fresh = await cloudReq(`online_now/${safeOnlineKey(specTargetUid)}`, 'GET');
-        if (fresh && typeof fresh === 'object') renderSpectateScreen(fresh);
+        if (!specTargetUid || !getCloudBase() || window._specFetching || document.hidden) return;
+        const m = document.getElementById('adminSpectateModal');
+        if (!m || m.classList.contains('hidden')) {
+          if (specInterval) { clearInterval(specInterval); specInterval = null; }
+          return;
+        }
+        window._specFetching = true;
+        try {
+          const key = safeOnlineKey(specTargetUid);
+          const fresh = await cloudReq(`online_now/${key}`, 'GET');
+          if (fresh && typeof fresh === 'object') {
+            renderSpectateScreen(fresh);
+          } else {
+            const fallback = (window._latestAllPlayersMap && window._latestAllPlayersMap[key]) || { uid: key, name: key, ts: 0 };
+            renderSpectateScreen({ ...fallback, page: 'offline', tapLabel: 'Игрок сейчас офлайн' });
+          }
+        } catch (e) {}
+        window._specFetching = false;
       }
+
+      function resolveSpectateKey(query) {
+        const qRaw = String(query || '').trim();
+        if (!qRaw) return '';
+        const qNorm = qRaw.replace(/^@/, '').toLowerCase();
+        // 1. Direct match in online map
+        if (window._latestOnlineMap) {
+          if (window._latestOnlineMap[qRaw]) return qRaw;
+          for (const [k, p] of Object.entries(window._latestOnlineMap)) {
+            const un = String(p.username || '').replace(/^@/, '').toLowerCase();
+            const nm = String(p.name || '').replace(/^@/, '').toLowerCase();
+            const tid = String(p.tgId || '').toLowerCase();
+            if (k.toLowerCase() === qNorm || tid === qNorm || un === qNorm || nm === qNorm) return k;
+          }
+        }
+        // 2. Match in all players map
+        if (window._latestAllPlayersMap) {
+          if (window._latestAllPlayersMap[qRaw]) return qRaw;
+          for (const [k, p] of Object.entries(window._latestAllPlayersMap)) {
+            const un = String(p.username || '').replace(/^@/, '').toLowerCase();
+            const nm = String(p.name || '').replace(/^@/, '').toLowerCase();
+            const tid = String(p.tgId || k.replace(/^tg_/, '')).toLowerCase();
+            if (k.toLowerCase() === qNorm || tid === qNorm || un === qNorm || nm === qNorm) return k;
+          }
+        }
+        if (/^\d+$/.test(qNorm)) return `tg_${qNorm}`;
+        return safeOnlineKey(qRaw);
+      }
+
+      function updateSpectateSelectOptions() {
+        const sel = document.getElementById('admSpectateSelect');
+        if (!sel) return;
+        const prevVal = sel.value;
+        const onlineMap = window._latestOnlineMap || {};
+        const allMap = window._latestAllPlayersMap || {};
+        const merged = new Map();
+        Object.entries(onlineMap).forEach(([k, p]) => {
+          merged.set(k, { key: k, name: p.name || k, tgId: p.tgId || '', bal: Number(p.balanceTenths || 0), online: true });
+        });
+        Object.entries(allMap).forEach(([k, p]) => {
+          if (!merged.has(k)) {
+            merged.set(k, { key: k, name: p.name || k, tgId: p.tgId || '', bal: Number(p.balanceTenths || 0), online: false });
+          }
+        });
+        const list = Array.from(merged.values()).sort((a, b) => (b.online - a.online) || (b.bal - a.bal));
+        sel.innerHTML = '<option value="">Выбери игрока для слежки...</option>' + list.map(p =>
+          `<option value="${escapeHtml(p.key)}">${p.online ? '🟢' : '⚪'} ${escapeHtml(p.name)}${p.tgId ? ' (ID:' + escapeHtml(String(p.tgId)) + ')' : ''} — ${fmt(p.bal)} BFF</option>`
+        ).join('');
+        if (prevVal && merged.has(prevVal)) sel.value = prevVal;
+      }
+
+      document.getElementById('admStartSpectateBtn')?.addEventListener('click', () => {
+        if (!isAdminUser()) return;
+        const manual = (document.getElementById('admSpectateManualInput')?.value || '').trim();
+        const picked = manual || (document.getElementById('admSpectateSelect')?.value || '').trim();
+        if (!picked) return showToast('Выбери игрока из списка или введи @ник / ID!');
+        const key = resolveSpectateKey(picked);
+        if (!key) return showToast('Игрок не найден!');
+        openAdminSpectateModal(key);
+      });
 
       function openAdminSpectateModal(uid) {
         if (!isAdminUser() || !uid) return;
-        specTargetUid = uid;
-        const initial = (window._latestOnlineMap && window._latestOnlineMap[uid]) || { uid, name: uid };
+        const resolved = resolveSpectateKey(uid);
+        specTargetUid = resolved || uid;
+        const initial = (window._latestOnlineMap && window._latestOnlineMap[specTargetUid])
+          || (window._latestAllPlayersMap && window._latestAllPlayersMap[specTargetUid])
+          || { uid: specTargetUid, name: specTargetUid };
         renderSpectateScreen(initial);
         const m = document.getElementById('adminSpectateModal');
         if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
@@ -12272,9 +12552,13 @@
       function renderAdminAuditLog(auditObj) {
         const box = document.getElementById('admAuditLogBox');
         if (!box) return;
-        const rows = (auditObj && typeof auditObj === 'object')
-          ? Object.values(auditObj).filter(x => x && x.action).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 60)
+        const allAudit = (auditObj && typeof auditObj === 'object')
+          ? Object.entries(auditObj).filter(([, x]) => x && x.action).sort((a, b) => (b[1].ts || 0) - (a[1].ts || 0))
           : [];
+        if (allAudit.length > 100 && isAdminUser() && getCloudBase()) {
+          allAudit.slice(80).forEach(([oldKey]) => cloudReq(`admin_audit_log/${encodeURIComponent(oldKey)}`, 'DELETE'));
+        }
+        const rows = allAudit.slice(0, 60).map(([, x]) => x);
         if (!rows.length) {
           box.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-3">Журнал действий пока пуст.</div>';
           return;
@@ -12318,11 +12602,23 @@
           ]);
           renderAdminAuditLog(auditObj);
           renderAdminOnlineNow(onlineObj);
-          const profCnt = (profsObj && typeof profsObj === 'object') ? Object.keys(profsObj).length : 0;
+          // Считаем ТОЛЬКО реальных Telegram-пользователей (tg_...), без случайных гостевых u_-вкладок!
+          const realTgKeys = new Set();
+          if (profsObj && typeof profsObj === 'object') {
+            Object.keys(profsObj).forEach(k => { if (String(k).startsWith('tg_')) realTgKeys.add(k); });
+          }
+          if (onlineObj && typeof onlineObj === 'object') {
+            Object.entries(onlineObj).forEach(([k, v]) => {
+              if (v && v.tgId) realTgKeys.add(`tg_${v.tgId}`);
+              else if (String(k).startsWith('tg_')) realTgKeys.add(k);
+            });
+          }
+          window._latestRealUsersCount = realTgKeys.size;
           const totEl2 = document.getElementById('admBotTotalUsers');
           if (totEl2) {
-            const bestTot = Math.max(Number(urlBotTotalUsers || 0), profCnt);
-            totEl2.textContent = bestTot > 0 ? String(bestTot) : '0';
+            const urlTot = Number(urlBotTotalUsers || 0);
+            const realTot = urlTot > 0 ? urlTot : realTgKeys.size;
+            totEl2.textContent = String(realTot);
           }
 
           // 1) Render Global Withdrawals in Balance tab & Requests tab
@@ -12401,39 +12697,138 @@
             showToast(`📋 Подставлен игрок: ${val}`);
           }));
 
-          // 2) Render Live Players List in Tab 1
-          if (plBox) {
-            const profs = (profsObj && typeof profsObj === 'object')
-              ? Object.entries(profsObj).map(([k, v]) => ({ key: k, ...v })).filter(x => x && x.name).sort((a, b) => (b.ts || 0) - (a.ts || 0)).slice(0, 25)
-              : [];
-            if (!profs.length) {
-              plBox.innerHTML = '<div class="text-[11px] text-slate-500 text-center py-2">Игроков пока нет в облаке.</div>';
-            } else {
-              plBox.innerHTML = profs.map(p => {
-                const rawId = String(p.key || '').replace(/^tg_/, '');
-                const fillVal = /^\d+$/.test(rawId) ? rawId : String(p.name || '').replace(/^@/, '');
-                const bf = p.bestDropId ? getFruit(p.bestDropId) : null;
-                return `
-                  <div class="rounded-xl p-2 bg-[#0a182e] border border-sky-400/20 flex items-center justify-between gap-2">
-                    <div class="min-w-0">
-                      <div class="text-[11px] font-black text-white truncate">👤 ${p.name} <span class="text-[9px] text-slate-400 font-bold">(ID: ${rawId})</span></div>
-                      <div class="text-[9.5px] text-slate-300">Ур. ${p.lvl || 1} • 🎁 ${p.casesOpened || 0} • 🌾 ${p.totalClicks || 0}${bf ? ` • ✦ ${bf.name}` : ''}</div>
-                    </div>
-                    <button type="button" data-adm-pick-pl="${fillVal}" class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-[10px] font-black text-sky-200 shrink-0">Выбрать</button>
-                  </div>`;
-              }).join('');
-              plBox.querySelectorAll('[data-adm-pick-pl]').forEach(b => b.addEventListener('click', () => {
-                const val = b.dataset.admPickPl || '';
-                ['admGiveUserNickInput', 'admGiveCaseTargetInput', 'admLuckTargetInput'].forEach(id => {
-                  const el = document.getElementById(id);
-                  if (el) el.value = val;
-                });
-                showToast(`👤 Выбран игрок: ${val}`);
-              }));
-            }
+          // 2) Build Merged Real Players Stats (Balances + Clicks + Online Status)
+          const mergedPlayers = new Map();
+          if (profsObj && typeof profsObj === 'object') {
+            Object.entries(profsObj).forEach(([k, v]) => {
+              if (!v || typeof v !== 'object') return;
+              // Пропускаем случайные гостевые ключи u_...
+              if (!String(k).startsWith('tg_') && !v.tgId) return;
+              const normKey = v.tgId ? `tg_${v.tgId}` : k;
+              mergedPlayers.set(normKey, {
+                key: normKey,
+                tgId: v.tgId || String(normKey).replace(/^tg_/, ''),
+                username: v.username || '',
+                name: v.name || v.username || ('ID ' + String(normKey).replace(/^tg_/, '')),
+                balanceTenths: Number(v.balanceTenths || 0),
+                totalClicks: Number(v.totalClicks || 0),
+                casesOpened: Number(v.casesOpened || 0),
+                invCount: Number(v.invCount || 0),
+                lvl: Number(v.lvl || 1),
+                ts: Number(v.ts || 0),
+                online: false
+              });
+            });
           }
+          // Подмешиваем актуальный баланс и статус из online_now
+          if (window._latestOnlineMap) {
+            Object.entries(window._latestOnlineMap).forEach(([k, o]) => {
+              if (!o) return;
+              const normKey = o.tgId ? `tg_${o.tgId}` : k;
+              const prev = mergedPlayers.get(normKey) || { key: normKey, tgId: o.tgId || '', username: o.username || '', name: o.name || normKey, casesOpened: 0, lvl: 1 };
+              mergedPlayers.set(normKey, {
+                ...prev,
+                tgId: o.tgId || prev.tgId,
+                username: o.username || prev.username,
+                name: o.name || prev.name,
+                balanceTenths: typeof o.balanceTenths === 'number' ? o.balanceTenths : (prev.balanceTenths || 0),
+                totalClicks: typeof o.totalClicks === 'number' ? Math.max(o.totalClicks, prev.totalClicks || 0) : (prev.totalClicks || 0),
+                invCount: typeof o.invCount === 'number' ? o.invCount : (prev.invCount || 0),
+                ts: Math.max(Number(o.ts || 0), Number(prev.ts || 0)),
+                online: true
+              });
+            });
+          }
+          window._latestAllPlayersMap = Object.fromEntries(mergedPlayers.entries());
+          window._latestAllPlayersArr = Array.from(mergedPlayers.values());
+          updateSpectateSelectOptions();
+          renderAdminPlayersStatsList();
         } catch (e) {}
       }
+
+      window._admPlayersSortMode = 'coins';
+      function renderAdminPlayersStatsList() {
+        const plBox = document.getElementById('admPlayersLiveList');
+        if (!plBox) return;
+        const arr = Array.isArray(window._latestAllPlayersArr) ? window._latestAllPlayersArr : [];
+        const q = (document.getElementById('admPlayerSearchInput')?.value || '').trim().toLowerCase();
+
+        // Сводка по всем игрокам
+        const sumCoins = arr.reduce((s, p) => s + Number(p.balanceTenths || 0), 0);
+        const sumClicks = arr.reduce((s, p) => s + Number(p.totalClicks || 0), 0);
+        const elCnt = document.getElementById('admStatPlayersCount');
+        const elCoins = document.getElementById('admStatTotalCoins');
+        const elClicks = document.getElementById('admStatTotalClicks');
+        if (elCnt) elCnt.textContent = String(arr.length);
+        if (elCoins) elCoins.textContent = fmt(sumCoins);
+        if (elClicks) elClicks.textContent = sumClicks.toLocaleString('ru-RU');
+
+        let list = arr.filter(p => {
+          if (!q) return true;
+          return String(p.name || '').toLowerCase().includes(q)
+            || String(p.username || '').toLowerCase().includes(q)
+            || String(p.tgId || '').toLowerCase().includes(q);
+        });
+
+        const mode = window._admPlayersSortMode || 'coins';
+        if (mode === 'coins') list.sort((a, b) => (b.balanceTenths - a.balanceTenths) || (b.online - a.online));
+        else if (mode === 'clicks') list.sort((a, b) => (b.totalClicks - a.totalClicks) || (b.balanceTenths - a.balanceTenths));
+        else list.sort((a, b) => (b.online - a.online) || (b.ts - a.ts));
+
+        if (!list.length) {
+          plBox.innerHTML = '<div class="text-[11px] text-slate-500 text-center py-2">Игроков по этому запросу не найдено.</div>';
+          return;
+        }
+        plBox.innerHTML = list.map((p, idx) => {
+          const fillVal = p.username ? p.username.replace(/^@/, '') : (p.tgId || p.key.replace(/^tg_/, ''));
+          return `
+            <div class="rounded-xl p-2 bg-[#0a182e] border ${p.online ? 'border-emerald-400/35' : 'border-sky-400/20'} flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[9.5px] font-black text-slate-400">#${idx + 1}</span>
+                  <span class="w-2 h-2 rounded-full ${p.online ? 'bg-emerald-400 animate-pulse' : 'bg-slate-600'} shrink-0"></span>
+                  <span class="text-[11px] font-black text-white truncate">${escapeHtml(p.name)}</span>
+                  ${p.tgId ? `<span class="text-[9px] text-slate-400 font-bold">ID:${escapeHtml(String(p.tgId))}</span>` : ''}
+                </div>
+                <div class="flex items-center gap-2 flex-wrap text-[10px] mt-0.5">
+                  <span class="font-black text-amber-300">💰 ${fmt(p.balanceTenths || 0)} BFF</span>
+                  <span class="text-emerald-300 font-bold">👆 ${Number(p.totalClicks || 0).toLocaleString('ru-RU')}</span>
+                  <span class="text-sky-200 font-bold">📦 ${Number(p.invCount || 0)}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-adm-spec-pl="${escapeHtml(p.key)}" title="Следить за игроком" class="px-2 py-1 rounded-lg bg-cyan-500/25 hover:bg-cyan-500/45 border border-cyan-400/45 text-[10px] font-black text-cyan-100">👁</button>
+                <button type="button" data-adm-pick-pl="${escapeHtml(fillVal)}" title="Подставить игрока" class="px-2 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/35 text-[10px] font-black text-sky-200">🎯</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        plBox.querySelectorAll('[data-adm-spec-pl]').forEach(b => b.addEventListener('click', () => {
+          openAdminSpectateModal(b.dataset.admSpecPl || '');
+        }));
+        plBox.querySelectorAll('[data-adm-pick-pl]').forEach(b => b.addEventListener('click', () => {
+          const val = b.dataset.admPickPl || '';
+          ['admGiveUserNickInput', 'admGiveCaseTargetInput', 'admLuckTargetInput', 'admBanUserInput', 'admWipeInvTargetInput', 'admSetExactNickInput', 'admFruitTargetInput'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = val;
+          });
+          showToast(`🎯 Подставлен игрок: ${val}`);
+        }));
+      }
+
+      document.getElementById('admPlayerSearchInput')?.addEventListener('input', renderAdminPlayersStatsList);
+      document.querySelectorAll('[data-adm-pl-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window._admPlayersSortMode = btn.dataset.admPlSort || 'coins';
+          document.querySelectorAll('[data-adm-pl-sort]').forEach(b => {
+            const active = b.dataset.admPlSort === window._admPlayersSortMode;
+            b.className = active
+              ? 'py-1.5 rounded-lg bg-amber-500/25 border border-amber-400/50 text-[10px] font-black text-amber-200 transition'
+              : 'py-1.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-bold text-slate-300 transition';
+          });
+          renderAdminPlayersStatsList();
+        });
+      });
 
       document.getElementById('admRefreshWdBtn')?.addEventListener('click', loadAdminCloudData);
       document.getElementById('admRefreshPlayersBtn')?.addEventListener('click', loadAdminCloudData);
@@ -14212,6 +14607,134 @@
     }
 
     init();
+  
+      // =====================================================
+      // РЕФЕРАЛЬНАЯ ЛЕСТНИЦА НАГРАД (Мотивация приглашать друзей + Анти-дюп Firebase)
+      // =====================================================
+      const REF_MILESTONES = [
+        { id: 'm1', req: 1, icon: '🪙', title: '1 друг', rewardText: '+2 BFF бонусом', coinsTenths: 20, boostPct: 0, giftCaseId: '', giftQty: 0 },
+        { id: 'm3', req: 3, icon: '⚡', title: '3 друга', rewardText: '+5 BFF и +10% к кликам навсегда', coinsTenths: 50, boostPct: 10, giftCaseId: '', giftQty: 0 },
+        { id: 'm5', req: 5, icon: '🎁', title: '5 друзей', rewardText: '+10 BFF и Новогодний кейс 🎁', coinsTenths: 100, boostPct: 0, giftCaseId: 'ny1', giftQty: 1 },
+        { id: 'm10', req: 10, icon: '👑', title: '10 друзей', rewardText: '+25 BFF и +25% к кликам навсегда', coinsTenths: 250, boostPct: 25, giftCaseId: '', giftQty: 0 },
+        { id: 'm20', req: 20, icon: '🔥', title: '20 друзей', rewardText: '+60 BFF и 2 Мифических кейса', coinsTenths: 600, boostPct: 0, giftCaseId: 'c4', giftQty: 2 }
+      ];
+
+      function getRefMilestoneBoostPct() {
+        const refs = Number(state.verifiedReferrals || 0);
+        const claimed = (state.claimedRefMilestones && typeof state.claimedRefMilestones === 'object') ? state.claimedRefMilestones : {};
+        if (refs >= 10 && claimed.m10) return 25;
+        if (refs >= 3 && claimed.m3) return 10;
+        return 0;
+      }
+
+      let _refMilestoneBusy = false;
+      function renderRefLadder() {
+        const listEl = document.getElementById('refLadderList');
+        const cntEl = document.getElementById('refLadderCountText');
+        const nextEl = document.getElementById('refLadderNextText');
+        const barEl = document.getElementById('refLadderBar');
+        if (!listEl) return;
+        const refs = Number(state.verifiedReferrals || 0);
+        const claimed = (state.claimedRefMilestones && typeof state.claimedRefMilestones === 'object') ? state.claimedRefMilestones : {};
+        if (cntEl) cntEl.textContent = String(refs);
+        const nextM = REF_MILESTONES.find(m => refs < m.req);
+        if (nextEl) {
+          nextEl.textContent = nextM
+            ? `До «${nextM.title}»: осталось ${nextM.req - refs}`
+            : '👑 Все реферальные ступени открыты!';
+        }
+        if (barEl) {
+          const pct = Math.max(0, Math.min(100, Math.round((refs / 20) * 100)));
+          barEl.style.width = pct + '%';
+        }
+        listEl.innerHTML = REF_MILESTONES.map(m => {
+          const isClaimed = !!claimed[m.id];
+          const canClaim = !isClaimed && refs >= m.req;
+          return `
+            <div class="rounded-2xl p-3 bg-black/45 border ${isClaimed ? 'border-emerald-400/35 opacity-80' : canClaim ? 'border-amber-400/65 shadow-[0_0_15px_rgba(251,191,36,0.2)]' : 'border-white/10'} flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-black text-white">${m.icon} ${m.title}</div>
+                <div class="text-[10.5px] text-slate-300 font-bold leading-snug mt-0.5">${m.rewardText}</div>
+              </div>
+              ${isClaimed
+                ? '<span class="px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/35 text-[10px] font-black text-emerald-300 shrink-0">✓ Забрано</span>'
+                : canClaim
+                  ? `<button type="button" data-claim-ref-m="${m.id}" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 text-slate-950 text-[10.5px] font-black shrink-0 shadow">Забрать</button>`
+                  : `<span class="px-2.5 py-1 rounded-xl bg-white/5 border border-white/10 text-[10px] font-black text-slate-400 shrink-0">${refs}/${m.req}</span>`
+              }
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-claim-ref-m]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (_refMilestoneBusy) return;
+            const mid = btn.dataset.claimRefM;
+            const m = REF_MILESTONES.find(x => x.id === mid);
+            if (!m) return;
+            _refMilestoneBusy = true;
+            try {
+              const myTgId = getMyNumericTgId();
+              if (getCloudBase() && myTgId) {
+                const [refsObj, srvDone] = await Promise.all([
+                  cloudReq(`referrals/${myTgId}`, 'GET'),
+                  cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/refMilestones/${mid}`, 'GET')
+                ]);
+                const srvRefs = (refsObj && typeof refsObj === 'object') ? Object.keys(refsObj).length : 0;
+                if (srvRefs > (state.verifiedReferrals || 0)) state.verifiedReferrals = srvRefs;
+                if (srvDone) {
+                  if (!state.claimedRefMilestones) state.claimedRefMilestones = {};
+                  state.claimedRefMilestones[mid] = true;
+                  saveState();
+                  renderRefLadder();
+                  showToast('✅ Эта награда уже была забрана ранее!');
+                  _refMilestoneBusy = false;
+                  return;
+                }
+              }
+              if ((state.verifiedReferrals || 0) < m.req) {
+                showToast(`🔒 Нужно ${m.req} приглашённых друзей!`);
+                _refMilestoneBusy = false;
+                return;
+              }
+              if (!state.claimedRefMilestones || typeof state.claimedRefMilestones !== 'object') state.claimedRefMilestones = {};
+              state.claimedRefMilestones[mid] = true;
+              if (m.coinsTenths > 0) state.balanceTenths = Math.round((state.balanceTenths + m.coinsTenths) * 1000) / 1000;
+              if (m.giftCaseId && m.giftQty > 0) {
+                if (!state.giftedCases) state.giftedCases = {};
+                state.giftedCases[m.giftCaseId] = (state.giftedCases[m.giftCaseId] || 0) + m.giftQty;
+              }
+              saveState();
+              if (getCloudBase()) {
+                await cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/refMilestones/${mid}`, 'PUT', true);
+              }
+              launchConfetti(42);
+              playWinChime(true);
+              renderGlobalHeader();
+              renderHomeCases();
+              renderRefLadder();
+              showToast(`🎉 Награда за «${m.title}» получена: ${m.rewardText}!`);
+            } catch (e) {
+              showToast('⚠️ Ошибка связи, попробуй ещё раз.');
+            }
+            _refMilestoneBusy = false;
+          });
+        });
+      }
+
+      document.getElementById('bonusShareRefBtn')?.addEventListener('click', () => {
+        const myId = getMyNumericTgId() || '0';
+        const botName = (typeof urlBotUsername !== 'undefined' && urlBotUsername) ? urlBotUsername : 'bloxfruitsfarm_bot';
+        const refUrl = `https://t.me/${botName}?start=ref_${myId}`;
+        const shareTxt = '🔥 Залетай в Blox Fruits Farm! Открывай кейсы, крути Новогоднее Колесо 2027 и выбивай перманентные фрукты!';
+        const tgShare = `https://t.me/share/url?url=${encodeURIComponent(refUrl)}&text=${encodeURIComponent(shareTxt)}`;
+        if (tg && typeof tg.openTelegramLink === 'function') {
+          tg.openTelegramLink(tgShare);
+        } else {
+          window.open(tgShare, '_blank');
+        }
+      });
+
   </script>
 </body>
 </html>
