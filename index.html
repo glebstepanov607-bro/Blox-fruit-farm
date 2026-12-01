@@ -1274,6 +1274,119 @@
       75% { transform: translate(-50%, -115%) scale(1); opacity: 1; }
       100% { transform: translate(-50%, -150%) scale(0.9); opacity: 0; }
     }
+
+    /* LIVE Drop Case -> Drop Horizontal Swipe Animation */
+    @keyframes liveCaseToDropSwipe {
+      0%, 26% { transform: translateX(0%); }
+      35%, 86% { transform: translateX(-50%); }
+      95%, 100% { transform: translateX(0%); }
+    }
+    .live-swipe-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .live-swipe-track {
+      display: flex;
+      width: 200%;
+      height: 100%;
+      will-change: transform;
+      animation: liveCaseToDropSwipe 6.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    .live-swipe-card:hover .live-swipe-track {
+      animation-play-state: paused;
+    }
+    .live-swipe-slide {
+      width: 50%;
+      flex: 0 0 50%;
+      height: 100%;
+    }
+
+    /* Golden Chevron Backdrop for Top Drop of the Day (exact BrainrotFarm style) */
+    .top-drop-day-card {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(251, 191, 36, 0.38), rgba(120, 82, 8, 0.22) 55%, rgba(16, 13, 8, 0.94) 100%),
+        linear-gradient(180deg, #54400a 0%, #2b2108 58%, #151208 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.6);
+      box-shadow: 0 0 26px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(254, 240, 138, 0.35);
+    }
+    .top-drop-day-chevrons {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='140' viewBox='0 0 120 140'%3E%3Cpath d='M10 120 L60 78 L110 120 L110 98 L60 56 L10 98 Z' fill='%23fbbf24'/%3E%3Cpath d='M10 78 L60 36 L110 78 L110 56 L60 14 L10 56 Z' fill='%23f59e0b'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center 45%;
+      background-size: 86% auto;
+    }
+
+    /* Exact Clean Matte Top Bar (1796124242583.png style) */
+    header {
+      background: rgba(11, 12, 18, 0.92) !important;
+      backdrop-filter: blur(16px) !important;
+    }
+    header .panel {
+      background: #14151f !important;
+      border: 1px solid rgba(255, 255, 255, 0.07) !important;
+      border-radius: 22px !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45) !important;
+      padding: 8px 14px !important;
+    }
+    header .rainbow-shimmer-line {
+      display: none !important;
+    }
+    header nav {
+      border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+      padding-top: 6px !important;
+      padding-bottom: 2px !important;
+      gap: 4px !important;
+    }
+    header nav .nav-pill {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-width: 66px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      color: #8c93a8;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    header nav .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.05) !important;
+      color: #e2e8f0;
+    }
+    header nav .nav-pill svg.nav-ico {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: color 0.16s ease;
+    }
+    header nav .nav-pill .nav-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1;
+      white-space: nowrap;
+      color: #ffffff;
+    }
+    header nav .nav-pill.active {
+      background: #222434 !important;
+      color: #ffffff !important;
+    }
+    header nav .nav-pill.active svg.nav-ico {
+      color: #38bdf8;
+    }
 </style>
 </head>
 <body class="pb-14">
@@ -1381,44 +1494,66 @@
       </div>
 
       <!-- ROW 2: ALL 7 Navigation Tabs (ALWAYS visible & scrollable on every phone!) -->
-      <nav class="w-full flex items-center gap-1 overflow-x-auto no-scrollbar pt-1.5 border-t border-sky-400/20" style="display:flex; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;">
-        <button id="headerAdminNavBtn" type="button" class="hidden px-2.5 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-wide items-center gap-1 shrink-0 whitespace-nowrap bg-gradient-to-r from-rose-600 to-orange-500 border border-amber-300/60 text-white shadow-[0_0_14px_rgba(244,63,94,0.55)]">
-          <span>🛡</span><span>Админ</span>
+      <nav class="w-full flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1.5 pb-0.5 border-t border-white/10" style="display:flex; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch;">
+        <button id="headerAdminNavBtn" type="button" class="hidden nav-pill shrink-0 !border-rose-400/50 !bg-rose-500/15 !text-rose-200">
+          <svg class="nav-ico" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3.5 8.5-7 9-3.5-.5-7-4-7-9V7l7-4z"/><path d="M9.5 12.2l1.8 1.8 3.6-4"/></svg>
+          <span class="nav-lbl">Админ</span>
         </button>
-        <button type="button" data-page="home" class="nav-pill active px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
-          <span>🏠</span><span>Главное</span>
+
+        <button type="button" data-page="home" class="nav-pill active shrink-0">
+          <svg class="nav-ico" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
+          <span class="nav-lbl">Главное</span>
         </button>
-        <button type="button" data-page="farm" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
-          <span>🍏</span><span>Ферма</span>
-          <span class="px-1 py-0.2 rounded bg-cyan-400 text-slate-950 text-[8px] font-black leading-tight">UPD!</span>
+
+        <button type="button" data-page="farm" class="nav-pill shrink-0">
+          <svg class="nav-ico" viewBox="0 0 24 24"><circle cx="7.5" cy="9" r="1.7" fill="currentColor" stroke="none"/><circle cx="11" cy="6.8" r="1.7" fill="currentColor" stroke="none"/><circle cx="15" cy="7.5" r="1.7" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.8" r="1.6" fill="currentColor" stroke="none"/><path d="M12.2 11.8c-2.6 0-4.7 2.2-4.7 4.4 0 1.6 1.2 2.6 2.7 2.6 1 0 1.5-.4 2-.4s1 .4 2 .4c1.5 0 2.7-1 2.7-2.6 0-2.2-2.1-4.4-4.7-4.4z" fill="currentColor" stroke="none"/></svg>
+          <span class="nav-lbl">Ферма</span>
         </button>
-        <button type="button" data-page="tree" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap border border-emerald-400/40 bg-emerald-500/15 text-emerald-200">
-          <span>🎄</span><span>Ёлка</span>
+
+        <button type="button" data-page="shop" class="nav-pill shrink-0">
+          <svg class="nav-ico" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2.5l2.2 11h10.8l2-8H6.3"/></svg>
+          <span class="nav-lbl">Магазин</span>
         </button>
-        <button type="button" data-page="shop" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
-          <span>🛒</span><span>Магазин</span>
+
+        <button id="gamesDropdownToggleBtn" type="button" class="nav-pill shrink-0">
+          <svg class="nav-ico" viewBox="0 0 24 24"><path d="M6.8 6.5h10.4c2.1 0 3.9 1.5 4.3 3.5l.8 4.4c.4 2.1-1.2 4.1-3.3 4.1-1 0-2-.5-2.6-1.3l-1.5-1.9H9.1l-1.5 1.9c-.6.8-1.6 1.3-2.6 1.3-2.1 0-3.7-2-3.3-4.1l.8-4.4c.4-2 2.2-3.5 4.3-3.5z"/><path d="M8 10.2v3.6M6.2 12h3.6"/><circle cx="15.2" cy="11" r="0.9" fill="currentColor" stroke="none"/><circle cx="17.4" cy="13" r="0.9" fill="currentColor" stroke="none"/></svg>
+          <span class="nav-lbl">Игры ▾</span>
         </button>
-        <button type="button" data-page="skinshop" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
-          <span>🎨</span><span>Скины</span>
+
+        <button type="button" data-page="bonus" class="nav-pill shrink-0">
+          <svg class="nav-ico" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5"/><path d="M12 8.5V20"/><path d="M12 8.5C12 6 9.5 4.5 8 5.5s-.5 3 4 3zM12 8.5c0-2.5 2.5-4 4-3s.5 3-4 3z"/></svg>
+          <span class="nav-lbl">Бонус</span>
         </button>
-        <button id="gamesDropdownToggleBtn" type="button" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
-          <span>🎮</span><span>Игры</span><span class="text-[9px] opacity-70">▾</span>
+
+        <button type="button" data-page="skinshop" class="nav-pill shrink-0">
+          <svg class="nav-ico" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1 0-4h4a5 5 0 0 0 0-9h-4z"/><circle cx="8" cy="10" r="1" fill="currentColor"/><circle cx="11" cy="7.5" r="1" fill="currentColor"/><circle cx="15" cy="8" r="1" fill="currentColor"/></svg>
+          <span class="nav-lbl">Скины</span>
         </button>
-        <button type="button" data-page="bonus" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap">
-          <span>🎁</span><span>Бонус</span>
+
+        <button type="button" data-page="tree" class="nav-pill shrink-0">
+          <svg class="nav-ico" viewBox="0 0 24 24"><path d="M12 3l-5 7h3l-4 6h4l-2 4h8l-2-4h4l-4-6h3l-5-7z"/></svg>
+          <span class="nav-lbl">Ёлка</span>
         </button>
-        <button type="button" data-page="quests" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap relative">
-          <span>📋</span><span>Квесты</span>
-          <span id="questDot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
+
+        <button type="button" data-page="quests" class="nav-pill shrink-0 relative">
+          <span id="questDot" class="hidden absolute top-1.5 right-2.5 w-2 h-2 rounded-full bg-emerald-400"></span>
+          <svg class="nav-ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 9.5l1.5 1.5 3-3M8.5 15h7"/></svg>
+          <span class="nav-lbl">Квесты</span>
         </button>
-        <button type="button" data-page="abuse" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap border border-rose-400/35 bg-rose-500/15 text-rose-200">
-          <span>🎅</span><span>Админ Абьюз</span>
+
+        <button type="button" data-page="abuse" class="nav-pill shrink-0">
+          <svg class="nav-ico" viewBox="0 0 24 24"><path d="M13 2L4.5 13.5H11L10 22l9.5-12H13l0-8z"/></svg>
+          <span class="nav-lbl">Абьюз</span>
         </button>
-        <button id="navNyWheelBtn" type="button" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap border border-amber-300/50 bg-gradient-to-r from-red-600/35 to-amber-500/30 text-amber-100">
-          <span>🎡</span><span>Колесо 2027</span>
+
+        <button id="navNyWheelBtn" type="button" class="nav-pill shrink-0">
+          <svg class="nav-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3.5v6.3M12 14.2v6.3M3.5 12h6.3M14.2 12h6.3"/></svg>
+          <span class="nav-lbl">Колесо</span>
         </button>
-        <button id="navIceTowerBtn" type="button" class="nav-pill px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold uppercase tracking-wide flex items-center gap-1 shrink-0 whitespace-nowrap border border-cyan-300/45 bg-cyan-500/20 text-cyan-100">
-          <span>🗼</span><span>Ледяная Башня</span>
+
+        <button id="navIceTowerBtn" type="button" class="nav-pill shrink-0">
+          <svg class="nav-ico" viewBox="0 0 24 24"><path d="M6 20V8l2-2V4h2v2h4V4h2v2l2 2v12H6z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></svg>
+          <span class="nav-lbl">Башня</span>
         </button>
       </nav>
       <div class="ny-garland" aria-hidden="true">
@@ -1429,6 +1564,17 @@
       </div>
     </div>
   </header>
+  <!-- 🔥 HAPPY HOUR GLOBAL BANNER -->
+  <div id="happyHourBanner" class="hidden mx-auto max-w-6xl px-2.5 mt-1.5">
+    <div class="rounded-2xl px-3.5 py-2 bg-gradient-to-r from-orange-600/90 via-amber-500/90 to-rose-600/90 border border-amber-200/60 shadow-[0_0_24px_rgba(249,115,22,0.45)] flex items-center justify-between gap-2 text-xs font-black text-white">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-base animate-bounce">🔥</span>
+        <span class="truncate">СЧАСТЛИВЫЙ ЧАС: <b>×2 клики</b> и <b>+5% кешбэк</b> с кейсов!</span>
+      </div>
+      <span id="happyHourTimer" class="px-2.5 py-0.5 rounded-full bg-black/35 border border-white/25 tabular-nums shrink-0">30:00</span>
+    </div>
+  </div>
+
   <!-- Floating Games Dropdown Menu (exact 1000026352.jpg style!) -->
   <div id="gamesDropdownBackdrop" class="fixed inset-0 z-60 hidden bg-black/45 backdrop-blur-[2px]"></div>
   <div id="gamesDropdown" class="games-dropdown hidden rounded-3xl p-5">
@@ -1702,6 +1848,12 @@
                 У кого больше всех кликов — забирает <b class="text-amber-300">300 <span class="bff-coin"></span></b>! Призы выдаются за 3 призовых места.
               </p>
 
+              <!-- Переключатель Лидерборда: Клики / Богачи BFF / Кейсы -->
+              <div class="grid grid-cols-3 gap-1.5 mb-2">
+                <button type="button" data-lb-tab="clicks" class="py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/50 text-[10.5px] font-black text-sky-200 transition">👆 Клики</button>
+                <button type="button" data-lb-tab="coins" class="py-1.5 rounded-xl bg-white/5 border border-white/10 text-[10.5px] font-bold text-slate-300 transition">💰 По BFF</button>
+                <button type="button" data-lb-tab="cases" class="py-1.5 rounded-xl bg-white/5 border border-white/10 text-[10.5px] font-bold text-slate-300 transition">🎁 По кейсам</button>
+              </div>
               <!-- 3 Prize Places List -->
               <div id="topClickersList" class="flex flex-col gap-2"></div>
             </div>
@@ -1773,18 +1925,44 @@
       <!-- ===================================== -->
       <!-- PAGE 4: ОТДЕЛЬНЫЙ ЭКРАН ВЫБРАННОЙ ИГРЫ -->
       <section id="page-games" class="page-section hidden flex-col gap-3">
-        <div class="flex items-center justify-between px-1">
-          <button id="gameBackToMenuBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition">
-            ‹ Все режимы
-          </button>
-          <span id="currentGameTitleBadge" class="text-xs font-black uppercase tracking-wider text-purple-300">Игровой режим</span>
+        <!-- Быстрое переключение всех 8 игр в 1 тап -->
+        <div class="rounded-2xl p-1.5 bg-[#14151f] border border-white/10 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between px-1.5 pt-0.5">
+            <button id="gameBackToMenuBtn" type="button" class="px-3 py-1 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-bold text-slate-200 transition">
+              ‹ Все режимы
+            </button>
+            <span id="currentGameTitleBadge" class="text-[11px] font-black uppercase tracking-wider text-sky-300">Игровой режим</span>
+          </div>
+          <div id="gamesQuickSwitchBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 px-0.5" style="-webkit-overflow-scrolling:touch;">
+            <button type="button" data-quick-game="battles" class="px-3 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 border transition bg-white/5 border-white/10 text-slate-200">⚔️ Батлы</button>
+            <button type="button" data-quick-game="upgrader" class="px-3 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 border transition bg-white/5 border-white/10 text-slate-200">⬆️ Апгрейдер</button>
+            <button type="button" data-quick-game="mines" class="px-3 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 border transition bg-white/5 border-white/10 text-slate-200">💣 Мины</button>
+            <button type="button" data-quick-game="tower" class="px-3 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 border transition bg-white/5 border-white/10 text-slate-200">🏰 Башня</button>
+            <button type="button" data-quick-game="dice" class="px-3 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 border transition bg-white/5 border-white/10 text-slate-200">🎲 Дайс</button>
+            <button type="button" data-quick-game="rocket" class="px-3 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 border transition bg-white/5 border-white/10 text-slate-200">🚀 Ракета</button>
+            <button type="button" data-quick-game="nywheel" class="px-3 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 border transition bg-white/5 border-white/10 text-slate-200">🎡 Колесо</button>
+            <button type="button" data-quick-game="snowduel" class="px-3 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 border transition bg-white/5 border-white/10 text-slate-200">⚔️❄️ Дуэль</button>
+          </div>
         </div>
-        <div id="gameArena" class="panel rounded-3xl p-4 sm:p-6"></div>
+        <div id="gameArena" class="panel rounded-3xl p-3.5 sm:p-6"></div>
       </section>
 
       <!-- ===================================== -->
       <!-- PAGE 5: БОНУС -->
       <section id="page-bonus" class="page-section hidden flex-col gap-3.5 max-w-2xl mx-auto w-full">
+        <!-- 🎄 АДВЕНТ-КАЛЕНДАРЬ (1–31 ДЕКАБРЯ, СБАЛАНСИРОВАННЫЕ НАГРАДЫ) -->
+        <div class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-[#0e203b] via-[#131836] to-[#1e1230] border border-cyan-400/40 shadow-[0_0_28px_rgba(56,189,248,0.18)] flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-black uppercase tracking-widest text-cyan-300">❄️ ЗИМНИЙ ИВЕНТ • 1–31 ДЕКАБРЯ</div>
+              <h3 class="text-base sm:text-lg font-black text-white leading-tight mt-0.5">🎄 Адвент-календарь</h3>
+              <p class="text-[11px] text-slate-300 mt-0.5">Заходи каждый день декабря и открывай сегодняшнее окошко — небольшие подарки каждый день и финал 31 декабря!</p>
+            </div>
+            <div id="adventProgressBadge" class="px-3 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-300/45 text-[11px] font-black text-cyan-200 tabular-nums shrink-0">0 / 31 открыто</div>
+          </div>
+          <div id="adventCalendarGrid" class="grid grid-cols-5 sm:grid-cols-7 gap-1.5"></div>
+        </div>
+
         <!-- Card 1: ЕЖЕНЕДЕЛЬНЫЙ CASHBACK (1000026360.jpg) -->
         <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-br from-[#0e2620] via-[#121821] to-[#12111d] border border-emerald-400/25 flex flex-col gap-4 relative overflow-hidden">
           <div class="flex items-start justify-between gap-4">
@@ -1838,9 +2016,9 @@
         <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-[#141322] via-[#1c162e] to-[#241634] border border-sky-400/30 flex items-center justify-between gap-4 overflow-hidden">
           <div class="flex flex-col gap-3 max-w-sm">
             <div>
-              <h3 class="text-lg sm:text-xl font-black uppercase text-white leading-tight">Кейс за<br/>подписку</h3>
+              <h3 class="text-lg sm:text-xl font-black uppercase text-white leading-tight">Кейс за подписку<br/>и репост</h3>
               <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                Подпишись на наш телеграм-канал <a href="https://t.me/BloxFruitsFarmnovosti" target="_blank" rel="noopener" class="text-sky-300 font-extrabold underline">@BloxFruitsFarmnovosti</a> и получай бесплатный кейс каждые 12 часов
+                1) Подпишись на <a href="https://t.me/BloxFruitsFarmnovosti" target="_blank" rel="noopener" class="text-sky-300 font-extrabold underline">@BloxFruitsFarmnovosti</a> и 2) отправь карточку-приглашение другу в Telegram — открывай бесплатный кейс каждые 12 часов!
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -1849,10 +2027,17 @@
                 href="https://t.me/BloxFruitsFarmnovosti"
                 target="_blank"
                 rel="noopener"
-                class="px-5 py-2.5 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black uppercase tracking-wide transition"
+                class="px-4 py-2 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 text-[11px] font-black uppercase tracking-wide transition"
               >
-                📢 Подписаться
+                📢 1. Подписаться
               </a>
+              <button
+                id="subShareCardBtn"
+                type="button"
+                class="px-4 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-black uppercase tracking-wide transition"
+              >
+                📤 2. Отправить другу
+              </button>
               <button
                 id="freeCaseBtn"
                 type="button"
@@ -1914,7 +2099,7 @@
             <div>
               <h3 class="text-lg sm:text-xl font-black uppercase text-white leading-tight">Кейс за ник</h3>
               <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                Добавь в <b>Имя</b> профиля Telegram тег нашего канала <b id="nickCaseBotTag" class="text-purple-300">@BloxFruitsFarmnovosti</b> (или юз бота) и открывай бесплатный кейс каждые 12 часов
+                Добавь в <b>Имя</b> профиля Telegram юз нашего бота <b id="nickCaseBotTag" class="text-purple-300">@bloxfruitsfarm_bot</b> и открывай бесплатный кейс каждые 12 часов
               </p>
               <div id="nickCaseStatusBadge" class="inline-flex items-center gap-1.5 mt-2 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-[10px] font-extrabold text-rose-200">
                 🔒 Проверка юза бота в твоём имени...
@@ -2076,6 +2261,7 @@
                 <div class="truncate">
                   <b id="profileName" class="text-white font-black">Игрок</b>
                   <span id="profileHandle" class="text-slate-400 ml-1">@Farmer</span>
+                  <span id="profileActiveTitleBadge" class="ml-1.5 px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-[9.5px] font-black text-sky-200">🌱 Новичок</span>
                 </div>
                 <span id="profileTgId" class="text-[10px] font-bold text-slate-500 shrink-0">ID: —</span>
               </div>
@@ -2201,6 +2387,26 @@
             <div class="flex items-center gap-2"><button id="syncBotProfileBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-purple-600/25 hover:bg-sky-500 border border-purple-400/35 text-[11px] font-black text-white transition">💾 В бота</button><span class="px-2.5 py-1 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-[10px] font-bold text-emerald-300">🔒 Автосохранение</span></div>
           </div>
           <div id="inventoryList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      
+        <!-- 🎖 ТИТУЛЫ И РАМКИ ПРОФИЛЯ + 🤝 P2P-ТРЕЙД -->
+        <div class="rounded-2xl p-4 bg-[#0b182d]/90 border border-sky-400/30 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-black uppercase text-sky-300">🎖 Титулы и рамки профиля</div>
+            <button id="openP2pTradeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:brightness-110 text-slate-950 text-[10.5px] font-black uppercase shadow transition">🤝 P2P-Трейд</button>
+          </div>
+          <div id="profileTitlePicker" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+        </div>
+
+        <!-- 📜 ИСТОРИЯ ОТКРЫТИЙ И ИГР (последние 20) -->
+        <div class="rounded-2xl p-4 bg-[#0b182d]/90 border border-purple-400/30 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-black uppercase text-purple-300">📜 История открытий и игр</div>
+            <span class="text-[10px] font-bold text-slate-400">Последние 20</span>
+          </div>
+          <div id="profileDropHistoryBox" class="flex flex-col gap-1.5 max-h-56 overflow-y-auto text-xs">
+            <div class="text-[11px] text-slate-400 text-center py-2">Пока нет истории — открой кейс или сыграй в игру!</div>
+          </div>
         </div>
       </section>
 
@@ -2865,15 +3071,32 @@
           <span id="specDeviceLine">📱 Android • 🇷🇺 RU</span>
         </div>
 
-        <div id="specLiveTouchPad" class="relative rounded-xl p-3 bg-gradient-to-b from-sky-950/80 via-[#07162c] to-indigo-950/70 border border-cyan-400/40 text-center min-h-[126px] flex flex-col items-center justify-center overflow-hidden">
-          <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(56,189,248,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.35) 1px, transparent 1px); background-size: 22px 22px;"></div>
-          <div class="relative z-10 text-[9px] font-black uppercase text-sky-300">Экран игрока (видны тапы в реальном времени):</div>
-          <div id="specCurrentScreen" class="relative z-10 text-base font-black text-white mt-0.5">🏠 Главная / Кейсы</div>
-          <div id="specLastAction" class="relative z-10 text-[10.5px] text-amber-200 font-bold mt-1">Ожидание действий...</div>
-          <div id="specLastTapLabel" class="relative z-10 text-[10px] text-cyan-200 font-extrabold mt-1 px-2 py-0.5 rounded-full bg-black/50 border border-cyan-400/30">👆 Последний тап: пока нет</div>
-          <!-- Живая точка клика игрока (X%, Y%) -->
-          <div id="specTapDot" class="hidden pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center" style="left:50%; top:50%;">
-            <span class="absolute w-9 h-9 rounded-full bg-cyan-400/45 animate-ping"></span>
+        <!-- Зеркало экрана игрока ОТ ЕГО ЛИЦА (LIVE) -->
+        <div id="specLiveTouchPad" class="relative rounded-2xl bg-[#070d1a] border-2 border-cyan-400/50 shadow-[0_0_24px_rgba(56,189,248,0.18)] min-h-[210px] flex flex-col overflow-hidden">
+          <!-- Мини-шапка как у игрока -->
+          <div class="px-2.5 py-1.5 bg-[#14151f] border-b border-white/10 flex items-center justify-between text-[9.5px]">
+            <span class="font-black"><span class="text-sky-400">BLOX</span><span class="text-orange-400">FRUITS</span></span>
+            <span id="specMirrorBalPill" class="px-2 py-0.5 rounded-full bg-[#1f2233] text-amber-300 font-black tabular-nums">🪙 0 BFF</span>
+            <span id="specMirrorNamePill" class="text-slate-300 font-bold truncate max-w-[78px]">Игрок</span>
+          </div>
+          <!-- Мини-навигация (подсвечивает текущую вкладку игрока!) -->
+          <div id="specMirrorNavBar" class="px-1.5 py-1 bg-[#11131d] border-b border-white/5 flex items-center justify-around text-[8.5px] font-black text-slate-400">
+            <span data-mnav="home" class="px-1.5 py-0.5 rounded">🏠 Главн.</span>
+            <span data-mnav="farm" class="px-1.5 py-0.5 rounded">🐾 Ферма</span>
+            <span data-mnav="games" class="px-1.5 py-0.5 rounded">🎮 Игры</span>
+            <span data-mnav="shop" class="px-1.5 py-0.5 rounded">🛒 Маг.</span>
+            <span data-mnav="bonus" class="px-1.5 py-0.5 rounded">🎁 Бонус</span>
+          </div>
+          <!-- Динамический контент экрана игрока -->
+          <div id="specMirrorScene" class="relative flex-1 p-3 flex flex-col items-center justify-center text-center gap-1.5 bg-gradient-to-b from-[#0b1930] via-[#081224] to-[#060b16]">
+            <div id="specCurrentScreen" class="relative z-10 text-sm font-black text-white">🏠 Главная / Кейсы</div>
+            <div id="specMirrorVisual" class="relative z-10 w-full flex items-center justify-center gap-1.5 my-0.5"></div>
+            <div id="specLastAction" class="relative z-10 text-[10.5px] text-amber-200 font-bold">Ожидание действий...</div>
+            <div id="specLastTapLabel" class="relative z-10 text-[9.5px] text-cyan-200 font-extrabold px-2.5 py-0.5 rounded-full bg-black/55 border border-cyan-400/35">👆 Последний тап: пока нет</div>
+          </div>
+          <!-- Живая точка клика игрока (X%, Y%) поверх всего экрана -->
+          <div id="specTapDot" class="hidden pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center" style="left:50%; top:50%;">
+            <span class="absolute w-10 h-10 rounded-full bg-cyan-400/50 animate-ping"></span>
             <span class="relative w-5 h-5 rounded-full bg-amber-400 border-2 border-white shadow-[0_0_14px_#facc15] flex items-center justify-center text-[10px]">👆</span>
           </div>
         </div>
@@ -2938,6 +3161,67 @@
           <button id="specPrankIceBtn" type="button" class="py-2.5 px-2 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 border border-cyan-300/45 text-cyan-100 text-[11px] font-black transition">🧊 Заморозить (4с)</button>
           <button id="specPrankSaluteBtn" type="button" class="py-2.5 px-2 rounded-xl bg-fuchsia-500/25 hover:bg-fuchsia-500/45 border border-fuchsia-300/45 text-fuchsia-100 text-[11px] font-black transition">🎆 Салют + Глаза 👀</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🤝 P2P TRADE MODAL (Обмен фруктами между игроками по коду через Firebase) -->
+  <div id="p2pTradeModal" class="fixed inset-0 z-[10010] hidden items-center justify-center bg-black/88 backdrop-blur-lg px-3 py-4 overflow-y-auto">
+    <div class="rounded-3xl max-w-lg w-full p-4 sm:p-5 border border-emerald-400/45 bg-gradient-to-b from-[#0b1d2e] via-[#091424] to-[#060c18] shadow-[0_0_40px_rgba(16,185,129,0.28)] flex flex-col gap-3.5 my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[9.5px] font-black uppercase tracking-widest text-emerald-300">P2P ОБМЕН ЧЕРЕЗ FIREBASE</div>
+          <h3 class="text-base font-black text-white">🤝 Трейд с игроком</h3>
+        </div>
+        <button id="closeP2pTradeBtn" type="button" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-rose-500/30 text-white font-bold">✕</button>
+      </div>
+
+      <div id="p2pLobbyView" class="flex flex-col gap-3">
+        <button id="p2pCreateRoomBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase tracking-wider shadow-lg">✨ Создать комнату трейда</button>
+        <div class="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase"><span class="flex-1 h-px bg-white/10"></span>или войди по коду<span class="flex-1 h-px bg-white/10"></span></div>
+        <div class="flex gap-2">
+          <input id="p2pJoinCodeInput" type="text" maxlength="10" placeholder="Код (напр. TR-4829)" class="flex-1 px-3 py-2.5 rounded-xl bg-[#071122] border border-white/15 text-xs font-black text-white uppercase outline-none focus:border-emerald-400" />
+          <button id="p2pJoinRoomBtn" type="button" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-black uppercase">Войти</button>
+        </div>
+      </div>
+
+      <div id="p2pRoomView" class="hidden flex-col gap-3">
+        <div class="rounded-2xl p-3 bg-black/45 border border-emerald-400/35 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[9.5px] font-bold text-slate-400 uppercase">Код комнаты</div>
+            <div id="p2pRoomCodeText" class="text-base font-black text-emerald-300 tracking-wider">TR-0000</div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="p2pCopyCodeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-[10.5px] font-black text-white">📋 Копировать</button>
+            <button id="p2pLeaveRoomBtn" type="button" class="px-3 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/45 border border-rose-400/40 text-[10.5px] font-black text-rose-200">Выйти</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-2xl p-2.5 bg-sky-950/35 border border-sky-400/30 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-[10px] font-black">
+              <span class="text-sky-300">Твоё (до 5)</span>
+              <span id="p2pMyTotalText" class="text-amber-300 tabular-nums">0 BFF</span>
+            </div>
+            <div id="p2pMyOfferList" class="flex flex-wrap gap-1 min-h-[44px]"></div>
+            <div id="p2pMyReadyBadge" class="text-[9.5px] font-black text-slate-400">⏳ Не подтверждён</div>
+          </div>
+          <div class="rounded-2xl p-2.5 bg-purple-950/35 border border-purple-400/30 flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-[10px] font-black">
+              <span id="p2pPartnerNameText" class="text-purple-300 truncate">Ожидание друга...</span>
+              <span id="p2pPartnerTotalText" class="text-amber-300 tabular-nums">0 BFF</span>
+            </div>
+            <div id="p2pPartnerOfferList" class="flex flex-wrap gap-1 min-h-[44px]"></div>
+            <div id="p2pPartnerReadyBadge" class="text-[9.5px] font-black text-slate-400">⏳ Ждём игрока</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="text-[10px] font-black uppercase text-slate-300">Выбери фрукты из инвентаря для обмена:</div>
+          <div id="p2pInvPickGrid" class="grid grid-cols-4 gap-1.5 max-h-36 overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <button id="p2pConfirmBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:brightness-110 text-slate-950 text-xs font-black uppercase tracking-wider shadow-lg transition">✅ Подтвердить обмен</button>
       </div>
     </div>
   </div>
@@ -3290,6 +3574,8 @@
           <button id="admPrivacyModeBtn" type="button" class="col-span-2 py-2.5 rounded-xl bg-[#102340] hover:bg-indigo-600/80 border border-indigo-400/40 text-xs font-black text-indigo-200 transition">🕵️ Режим приватности: ВЫКЛ</button>
           <button id="admWinterModeBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-sky-500/85 to-cyan-400/85 hover:brightness-110 border border-sky-200/40 text-xs font-black text-slate-950 shadow">❄️ Зимний режим</button>
           <button id="admCoinRainBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:brightness-110 border border-amber-200/40 text-xs font-black text-slate-950 shadow">🪙 Монетный дождь</button>
+          <button id="admHappyHourOnBtn" type="button" class="py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 hover:brightness-110 border border-amber-300/50 text-xs font-black text-white shadow">🔥 Счастливый час (30м)</button>
+          <button id="admHappyHourOffBtn" type="button" class="py-2.5 rounded-xl bg-white/10 hover:bg-rose-500/25 border border-white/15 text-xs font-black text-slate-200">✕ Стоп Happy Hour</button>
           <button id="admDiscoModeBtn" type="button" class="py-2 rounded-xl bg-gradient-to-r from-fuchsia-600/80 to-cyan-500/80 hover:brightness-110 text-xs font-black text-white">🕺 Режим Дискотеки</button>
           <button id="admCycleEventBtn" type="button" class="py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/35 text-xs font-bold text-cyan-200">💎 Сменить ивент клика</button>
           <button id="admAddRefsBtn" type="button" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white">👥 +5 рефералов</button>
@@ -4065,7 +4351,7 @@
     }
 
     function getMyUidKey() {
-      const id = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || '';
+      const id = (typeof getMyNumericTgId === 'function' ? getMyNumericTgId() : '') || (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || '';
       if (id) return `tg_${id}`;
       let localId = localStorage.getItem('bff_local_uid');
       if (!localId) {
@@ -4388,6 +4674,25 @@
         caseName: String(caseName || 'Кейс').slice(0, 28),
         ts: { '.sv': 'timestamp' }
       });
+      // Обновляем «Топ дроп дня» в облаке, если этот дроп дороже текущего рекорда дня
+      try {
+        const dayKey = new Date().toISOString().slice(0, 10);
+        const fObj = getFruit(fruitId);
+        const curTop = window._cloudTopDropDay;
+        if (fObj && (!curTop || curTop.dayKey !== dayKey || Number(fObj.priceTenths || 0) >= Number(curTop.priceTenths || 0))) {
+          const nextTop = {
+            dayKey,
+            player: dispPlayer,
+            uid: myUid,
+            fruitId: fObj.id,
+            caseName: String(caseName || 'Кейс').slice(0, 28),
+            priceTenths: Number(fObj.priceTenths || 0),
+            ts: Date.now()
+          };
+          window._cloudTopDropDay = nextTop;
+          cloudReq('global/top_drop_day', 'PUT', nextTop);
+        }
+      } catch (e) {}
       if (myUid && String(myUid).startsWith('tg_')) {
         const lvl = Math.max(1, 1 + Math.floor(((state.casesOpened || 0) + (state.gamesPlayed || 0)) / 5));
         cloudReq(`public_profiles/${myUid}`, 'PATCH', {
@@ -4509,18 +4814,36 @@
       if (!getCloudBase() || cloudPollRunning) return;
       cloudPollRunning = true;
       try {
-        const [gData, dropsObj, lbObj, wbObj, rkHistObj, promosObj, flHistObj] = await Promise.all([
+        const [gData, dropsObj, lbObj, wbObj, rkHistObj, promosObj, flHistObj, pubProfsObj] = await Promise.all([
           cloudReq('global', 'GET'),
           cloudReq('live_drops', 'GET'),
           cloudReq('leaderboard', 'GET'),
           cloudReq('waiting_battles', 'GET'),
           cloudReq('rocket/history', 'GET'),
           cloudReq('promos', 'GET'),
-          cloudReq('snow_duels', 'GET')
+          cloudReq('snow_duels', 'GET'),
+          cloudReq('public_profiles', 'GET')
         ]);
+        if (pubProfsObj && typeof pubProfsObj === 'object') {
+          window._cloudLeaderboardProfiles = pubProfsObj;
+          if (state.activePage === 'farm') renderTopClickers();
+        }
 
         // 1. Global Reset Epoch, Extra Admins & Global Disco Mode
         if (gData && typeof gData === 'object') {
+          if (gData.happyHour && typeof gData.happyHour === 'object') {
+            window._happyHourUntil = Number(gData.happyHour.until || 0);
+            if (typeof window.updateHappyHourUI === 'function') window.updateHappyHourUI();
+          } else {
+            window._happyHourUntil = 0;
+            if (typeof window.updateHappyHourUI === 'function') window.updateHappyHourUI();
+          }
+          if (gData.top_drop_day && typeof gData.top_drop_day === 'object' && gData.top_drop_day.fruitId) {
+            const todayKey = new Date().toISOString().slice(0, 10);
+            if (gData.top_drop_day.dayKey === todayKey && !isHiddenFromLiveDrops(gData.top_drop_day.player)) {
+              window._cloudTopDropDay = gData.top_drop_day;
+            }
+          }
           const prevIsAdm = isAdminUser();
           cloudExtraAdmins = (gData.extraAdmins && typeof gData.extraAdmins === 'object') ? gData.extraAdmins : {};
           if (gData.abuseVotes && typeof gData.abuseVotes === 'object') {
@@ -4557,10 +4880,15 @@
             showToast('👆 Админ обнулил клики всех игроков! Начался новый турнир!');
           }
           if (gData.massNyGift && gData.massNyGift.id) {
-            const mgKey = 'mny_' + gData.massNyGift.id;
-            if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
-            if (!state.appliedGrantIds.includes(mgKey)) {
-              state.appliedGrantIds.push(mgKey);
+            const mgAge = Date.now() - Number(gData.massNyGift.ts || 0);
+            if (mgAge > 90000 || !gData.massNyGift.ts) {
+              // Старый массовый подарок (>90с) больше НЕ выдаётся новым игрокам!
+              if (isAdminUser()) cloudReq('global/massNyGift', 'DELETE');
+            } else {
+              const mgKey = 'mny_' + gData.massNyGift.id;
+              if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
+              if (!state.appliedGrantIds.includes(mgKey)) {
+                state.appliedGrantIds.push(mgKey);
               if (gData.massNyGift.caseId) {
                 if (!state.giftedCases) state.giftedCases = {};
                 state.giftedCases[gData.massNyGift.caseId] = (state.giftedCases[gData.massNyGift.caseId] || 0) + 1;
@@ -4573,6 +4901,7 @@
                 saveState(); renderProfile(); renderGlobalHeader();
                 launchConfetti(48); playWinChime(true);
                 showToast(`🎁 Новогодний подарок от админа: +${gData.massNyGift.bff} BFF!`);
+              }
               }
             }
           }
@@ -4730,6 +5059,15 @@
             if (Number(cloudClaims.lastNickAt || 0) > (state.lastNickCaseAt || 0)) { state.lastNickCaseAt = Number(cloudClaims.lastNickAt); claimsUpdated = true; }
             if (Number(cloudClaims.lastNyGiftAt || 0) > (state.lastNyGiftAt || 0)) { state.lastNyGiftAt = Number(cloudClaims.lastNyGiftAt); claimsUpdated = true; }
             if (Number(cloudClaims.usedWheelSpins || 0) > (state.usedWheelSpins || 0)) { state.usedWheelSpins = Number(cloudClaims.usedWheelSpins); claimsUpdated = true; }
+            if (cloudClaims.advent2026 && typeof cloudClaims.advent2026 === 'object') {
+              if (!state.adventClaimed || typeof state.adventClaimed !== 'object') state.adventClaimed = {};
+              Object.keys(cloudClaims.advent2026).forEach(dk => {
+                if (cloudClaims.advent2026[dk] && !state.adventClaimed[dk]) {
+                  state.adventClaimed[dk] = true;
+                  claimsUpdated = true;
+                }
+              });
+            }
             if (cloudClaims.refMilestones && typeof cloudClaims.refMilestones === 'object') {
               if (!state.claimedRefMilestones || typeof state.claimedRefMilestones !== 'object') state.claimedRefMilestones = {};
               Object.keys(cloudClaims.refMilestones).forEach(mk => {
@@ -4901,6 +5239,9 @@
             uid: d.uid || '',
             fruitId: d.fruitId,
             caseName: d.caseName || 'Кейс',
+            isGame: !!d.isGame,
+            isWin: d.isWin !== undefined ? !!d.isWin : true,
+            amountTenths: Number(d.amountTenths || 0),
             ts: Number(d.ts || 0)
           }));
           liveDrops = arr;
@@ -5276,8 +5617,8 @@
         }
       } catch (e) {}
     }
-    window.addEventListener('beforeunload', () => saveState());
-    window.addEventListener('pagehide', () => saveState());
+    window.addEventListener('beforeunload', () => { if (typeof flushPendingDropsToInventory === 'function') flushPendingDropsToInventory(true); saveState(); });
+    window.addEventListener('pagehide', () => { if (typeof flushPendingDropsToInventory === 'function') flushPendingDropsToInventory(true); saveState(); });
     document.addEventListener('visibilitychange', () => { if (document.hidden) saveState(); });
     setInterval(() => saveState(), 10000);
 
@@ -5363,7 +5704,8 @@
       state.balanceTenths = Math.round((state.balanceTenths - tenths) * 1000) / 1000;
       state.spentTenths += tenths;
       if (giveCashback) {
-        const cb = Math.floor(tenths * 0.01);
+        const hhActive = !!(window._happyHourUntil && Date.now() < window._happyHourUntil);
+        const cb = Math.floor(tenths * (hhActive ? 0.05 : 0.01));
         if (cb > 0) state.cashbackTenths += cb;
       }
       saveState();
@@ -5377,12 +5719,49 @@
         ? ('@' + tgU.username)
         : ((tgU && tgU.first_name) || (document.getElementById('headerUsername') && document.getElementById('headerUsername').textContent) || 'Игрок');
       const dispName = isAdminPrivacyOn() ? 'Аноним' : String(myName).slice(0, 24);
-      liveDrops.unshift({ player: dispName, uid: isAdminPrivacyOn() ? '' : getMyUidKey(), fruitId, caseName: caseName || 'Кейс', ts: Date.now() });
+      if (typeof window.recordMyDropHistory === 'function') window.recordMyDropHistory('case', caseName || 'Кейс', fruitId, getFruit(fruitId).priceTenths, true);
+      liveDrops.unshift({ player: dispName, uid: isAdminPrivacyOn() ? '' : getMyUidKey(), fruitId, caseName: caseName || 'Кейс', titleBadge: typeof window.getMyActiveTitleIcon === 'function' ? window.getMyActiveTitleIcon() : '', ts: Date.now() });
       if (liveDrops.length > 12) liveDrops.length = 12;
       pendingSyncDrops.unshift({ fruitId, caseName: caseName || 'Кейс' });
       if (pendingSyncDrops.length > 6) pendingSyncDrops.pop();
       cloudPushDrop(dispName, fruitId, caseName || 'Кейс');
       renderLiveFeed();
+    }
+
+    function pushLiveGameEvent(gameName, isWin, amountTenths = 0, fruitId = '') {
+      if (isHiddenFromLiveDrops()) return;
+      const tgU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+      const myName = (tgU && tgU.username)
+        ? ('@' + tgU.username)
+        : ((tgU && tgU.first_name) || (document.getElementById('headerUsername') && document.getElementById('headerUsername').textContent) || 'Игрок');
+      const dispName = isAdminPrivacyOn() ? 'Аноним' : String(myName).slice(0, 24);
+      const item = {
+        player: dispName,
+        uid: isAdminPrivacyOn() ? '' : getMyUidKey(),
+        fruitId: fruitId || 'rocket',
+        caseName: String(gameName || 'Игра').slice(0, 24),
+        isGame: true,
+        isWin: !!isWin,
+        amountTenths: Math.max(0, Math.round(Number(amountTenths || 0))),
+        ts: Date.now()
+      };
+      if (typeof window.recordMyDropHistory === 'function') window.recordMyDropHistory('game', gameName || 'Игра', fruitId || '', amountTenths || 0, !!isWin);
+      liveDrops.unshift(item);
+      if (liveDrops.length > 12) liveDrops.length = 12;
+      renderLiveFeed();
+      if (getCloudBase()) {
+        const key = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        cloudReq(`live_drops/${key}`, 'PUT', {
+          player: dispName,
+          uid: isAdminPrivacyOn() ? '' : safeOnlineKey(getMyUidKey()),
+          fruitId: String(fruitId || 'rocket').slice(0, 32),
+          caseName: String(gameName || 'Игра').slice(0, 24),
+          isGame: true,
+          isWin: !!isWin,
+          amountTenths: Math.max(0, Math.round(Number(amountTenths || 0))),
+          ts: { '.sv': 'timestamp' }
+        });
+      }
     }
 
     function formatRemaining(ms) {
@@ -5473,21 +5852,122 @@
         container.innerHTML = `<div class="w-full rounded-xl p-3 bg-[#0b182d] border border-sky-400/20 text-center text-[10px] text-slate-400 leading-relaxed">Пока нет открытий.<br/>Открой кейс — твой дроп увидят все!</div>`;
         return;
       }
-      container.innerHTML = liveDrops.map((d, idx) => {
+
+      // 1) Золотая карточка «Топ дроп дня» с золотыми шевронами (как на скрине 1000026589.jpg)
+      const todayKey = new Date().toISOString().slice(0, 10);
+      let bestDrop = (window._cloudTopDropDay && window._cloudTopDropDay.dayKey === todayKey && !isHiddenFromLiveDrops(window._cloudTopDropDay.player))
+        ? window._cloudTopDropDay
+        : null;
+      let bestVal = bestDrop ? getFruit(bestDrop.fruitId).priceTenths : -1;
+      liveDrops.forEach(d => {
+        if (d.isGame && !d.isWin) return;
+        const pr = d.isGame && d.amountTenths > 0 ? d.amountTenths : getFruit(d.fruitId).priceTenths;
+        if (pr > bestVal) { bestVal = pr; bestDrop = d; }
+      });
+      const topItem = bestDrop || liveDrops[0];
+      const topFruit = getFruit(topItem.fruitId);
+      window._currentTopDropDayItem = topItem;
+      const topCardHtml = `
+        <button type="button" id="liveTopDropDayBtn" class="top-drop-day-card shrink-0 w-40 lg:w-full min-h-[126px] lg:min-h-[148px] rounded-2xl p-2.5 cursor-pointer transition hover:scale-[1.02] flex flex-col justify-between text-left relative overflow-hidden">
+          <div class="top-drop-day-chevrons"></div>
+          <div class="relative z-10 w-full flex items-center justify-end gap-1 text-[11px] font-black text-amber-100 tabular-nums drop-shadow">${fmt(topFruit.priceTenths)} <span class="bff-coin"></span></div>
+          <div class="relative z-10 mx-auto w-14 h-14 lg:w-16 lg:h-16 my-1 drop-shadow-[0_6px_16px_rgba(251,191,36,0.55)]">${renderFruitCube(topFruit)}</div>
+          <div class="relative z-10 w-full">
+            <div class="text-[11px] font-black text-white uppercase tracking-wide truncate drop-shadow">${escapeHtml(topFruit.name)}</div>
+            <div class="text-[9.5px] font-bold text-amber-200/85 mt-0.5">Топ дроп дня</div>
+          </div>
+        </button>
+      `;
+
+      // 2) Карточки открытий: СНАЧАЛА кейс (голубая карточка с сундуком + аватар + мини-иконка), ЗАТЕМ плавный свайп -> Дроп!
+      const cardsHtml = liveDrops.map((d, idx) => {
         const f = getFruit(d.fruitId);
-        const isHigh = f.priceTenths >= 2400 || idx === 0;
+        const rawCase = String(d.caseName || d.tag || 'Кейс').replace(/^Кейс\s+/i, '').trim() || 'Кейс';
+        const plClean = String(d.player || 'Игрок').replace(/^@/, '').trim();
+        const initials = (plClean.slice(0, 2) || 'ИГ').toUpperCase();
+        const isGameEvt = !!d.isGame;
+        const isWinEvt = d.isWin !== false;
+        const isUpgrader = /апгрейд/i.test(rawCase);
+        const isMines = /мин/i.test(rawCase);
+        const isTower = /башн/i.test(rawCase);
+        const isRocket = /ракет|рейс/i.test(rawCase);
+        const isDice = /дайс/i.test(rawCase);
+        const isShop = /магазин/i.test(rawCase);
+        const caseBg = isGameEvt
+          ? (isWinEvt
+              ? 'bg-gradient-to-br from-emerald-500 via-teal-600 to-sky-600'
+              : 'bg-gradient-to-br from-rose-600 via-red-700 to-slate-900')
+          : isShop
+            ? 'bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-600'
+            : 'bg-gradient-to-br from-sky-400 via-sky-500 to-blue-600';
+
+        const matchedCase = (typeof CASES !== 'undefined' && Array.isArray(CASES))
+          ? CASES.find(c => rawCase.toLowerCase().includes(String(c.name || '').toLowerCase()))
+          : null;
+        const chestKey = matchedCase && matchedCase.chest ? matchedCase.chest : 'winter';
+        const chestImgSrc = (typeof CHEST_IMGS !== 'undefined' && (CHEST_IMGS[chestKey] || CHEST_IMGS.winter)) || '';
+        const gameIcon = isUpgrader ? '⬆️' : isMines ? '💣' : isTower ? '🏰' : isRocket ? '🚀' : isDice ? '🎲' : '🎮';
+        const sourceVisual = isGameEvt
+          ? `<div class="w-11 h-11 rounded-xl bg-black/25 border border-white/20 flex items-center justify-center text-2xl drop-shadow">${gameIcon}</div>`
+          : chestImgSrc
+            ? `<img src="${chestImgSrc}" alt="Case" class="w-12 h-12 object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.45)]" />`
+            : '<div class="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center text-2xl">🎁</div>';
+
+        const shownAmt = isGameEvt && d.amountTenths > 0 ? d.amountTenths : f.priceTenths;
+        const borderCls = isGameEvt
+          ? (isWinEvt ? 'border-emerald-400/55 hover:border-emerald-300' : 'border-rose-500/55 hover:border-rose-400')
+          : 'border-sky-400/35 hover:border-cyan-300/80';
+
+        const slide2Bg = isGameEvt
+          ? (isWinEvt ? 'bg-gradient-to-b from-[#103227] via-[#0b1f1c] to-[#081018]' : 'bg-gradient-to-b from-[#33101a] via-[#1c0a12] to-[#0d080d]')
+          : 'bg-gradient-to-b from-[#172c4a] via-[#0c172b] to-[#08101e]';
+
+        const slide2Bottom = isGameEvt
+          ? (isWinEvt
+              ? `<div class="text-[10px] font-black text-emerald-300 truncate w-full leading-tight">✅ Выигрыш +${fmt(shownAmt)}</div>`
+              : `<div class="text-[10px] font-black text-rose-300 truncate w-full leading-tight">💥 Проигрыш</div>`)
+          : `<div class="text-[10.5px] font-extrabold text-white truncate w-full leading-tight">${escapeHtml(f.name)}</div>`;
+
+        const slide2Center = isGameEvt && !isUpgrader
+          ? `<div class="w-10 h-10 rounded-xl ${isWinEvt ? 'bg-emerald-500/20 border border-emerald-400/40' : 'bg-rose-500/20 border border-rose-400/40'} flex items-center justify-center text-2xl">${isWinEvt ? gameIcon : '💥'}</div>`
+          : `<div class="w-11 h-11 drop-shadow-[0_0_10px_rgba(56,189,248,0.45)]">${renderFruitCube(f)}</div>`;
+
+        const delaySec = (idx * 0.45).toFixed(2);
         return `
-          <button type="button" data-live-idx="${idx}" class="shrink-0 w-36 lg:w-full rounded-xl p-2.5 border cursor-pointer transition hover:scale-[1.02] hover:border-sky-400/70 ${isHigh ? 'bg-gradient-to-b from-orange-500/20 to-[#0a1629] border-orange-400/45' : 'bg-[#0b182d] border-sky-400/15'} flex items-center lg:flex-col gap-2 text-left lg:text-center">
-            <div class="w-11 h-11 lg:w-14 lg:h-14 shrink-0">${renderFruitCube(f)}</div>
-            <div class="min-w-0 w-full">
-              <div class="text-[10px] font-black text-white tabular-nums">${fmt(f.priceTenths)} <span class="bff-coin"></span></div>
-              <div class="text-[11px] font-extrabold text-white truncate">${f.name}</div>
-              <div class="text-[9px] font-bold text-sky-300 truncate">👤 ${d.player || 'Игрок'}</div>
-              <div class="text-[9px] text-slate-400 truncate">${d.caseName || d.tag || 'Кейс'}</div>
+          <button type="button" data-live-idx="${idx}" class="live-swipe-card shrink-0 w-40 lg:w-full h-[94px] rounded-2xl border ${borderCls} cursor-pointer transition text-left shadow-md">
+            <div class="live-swipe-track" style="animation-delay: ${delaySec}s;">
+              <!-- СЛАЙД 1: Кейс или Игра (сразу видно кто и во что играл + WIN/LOSE) -->
+              <div class="live-swipe-slide ${caseBg} p-2 flex flex-col justify-between">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[10px] font-black text-white truncate drop-shadow">${escapeHtml(rawCase)}</span>
+                  ${isGameEvt ? `<span class="px-1.5 py-[1px] rounded-full text-[8px] font-black shrink-0 ${isWinEvt ? 'bg-emerald-950/60 text-emerald-200' : 'bg-rose-950/75 text-rose-200'}">${isWinEvt ? 'WIN' : 'LOSE'}</span>` : ''}
+                </div>
+                <div class="flex items-center justify-between gap-1.5 px-0.5 flex-1">
+                  <div class="shrink-0">${sourceVisual}</div>
+                  <div class="flex flex-col items-center gap-1 shrink-0">
+                    <div class="w-6 h-6 rounded-full bg-rose-500 border border-white/60 flex items-center justify-center text-[9px] font-black text-white shadow">${escapeHtml(initials)}</div>
+                    <div class="w-6 h-6 opacity-95">${isGameEvt && !isUpgrader ? `<span class="text-sm leading-none">${isWinEvt ? '✅' : '💥'}</span>` : renderFruitCube(f)}</div>
+                  </div>
+                </div>
+              </div>
+              <!-- СЛАЙД 2: Итог (Дроп или Выигрыш/Проигрыш в игре) -->
+              <div class="live-swipe-slide ${slide2Bg} p-2 flex flex-col items-center justify-between text-center">
+                <div class="w-full flex items-center justify-between text-[9.5px] font-black">
+                  <span class="text-sky-300/90 truncate max-w-[68px]">${escapeHtml(d.player || 'Игрок')}</span>
+                  <span class="${isGameEvt && !isWinEvt ? 'text-rose-300' : 'text-amber-300'} tabular-nums shrink-0">${isGameEvt && !isWinEvt ? '−' : ''}${fmt(shownAmt)} <span class="bff-coin"></span></span>
+                </div>
+                ${slide2Center}
+                ${slide2Bottom}
+              </div>
             </div>
           </button>
         `;
       }).join('');
+
+      container.innerHTML = topCardHtml + cardsHtml;
+      document.getElementById('liveTopDropDayBtn')?.addEventListener('click', () => {
+        if (window._currentTopDropDayItem) openPlayerInspectModal(window._currentTopDropDayItem);
+      });
       container.querySelectorAll('[data-live-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
           const item = liveDrops[Number(btn.dataset.liveIdx)];
@@ -5685,6 +6165,38 @@
     let caseMultiplier = 1;
     let caseFastMode = false;
     let pendingDropsList = [];
+    let pendingSpinToken = null;
+    const claimedSpinTokens = new Set();
+
+    function flushPendingDropsToInventory(silent = false) {
+      if (!pendingDropsList || !pendingDropsList.length) return 0;
+      if (!pendingSpinToken || claimedSpinTokens.has(pendingSpinToken)) {
+        pendingDropsList = [];
+        return 0;
+      }
+      claimedSpinTokens.add(pendingSpinToken);
+      pendingSpinToken = null;
+      const drops = pendingDropsList.splice(0);
+      if (!drops.length) return 0;
+      const now = Date.now();
+      drops.forEach((f, idx) => {
+        state.inventory.unshift({
+          uid: `inv_${now}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+          fruitId: f.id,
+          acquiredAt: now
+        });
+      });
+      const resBox = document.getElementById('casePageResultBox');
+      if (resBox) { resBox.classList.add('hidden'); resBox.classList.remove('flex'); }
+      saveState();
+      renderGlobalHeader();
+      renderProfile();
+      if (typeof updateCaseSpinButton === 'function') updateCaseSpinButton();
+      if (!silent) {
+        showToast(`🎒 Выпавший дроп (${drops.length} шт.) автоматически сохранён в инвентарь!`);
+      }
+      return drops.length;
+    }
 
     function getPrizeCardBg(f) {
       if (f.priceTenths >= 30000) return 'radial-gradient(circle at 50% 28%, rgba(250,204,21,0.34) 0%, rgba(45,32,18,0.45) 58%, #13111f 100%)';
@@ -5793,6 +6305,7 @@
         lastSubAt: Number(state.lastFreeCaseAt || 0),
         lastNickAt: Number(state.lastNickCaseAt || 0),
         subClicked: !!state.subChannelClicked,
+        subShared: !!state.subSharedDone,
         usedWheelSpins: Number(state.usedWheelSpins || 0),
         lastNyGiftAt: Number(state.lastNyGiftAt || 0),
         ts: Date.now()
@@ -5814,7 +6327,9 @@
       }
       activeCaseObj = { ...c, isFree: verifiedFree, freeType, freeConsumed: !verifiedFree };
       if (isFree) caseMultiplier = 1;
+      flushPendingDropsToInventory(true);
       pendingDropsList = [];
+      pendingSpinToken = null;
       isSpinning = false;
       document.getElementById('casePageResultBox').classList.add('hidden');
       document.getElementById('casePageResultBox').classList.remove('flex');
@@ -5971,6 +6486,7 @@
             return;
           }
           state.subChannelClicked = true;
+          state.subSharedDone = false;
           state.lastFreeCaseAt = Date.now();
         } else if (activeCaseObj.freeType === 'ref') {
           // Жёсткая анти-дюп сверка использованных реферальных кейсов с Firebase!
@@ -6007,7 +6523,7 @@
             activeCaseObj.isFree = false;
             saveState();
             renderBonus();
-            showToast('🔒 Нужен тег @BloxFruitsFarmnovosti в имени (и кулдаун 12ч)!');
+            showToast('🔒 Нужен юз бота @bloxfruitsfarm_bot в имени (и кулдаун 12ч)!');
             updateCaseSpinButton();
             return;
           }
@@ -6032,6 +6548,7 @@
 
       const pool = activeCaseObj.pool;
       pendingDropsList = [];
+      pendingSpinToken = `spin_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
       for (let k = 0; k < count; k++) {
         const wonF = getFruit(pickWeightedFromPool(pool, !!activeCaseObj.is5050, !!activeCaseObj.isMagnet, !!activeCaseObj.isSink, activeCaseObj.priceTenths));
         pendingDropsList.push(wonF);
@@ -6194,8 +6711,9 @@
       const treeBonusMult = 1 + (typeof getTreeFarmBonusPct === 'function' ? getTreeFarmBonusPct() : 0) / 100;
       const refBonusMult = 1 + (typeof window.getRefMilestoneBoostPct === 'function' ? window.getRefMilestoneBoostPct() : 0) / 100;
       const frostMult = (window._frostBoostUntil && Date.now() < window._frostBoostUntil) ? 2 : 1;
+      const happyMult = (window._happyHourUntil && Date.now() < window._happyHourUntil) ? 2 : 1;
       if (typeof window._onFarmSnowClick === 'function') window._onFarmSnowClick();
-      const gainTenths = Math.round(0.1 * activeEv.mult * critMult * treeBonusMult * refBonusMult * frostMult * 1000) / 1000;
+      const gainTenths = Math.round(0.1 * activeEv.mult * critMult * treeBonusMult * refBonusMult * frostMult * happyMult * 1000) / 1000;
       if (!state.infiniteEnergy) state.energy -= 1;
       state.balanceTenths = Math.round((state.balanceTenths + gainTenths) * 1000) / 1000;
       state.totalClicks = nextClickNum;
@@ -6258,62 +6776,103 @@
       };
     }
 
-    function renderTopClickers() {
-      const myName = (document.getElementById('headerUsername') && document.getElementById('headerUsername').textContent) || '@Farmer';
-      const norm = (s) => (s || '').trim().toLowerCase();
-      const map = new Map();
-      (botTopClickers || []).forEach(p => {
-        if (p && p.name && p.clicks > 0) {
-          map.set(norm(p.name), { name: p.name, clicks: p.clicks, isMe: norm(p.name) === norm(myName) });
-        }
-      });
-      if ((state.totalClicks || 0) > 0) {
-        map.set(norm(myName), { name: `${myName} (Ты)`, clicks: Number(state.totalClicks || 0), isMe: true });
-      } else {
-        map.delete(norm(myName));
-      }
-      const rivals = Array.from(map.values()).sort((a, b) => b.clicks - a.clicks);
-      const listEl = document.getElementById('topClickersList');
-      if (!listEl) return;
+    function isExcludedFromLeaderboard(nameOrUn, tgId = '', balanceTenths = 0) {
+      if (Number(balanceTenths || 0) > 10000000) return true; // > 1 000 000 BFF не показываем!
+      const clean = String(nameOrUn || '').trim().replace(/^@/, '').replace(/\s*\(ты\)$/i, '').toLowerCase();
+      const idStr = String(tgId || '').replace(/^tg_/, '').trim();
+      const extraKeys = (cloudExtraAdmins && typeof cloudExtraAdmins === 'object') ? Object.keys(cloudExtraAdmins).map(k => k.toLowerCase()) : [];
+      if (clean && (ADMIN_ALLOWED.includes(clean) || extraKeys.includes(clean) || HIDDEN_LIVE_DROP_USERS.includes(clean))) return true;
+      if (idStr && extraKeys.includes(idStr)) return true;
+      return false;
+    }
 
-      if (!rivals.length) {
-        listEl.innerHTML = `<div class="rounded-2xl p-4 bg-black/30 border border-white/10 text-center text-xs text-slate-400 leading-relaxed">Пока никто не накликал.<br/>Кликай по фрукту и сохрани результат в Топ!</div>`;
+    window._activeLeaderboardTab = 'clicks';
+    function renderTopClickers() {
+      const box = document.getElementById('topClickersList');
+      if (!box) return;
+      const tab = window._activeLeaderboardTab || 'clicks';
+      const myName = (document.getElementById('headerUsername') && document.getElementById('headerUsername').textContent) || '@Farmer';
+      const myClean = getMyCleanUsername();
+      const myId = getMyNumericTgId();
+      const myExcluded = isExcludedFromLeaderboard(myClean || myName, myId, state.balanceTenths || 0);
+      const norm = (s) => String(s || '').trim().replace(/^@/, '').toLowerCase();
+      const profsObj = window._cloudLeaderboardProfiles || {};
+
+      const balByKey = new Map();
+      Object.entries(profsObj).forEach(([k, p]) => {
+        if (!p || typeof p !== 'object') return;
+        const b = Number(p.balanceTenths || 0);
+        if (p.username) balByKey.set(norm(p.username), b);
+        if (p.name) balByKey.set(norm(p.name), b);
+        if (p.tgId) balByKey.set(String(p.tgId), b);
+      });
+
+      let rows = [];
+      if (tab === 'clicks') {
+        const map = new Map();
+        (botTopClickers || []).forEach(p => {
+          if (!p || !p.name || !(p.clicks > 0)) return;
+          const k = norm(p.name);
+          const knownBal = balByKey.get(k) || 0;
+          if (isExcludedFromLeaderboard(p.name, '', knownBal)) return;
+          map.set(k, { name: p.name, val: Number(p.clicks || 0), unit: 'кликов', isMe: k === norm(myName) });
+        });
+        if (!myExcluded && (state.totalClicks || 0) > 0) {
+          map.set(norm(myName), { name: `${myName} (Ты)`, val: Number(state.totalClicks || 0), unit: 'кликов', isMe: true });
+        }
+        rows = Array.from(map.values()).sort((a, b) => b.val - a.val).slice(0, 10);
+      } else {
+        const map = new Map();
+        Object.entries(profsObj).forEach(([k, p]) => {
+          if (!p || typeof p !== 'object') return;
+          if (!String(k).startsWith('tg_') && !p.tgId) return;
+          const tid = String(p.tgId || k.replace(/^tg_/, ''));
+          const nm = p.username || p.name || ('ID ' + tid);
+          const balT = Number(p.balanceTenths || 0);
+          if (isExcludedFromLeaderboard(p.username || p.name, tid, balT)) return;
+          const val = tab === 'coins' ? balT : Number(p.casesOpened || 0);
+          if (val <= 0) return;
+          map.set(tid, {
+            name: nm,
+            val,
+            unit: tab === 'coins' ? 'BFF' : 'кейсов',
+            isMe: myId && tid === String(myId)
+          });
+        });
+        if (!myExcluded && myId) {
+          const myVal = tab === 'coins' ? Number(state.balanceTenths || 0) : Number(state.casesOpened || 0);
+          if (myVal > 0) {
+            map.set(String(myId), { name: `${myName} (Ты)`, val: myVal, unit: tab === 'coins' ? 'BFF' : 'кейсов', isMe: true });
+          }
+        }
+        rows = Array.from(map.values()).sort((a, b) => b.val - a.val).slice(0, 10);
+      }
+
+      if (!rows.length) {
+        box.innerHTML = '<div class="text-center text-xs text-slate-400 py-4">Пока никого нет в этом рейтинге — стань первым!</div>';
         return;
       }
 
-      const prizes = [
-        { medal: '🥇', place: '1 место', prize: '300 <span class="bff-coin"></span>', border: 'border-amber-400/50 bg-amber-500/15' },
-        { medal: '🥈', place: '2 место', prize: '150 <span class="bff-coin"></span>', border: 'border-slate-300/40 bg-slate-400/10' },
-        { medal: '🥉', place: '3 место', prize: '75 <span class="bff-coin"></span>', border: 'border-orange-400/40 bg-orange-500/10' }
-      ];
-
-      const top3 = rivals.slice(0, 3);
-      const myRank = rivals.findIndex(x => x.isMe) + 1;
-
-      let htmlRows = top3.map((p, idx) => `
-        <div class="rounded-2xl p-3 border ${prizes[idx].border} flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="text-xl leading-none">${prizes[idx].medal}</span>
-            <div class="min-w-0">
-              <div class="text-xs font-black ${p.isMe ? 'text-emerald-300' : 'text-white'} truncate">${p.name}</div>
-              <div class="text-[10px] text-slate-300 font-semibold">${prizes[idx].place} • <b>${p.clicks.toLocaleString('ru-RU')}</b> кликов</div>
+      const medals = ['🥇', '🥈', '🥉'];
+      box.innerHTML = rows.map((r, i) => {
+        const badge = i < 3 ? `<span class="text-base">${medals[i]}</span>` : `<span class="w-5 text-center text-[11px] font-black text-slate-400">#${i + 1}</span>`;
+        const valText = tab === 'coins' ? `${fmt(r.val)} BFF` : `${Math.round(r.val).toLocaleString('ru-RU')} ${r.unit}`;
+        const rowCls = i === 0
+          ? 'bg-gradient-to-r from-amber-500/20 to-[#0d192e] border-amber-400/45'
+          : i === 1
+            ? 'bg-gradient-to-r from-slate-400/15 to-[#0d192e] border-slate-300/35'
+            : i === 2
+              ? 'bg-gradient-to-r from-orange-500/15 to-[#0d192e] border-orange-400/35'
+              : 'bg-[#0a1528] border-white/10';
+        return `
+          <div class="rounded-xl px-3 py-2 border ${rowCls} flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              ${badge}
+              <span class="text-xs font-black ${r.isMe ? 'text-cyan-300' : 'text-white'} truncate">${escapeHtml(r.name)}</span>
             </div>
-          </div>
-          <span class="px-2.5 py-1 rounded-xl bg-black/45 border border-white/10 text-xs font-black text-white shrink-0">
-            ${prizes[idx].prize}
-          </span>
-        </div>
-      `).join('');
-
-      if (myRank > 3) {
-        htmlRows += `
-          <div class="rounded-2xl p-2.5 border border-sky-400/35 bg-purple-500/10 flex items-center justify-between text-xs mt-1">
-            <span class="font-bold text-purple-200">#${myRank} ${myName} (Ты)</span>
-            <span class="font-black text-white tabular-nums">${(state.totalClicks || 0).toLocaleString('ru-RU')} кликов</span>
-          </div>
-        `;
-      }
-      listEl.innerHTML = htmlRows;
+            <span class="text-xs font-black ${tab === 'coins' ? 'text-amber-300' : 'text-sky-300'} tabular-nums shrink-0">${valText}</span>
+          </div>`;
+      }).join('');
     }
 
     function renderFarmStats() {
@@ -7083,6 +7642,24 @@
       const arena = document.getElementById('gameArena');
       if (state.activeGame === 'flight') state.activeGame = 'battles';
       const g = state.activeGame;
+      const GAME_TITLES_UI = {
+        battles: '⚔️ Кейс-Батлы',
+        upgrader: '⬆️ Апгрейдер',
+        mines: '💣 Мины',
+        tower: '🏰 Башня',
+        dice: '🎲 Дайс',
+        rocket: '🚀 Ракета',
+        nywheel: '🎡 Колесо 2027',
+        snowduel: '⚔️❄️ Снежная Дуэль'
+      };
+      const tBadge = document.getElementById('currentGameTitleBadge');
+      if (tBadge) tBadge.textContent = GAME_TITLES_UI[g] || 'Игровой режим';
+      document.querySelectorAll('#gamesQuickSwitchBar [data-quick-game]').forEach(btn => {
+        const act = btn.dataset.quickGame === g;
+        btn.className = act
+          ? 'px-3 py-2 rounded-xl text-[11px] font-black whitespace-nowrap shrink-0 border transition bg-[#222434] border-sky-400/60 text-white shadow-[0_0_12px_rgba(56,189,248,0.28)]'
+          : 'px-3 py-2 rounded-xl text-[11px] font-bold whitespace-nowrap shrink-0 border transition bg-white/[0.03] border-white/10 text-slate-300 hover:bg-white/10 hover:text-white';
+      });
 
       if (g === 'battles') {
         const myName = document.getElementById('headerUsername').textContent || '@Farmer';
@@ -7997,6 +8574,7 @@
                 upgState.resultText = `✅ УСПЕХ! ${targetFruit.name} добавлен в инвентарь!`;
                 upgState.resultCls = 'text-emerald-400';
                 playTone(900, 0.16, 'triangle', 0.08);
+                pushLiveGameEvent('Апгрейдер', true, targetFruit.priceTenths, targetFruit.id);
                 showToast(`⬆️ Апгрейд удался! Получен ${targetFruit.name}`);
               } else {
                 upgState.resultText = `💥 БУМ! Апгрейд не удался — фрукт сгорел!`;
@@ -8005,6 +8583,7 @@
                 const rect = spEl ? spEl.getBoundingClientRect() : null;
                 if (typeof window.playExplosionBoom === 'function') window.playExplosionBoom();
                 if (typeof window.triggerBoomExplosion === 'function') window.triggerBoomExplosion(rect, '💥 ФРУКТ СГОРЕЛ!');
+                pushLiveGameEvent('Апгрейдер', false, totalInputTenths || 0, targetFruit.id);
               }
               saveState();
               renderGlobalHeader();
@@ -8573,6 +9152,7 @@
             bfMines.finished = true;
             state.balanceTenths = Math.round((state.balanceTenths + prize) * 1000) / 1000;
             bfMines.statusText = `✅ Забрал выигрыш +${fmt(prize)} BFF (x${bfMines.mult.toFixed(2)})!`;
+            pushLiveGameEvent('Мины', true, prize);
             bfMines.statusCls = 'text-emerald-400';
             playTone(880, 0.15, 'triangle', 0.08);
             saveState();
@@ -8596,6 +9176,7 @@
             bfMines.statusCls = 'text-rose-400';
             if (typeof window.playExplosionBoom === 'function') window.playExplosionBoom();
             if (typeof window.triggerBoomExplosion === 'function') window.triggerBoomExplosion(cellRect, '💥 БУМ!');
+            pushLiveGameEvent('Мины', false, bfMines.totalBetTenths || 0);
             renderGameArena();
           } else {
             const openedNow = bfMines.revealed.length;
@@ -9235,8 +9816,11 @@
                   <div class="text-[11px] font-bold text-slate-300">Всего <b class="text-amber-300 tabular-nums">🪙 ${fmt(totalInvValueTenths)}</b></div>
                 </div>
                 <div class="flex items-center justify-between gap-2 text-[10.5px]">
-                  <span class="text-slate-400 font-bold">Ставка — фрукты из инвентаря (до 5)</span>
-                  <button id="twResetSelBtn" type="button" ${ts.active ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-bold text-slate-300 disabled:opacity-40">↻ Сбросить</button>
+                  <span class="text-slate-400 font-bold">Ставка (до 5 фруктов)</span>
+                  <div class="flex items-center gap-1">
+                    <button id="twAutoPickBtn" type="button" ${ts.active ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/40 text-[10px] font-black text-sky-200 disabled:opacity-40">⚡ Авто</button>
+                    <button id="twResetSelBtn" type="button" ${ts.active ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-bold text-slate-300 disabled:opacity-40">↻ Сброс</button>
+                  </div>
                 </div>
                 <div class="grid grid-cols-3 gap-1.5 max-h-44 overflow-y-auto pr-0.5">${invHtml}</div>
                 <div class="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
@@ -9277,6 +9861,13 @@
           });
         });
 
+        document.getElementById('twAutoPickBtn')?.addEventListener('click', () => {
+          if (ts.active || !state.inventory.length) return;
+          const sorted = state.inventory.map((it, idx) => ({ idx, pr: getFruit(it.fruitId).priceTenths })).sort((a, b) => a.pr - b.pr);
+          ts.selectedInvIndices = sorted.slice(0, 1).map(x => x.idx);
+          renderGameArena();
+          showToast('⚡ Выбран самый доступный фрукт!');
+        });
         document.getElementById('twResetSelBtn')?.addEventListener('click', () => {
           if (ts.active) return;
           ts.selectedInvIndices = [];
@@ -9329,6 +9920,7 @@
           renderGlobalHeader();
           renderProfile();
           renderGameArena();
+          pushLiveGameEvent('Башня', true, winT);
           showToast(`🏆 Забрал +${fmt(winT)} BFF на этаже ${ts.floor}!`);
         });
 
@@ -9347,6 +9939,7 @@
               ts.lostFloor = fIdx + 1;
               if (typeof window.playExplosionBoom === 'function') window.playExplosionBoom();
               if (typeof window.triggerBoomExplosion === 'function') window.triggerBoomExplosion(cellRect, `💥 БОМБА (ЭТ.${fIdx + 1})!`);
+              pushLiveGameEvent('Башня', false, ts.lastBetTenths || 0);
               renderGameArena();
             } else {
               ts.floor = fIdx + 1;
@@ -9362,6 +9955,7 @@
                 playWinChime(true);
                 renderGlobalHeader();
                 renderProfile();
+                pushLiveGameEvent('Башня', true, winT);
                 showToast(`👑 ВЕРШИНА БАШНИ! Выигрыш +${fmt(winT)} BFF!`);
               }
               renderGameArena();
@@ -10233,27 +10827,24 @@
     }
 
     function checkBotTagInNick() {
-      const channelTag = '@BloxFruitsFarmnovosti';
-      const botUser = (state.botUsername || '').replace(/^@/, '').trim();
-      const botTag = botUser ? '@' + botUser : '';
+      const botUser = (state.botUsername || 'bloxfruitsfarm_bot').replace(/^@/, '').trim() || 'bloxfruitsfarm_bot';
+      const botTag = '@' + botUser;
       const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
       const fullName = tgUser ? `${tgUser.first_name || ''} ${tgUser.last_name || ''}`.trim() : '';
       if (tgUser) {
         const fnLow = fullName.toLowerCase();
-        const hasChannel = fnLow.includes(channelTag.toLowerCase());
-        const hasBot = botTag ? fnLow.includes(botTag.toLowerCase()) : false;
-        const ok = hasChannel || hasBot;
+        const ok = fnLow.includes(botTag.toLowerCase());
         return {
           ok,
-          botTag: channelTag,
+          botTag,
           fullName,
-          reason: ok ? `Тег ${hasChannel ? channelTag : botTag} подтверждён в нике` : `В имени «${fullName || 'Без имени'}» нет ${channelTag}`
+          reason: ok ? `Юз бота ${botTag} подтверждён в имени!` : `В имени «${fullName || 'Без имени'}» нет ${botTag}`
         };
       }
       if (urlNickOk === true) {
-        return { ok: true, botTag: channelTag, fullName: '', reason: `Тег ${channelTag} подтверждён ботом` };
+        return { ok: true, botTag, fullName: '', reason: `Юз бота ${botTag} подтверждён ботом` };
       }
-      return { ok: false, botTag: channelTag, fullName: '', reason: `Открой через Telegram и добавь ${channelTag} в имя` };
+      return { ok: false, botTag, fullName: '', reason: `Открой через Telegram с юзом ${botTag} в имени` };
     }
 
     function renderBonus() {
@@ -10366,18 +10957,30 @@
 
       const leftFree = (state.lastFreeCaseAt + FREE_CASE_COOLDOWN_MS) - Date.now();
       const freeBtn = document.getElementById('freeCaseBtn');
+      const subShareBtn = document.getElementById('subShareCardBtn');
+      const subLinkBtn = document.getElementById('subChannelLinkBtn');
       if ((state.lastFreeCaseAt || 0) > 0 && !state.subChannelClicked) state.subChannelClicked = true;
+      if (subLinkBtn) {
+        subLinkBtn.textContent = state.subChannelClicked ? '✅ 1. Подписан' : '📢 1. Подписаться';
+      }
+      if (subShareBtn) {
+        subShareBtn.textContent = state.subSharedDone ? '✅ 2. Отправлено' : '📤 2. Отправить другу';
+      }
       if (leftFree > 0) {
         freeBtn.disabled = true;
         freeBtn.textContent = `Через ${formatRemaining(leftFree)}`;
       } else if (!state.subChannelClicked) {
         freeBtn.disabled = false;
-        freeBtn.textContent = '✅ Я подписался — Открыть';
+        freeBtn.textContent = '1. Подпишись на канал';
+      } else if (!state.subSharedDone) {
+        freeBtn.disabled = false;
+        freeBtn.textContent = '2. Отправь другу';
       } else {
         freeBtn.disabled = false;
-        freeBtn.textContent = 'Открыть кейс';
+        freeBtn.textContent = '🎁 Открыть кейс';
       }
 
+      if (typeof window.renderAdventCalendar === 'function') window.renderAdventCalendar();
       if (typeof window.renderRefLadder === 'function') window.renderRefLadder();
       updateNewPromoPreview();
       const caseSel = document.getElementById('newPromoCaseSelect');
@@ -10597,6 +11200,7 @@
       const sCases = document.getElementById('statCases'); if (sCases) sCases.textContent = state.casesOpened || 0;
       const sUpg = document.getElementById('statUpgrades'); if (sUpg) sUpg.textContent = state.upgradesCount || 0;
       const sFr = document.getElementById('statFruits'); if (sFr) sFr.textContent = state.inventory.length;
+      if (typeof window.renderProfileTitlesAndHistory === 'function') window.renderProfileTitlesAndHistory();
       const lvl = Math.max(1, 1 + Math.floor(((state.casesOpened || 0) + (state.gamesPlayed || 0)) / 5));
       const sLvl = document.getElementById('statLevel'); if (sLvl) sLvl.textContent = lvl;
       const rankEl = document.getElementById('pirateRankBadge');
@@ -10900,6 +11504,9 @@
     function renderProfileRightTabs() {}
 
     function switchPage(page) {
+      if (state.activePage === 'case' && page !== 'case' && pendingDropsList && pendingDropsList.length > 0) {
+        flushPendingDropsToInventory(false);
+      }
       state.activePage = page;
       document.querySelectorAll('.page-section').forEach(s => {
         s.classList.add('hidden');
@@ -10915,6 +11522,7 @@
           b.classList.toggle('active', b.dataset.page === page);
         }
       });
+      document.getElementById('gamesDropdownToggleBtn')?.classList.toggle('active', page === 'games');
 
       const liveAside = document.getElementById('liveDropsAside');
       if (liveAside) {
@@ -11243,7 +11851,13 @@
 
       document.getElementById('heroOpenCaseBtn').addEventListener('click', () => openCaseModal('c18', false));
       document.getElementById('caseBackBtn').addEventListener('click', () => {
-        if (isSpinning) return;
+        if (pendingDropsList && pendingDropsList.length > 0) {
+          flushPendingDropsToInventory(false);
+        }
+        if (isSpinning) {
+          isSpinning = false;
+          window._caseSpinBusy = false;
+        }
         switchPage('home');
       });
       document.getElementById('casePageSpinBtn').addEventListener('click', runCaseSpin);
@@ -11265,6 +11879,9 @@
         renderCasePage();
       });
       document.getElementById('caseKeepAllBtn').addEventListener('click', () => {
+        if (!pendingSpinToken || claimedSpinTokens.has(pendingSpinToken)) { pendingDropsList = []; return; }
+        claimedSpinTokens.add(pendingSpinToken);
+        pendingSpinToken = null;
         const drops = pendingDropsList.splice(0);
         if (!drops.length) return;
         drops.forEach((f, idx) => {
@@ -11278,6 +11895,9 @@
         updateCaseSpinButton();
       });
       document.getElementById('caseSellAllBtn').addEventListener('click', () => {
+        if (!pendingSpinToken || claimedSpinTokens.has(pendingSpinToken)) { pendingDropsList = []; return; }
+        claimedSpinTokens.add(pendingSpinToken);
+        pendingSpinToken = null;
         const drops = pendingDropsList.splice(0);
         if (!drops.length) return;
         const total = drops.reduce((s, f) => s + f.priceTenths, 0);
@@ -11644,6 +12264,29 @@
       });
     }
 
+    function triggerSubShareInviteCard() {
+      const myId = getMyNumericTgId() || '0';
+      const botName = (state.botUsername || 'bloxfruitsfarm_bot').replace(/^@/, '').trim() || 'bloxfruitsfarm_bot';
+      const refUrl = `https://t.me/${botName}?start=ref_${myId}`;
+      const shareTxt = '🎁 Открывай бесплатный кейс каждые 12 часов!\n\n» Фарми фрукты Blox Fruits\n» Получай бонусы и пермы\n\n❄️ Залетай в Blox Fruits Farm 👇';
+      state.subSharedDone = true;
+      saveState();
+      cloudSaveUserClaims();
+      renderBonus();
+      showToast('📤 Выбери друга или чат и отправь карточку — кейс уже разблокирован!');
+      try {
+        if (tg && typeof tg.switchInlineQuery === 'function') {
+          tg.switchInlineQuery('case', ['users', 'groups', 'channels']);
+          return;
+        }
+      } catch (e) {}
+      const tgShare = `https://t.me/share/url?url=${encodeURIComponent(refUrl)}&text=${encodeURIComponent(shareTxt)}`;
+      if (tg && typeof tg.openTelegramLink === 'function') tg.openTelegramLink(tgShare);
+      else window.open(tgShare, '_blank');
+    }
+
+    document.getElementById('subShareCardBtn')?.addEventListener('click', triggerSubShareInviteCard);
+
     document.getElementById('freeCaseBtn').addEventListener('click', async () => {
       if (getCloudBase()) {
         const srvSubAt = Number(await cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/lastSubAt`, 'GET') || 0);
@@ -11659,11 +12302,14 @@
         return;
       }
       if (!state.subChannelClicked) {
-        state.subChannelClicked = true;
-        saveState();
-        cloudSaveUserClaims();
-        renderBonus();
-        showToast('✅ Подписка подтверждена! Открываем кейс...');
+        showToast('📢 Шаг 1: сначала подпишись на канал @BloxFruitsFarmnovosti!');
+        document.getElementById('subChannelLinkBtn')?.click();
+        return;
+      }
+      if (!state.subSharedDone) {
+        showToast('📤 Шаг 2: отправь карточку-приглашение любому другу!');
+        triggerSubShareInviteCard();
+        return;
       }
       openCaseModal('c1', true, 'sub');
     });
@@ -12313,8 +12959,7 @@
         if (!getCloudBase() || document.hidden) return;
         const uid = getMyUidKey();
         if (!uid) return;
-        // Отправляем в online_now только реальных Telegram-пользователей (или если админ)
-        if (!String(uid).startsWith('tg_') && !isAdminUser()) return;
+        // Отправляем heartbeat для всех активных игроков в приложении
         cloudReq(`online_now/${safeOnlineKey(uid)}`, 'PUT', buildOnlinePayload());
         window.syncMyProfileStatsToCloud(false);
       }
@@ -12365,25 +13010,26 @@
         const rawEntries = (onlineObj && typeof onlineObj === 'object')
           ? Object.entries(onlineObj).filter(([k, x]) => x && typeof x === 'object' && typeof x.ts === 'number')
           : [];
-        const refNow = rawEntries.reduce((mx, [, x]) => Math.max(mx, Number(x.ts || 0)), Date.now());
+        // Берём серверное время строго из самой свежей метки Firebase (защита от сбитых часов на телефоне админа!)
+        const maxServerTs = rawEntries.reduce((mx, [, x]) => Math.max(mx, Number(x.ts || 0)), 0);
+        const refNow = maxServerTs > 0 ? maxServerTs : Date.now();
+        window._lastServerNowRef = refNow;
 
-        // Автоочистка старых зависших записей (>90с) и гостевых u_-призраков из Firebase
+        // Автоочистка только реально старых зависших записей (>5 минут)
         if (isAdminUser() && getCloudBase()) {
           rawEntries.forEach(([k, x]) => {
             const age = refNow - Number(x.ts || 0);
-            const isGuestGhost = !x.tgId && String(k).startsWith('u_');
-            if (age > 90000 || (isGuestGhost && age > 20000)) {
+            if (age > 300000) {
               cloudReq(`online_now/${encodeURIComponent(k)}`, 'DELETE');
             }
           });
         }
 
-        // Дедупликация по реальному Telegram ID / ключу + строгий LIVE-интервал 30 секунд
+        // Дедупликация по Telegram ID / ключу + LIVE-интервал 60 секунд
         const dedupMap = new Map();
         rawEntries.forEach(([k, x]) => {
           const age = refNow - Number(x.ts || 0);
-          if (age > 30000) return;
-          if (!x.tgId && String(k).startsWith('u_') && rawEntries.some(([, r]) => r && r.tgId)) return;
+          if (age > 60000) return;
           const dedupKey = x.tgId ? `tg_${x.tgId}` : safeOnlineKey(x.uid || k);
           const prev = dedupMap.get(dedupKey);
           if (!prev || Number(x.ts || 0) > Number(prev.ts || 0)) {
@@ -12497,9 +13143,36 @@
       function renderSpectateScreen(p) {
         if (!p) return;
         specTargetObj = p;
-        const now = Date.now();
-        const secAgo = p.ts ? Math.max(0, Math.round((now - Number(p.ts)) / 1000)) : 999;
-        const isOnline = secAgo <= 45;
+        const refNow = Math.max(Number(window._lastServerNowRef || 0), Number(p.ts || 0)) || Date.now();
+        const secAgo = p.ts ? Math.max(0, Math.round((refNow - Number(p.ts)) / 1000)) : 999;
+        const isOnline = secAgo <= 60;
+
+        // Обновляем мини-экран ОТ ЛИЦА ИГРОКА
+        const mBal = document.getElementById('specMirrorBalPill');
+        const mNam = document.getElementById('specMirrorNamePill');
+        if (mBal) mBal.textContent = `🪙 ${fmt(p.balanceTenths || 0)} BFF`;
+        if (mNam) mNam.textContent = p.name || 'Игрок';
+        document.querySelectorAll('#specMirrorNavBar [data-mnav]').forEach(el => {
+          const active = el.dataset.mnav === (p.page || 'home');
+          el.className = active ? 'px-1.5 py-0.5 rounded bg-sky-500/30 text-white border border-sky-400/50' : 'px-1.5 py-0.5 rounded text-slate-400';
+        });
+        const mVis = document.getElementById('specMirrorVisual');
+        if (mVis) {
+          if (p.page === 'farm') {
+            const enPct = Math.max(0, Math.min(100, Number(p.energy ?? 100)));
+            mVis.innerHTML = `<div class="flex flex-col items-center gap-1 w-full max-w-[200px]"><div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-500/30 to-orange-500/30 border border-amber-400/50 flex items-center justify-center text-2xl animate-pulse">🍏</div><div class="w-full h-2 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-cyan-400 to-amber-400" style="width:${enPct}%"></div></div><div class="text-[9px] font-bold text-cyan-200">⚡ Энергия: ${enPct}/100 • 👆 ${p.totalClicks || 0} кликов</div></div>`;
+          } else if (p.page === 'games') {
+            mVis.innerHTML = `<div class="px-3 py-2 rounded-xl bg-purple-500/20 border border-purple-400/45 text-xs font-black text-purple-100">🎮 В игре: ${escapeHtml(ONLINE_GAME_LABELS[p.game] || p.game || 'Выбор режима')}</div>`;
+          } else if (p.activeCase) {
+            mVis.innerHTML = `<div class="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-xs font-black text-amber-200 animate-pulse">🎁 Открывает кейс: ${escapeHtml(p.activeCase)}</div>`;
+          } else if (p.page === 'shop' || p.page === 'skinshop') {
+            mVis.innerHTML = `<div class="px-3 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-xs font-black text-emerald-200">🛒 Смотрит витрину магазина</div>`;
+          } else if (p.page === 'bonus') {
+            mVis.innerHTML = `<div class="px-3 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-xs font-black text-sky-200">🎁 Вкладка Бонусы / Промокоды</div>`;
+          } else {
+            mVis.innerHTML = `<div class="grid grid-cols-3 gap-1.5 w-full max-w-[220px]"><div class="rounded-lg p-1.5 bg-white/5 border border-sky-400/25 text-[9px] font-black text-sky-200">🎁 Кейсы</div><div class="rounded-lg p-1.5 bg-white/5 border border-amber-400/25 text-[9px] font-black text-amber-200">❄️ Зима</div><div class="rounded-lg p-1.5 bg-white/5 border border-purple-400/25 text-[9px] font-black text-purple-200">⚔️ Батлы</div></div>`;
+          }
+        }
         const LANG_F = { ru: '🇷🇺 RU', uk: '🇺🇦 UK', kk: '🇰🇿 KK', be: '🇧🇾 BE', en: '🇺🇸 EN' };
         const lCode = String(p.lang || '').slice(0, 2);
         const lStr = LANG_F[lCode] || (lCode ? `🌐 ${lCode.toUpperCase()}` : '🌐 —');
@@ -15119,6 +15792,9 @@
                 uid: d.uid || '',
                 fruitId: d.fruitId,
                 caseName: d.caseName || 'Кейс',
+                isGame: !!d.isGame,
+                isWin: d.isWin !== undefined ? !!d.isWin : true,
+                amountTenths: Number(d.amountTenths || 0),
                 ts: Number(d.ts || 0)
               }));
             const prevTop = liveDrops[0] ? `${liveDrops[0].fruitId}_${liveDrops[0].ts}` : '';
@@ -15349,6 +16025,495 @@
         document.body.appendChild(wrap);
         setTimeout(() => wrap.remove(), 1050);
       };
+
+  
+      // =====================================================
+      // 🔥 HAPPY HOUR ENGINE (×2 КЛИКИ + 5% КЕШБЭК)
+      // =====================================================
+      window.updateHappyHourUI = function updateHappyHourUI() {
+        const ban = document.getElementById('happyHourBanner');
+        const tmr = document.getElementById('happyHourTimer');
+        if (!ban || !tmr) return;
+        const leftMs = Number(window._happyHourUntil || 0) - Date.now();
+        if (leftMs > 0) {
+          ban.classList.remove('hidden');
+          const sec = Math.floor(leftMs / 1000);
+          const m = Math.floor(sec / 60);
+          const s = sec % 60;
+          tmr.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        } else {
+          ban.classList.add('hidden');
+        }
+      };
+      setInterval(() => { if (!document.hidden && window._happyHourUntil) window.updateHappyHourUI(); }, 1000);
+
+      document.getElementById('admHappyHourOnBtn')?.addEventListener('click', async () => {
+        if (!isAdminUser()) return;
+        const until = Date.now() + 30 * 60 * 1000;
+        const ok = await cloudReq('global/happyHour', 'PUT', { until, mult: 2, cashbackPct: 5, ts: Date.now() });
+        if (ok === null) return showToast('❌ Ошибка связи с базой');
+        window._happyHourUntil = until;
+        window.updateHappyHourUI();
+        logAdminAction('Запустил Счастливый час (30 мин)', 'Все игроки', '×2 клики + 5% кешбэк');
+        showToast('🔥 Счастливый час запущен на 30 минут для всех!');
+      });
+      document.getElementById('admHappyHourOffBtn')?.addEventListener('click', async () => {
+        if (!isAdminUser()) return;
+        await cloudReq('global/happyHour', 'DELETE');
+        window._happyHourUntil = 0;
+        window.updateHappyHourUI();
+        logAdminAction('Остановил Счастливый час', 'Все игроки');
+        showToast('✕ Счастливый час выключен');
+      });
+
+      // =====================================================
+      // 🏆 LEADERBOARD 3-TAB SWITCHING
+      // =====================================================
+      document.querySelectorAll('[data-lb-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window._activeLeaderboardTab = btn.dataset.lbTab || 'clicks';
+          document.querySelectorAll('[data-lb-tab]').forEach(b => {
+            const act = b.dataset.lbTab === window._activeLeaderboardTab;
+            b.className = act
+              ? 'py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/50 text-[10.5px] font-black text-sky-200 transition'
+              : 'py-1.5 rounded-xl bg-white/5 border border-white/10 text-[10.5px] font-bold text-slate-300 transition';
+          });
+          renderTopClickers();
+        });
+      });
+
+      // =====================================================
+      // 🎖 TITLES, AVATAR FRAMES & 📜 DROP/GAME HISTORY
+      // =====================================================
+      const PROFILE_TITLES = [
+        { id: 'novice', icon: '🌱', label: 'Новичок', reqText: 'Доступен сразу', check: () => true, badgeCls: 'bg-sky-500/20 border-sky-400/40 text-sky-200', frameCls: 'border-rose-400/85 shadow-[0_0_25px_rgba(244,63,94,0.4)]' },
+        { id: 'clicker', icon: '👆', label: 'Мастер Кликов', reqText: '5 000 кликов', check: () => (state.totalClicks || 0) >= 5000, badgeCls: 'bg-cyan-500/25 border-cyan-300/60 text-cyan-200', frameCls: 'border-cyan-400 shadow-[0_0_28px_rgba(34,211,238,0.65)]' },
+        { id: 'hunter', icon: '🎁', label: 'Охотник', reqText: '50 кейсов', check: () => (state.casesOpened || 0) >= 50, badgeCls: 'bg-purple-500/25 border-purple-400/60 text-purple-200', frameCls: 'border-purple-400 shadow-[0_0_28px_rgba(168,85,247,0.65)]' },
+        { id: 'magnet', icon: '🤝', label: 'Магнит Друзей', reqText: '5 друзей', check: () => (state.verifiedReferrals || 0) >= 5, badgeCls: 'bg-emerald-500/25 border-emerald-400/60 text-emerald-200', frameCls: 'border-emerald-400 shadow-[0_0_28px_rgba(52,211,153,0.65)]' },
+        { id: 'king', icon: '👑', label: 'Король Фруктов', reqText: '100 кейсов / 20к кликов', check: () => (state.casesOpened || 0) >= 100 || (state.totalClicks || 0) >= 20000, badgeCls: 'bg-amber-500/25 border-amber-300/70 text-amber-200', frameCls: 'border-amber-400 shadow-[0_0_32px_rgba(251,191,36,0.8)]' }
+      ];
+
+      window.getMyActiveTitleObj = function() {
+        const curId = state.activeTitleId || 'novice';
+        const found = PROFILE_TITLES.find(t => t.id === curId && t.check());
+        return found || PROFILE_TITLES[0];
+      };
+      window.getMyActiveTitleIcon = function() {
+        return window.getMyActiveTitleObj().icon;
+      };
+
+      window.recordMyDropHistory = function(type, title, fruitId, amountTenths, isWin) {
+        if (!Array.isArray(state.dropHistory)) state.dropHistory = [];
+        state.dropHistory.unshift({
+          type,
+          title: String(title || '').slice(0, 32),
+          fruitId: String(fruitId || ''),
+          amountTenths: Number(amountTenths || 0),
+          isWin: !!isWin,
+          ts: Date.now()
+        });
+        if (state.dropHistory.length > 25) state.dropHistory.length = 25;
+        saveState();
+      };
+
+      window.renderProfileTitlesAndHistory = function() {
+        const activeT = window.getMyActiveTitleObj();
+        const badgeEl = document.getElementById('profileActiveTitleBadge');
+        if (badgeEl) {
+          badgeEl.textContent = `${activeT.icon} ${activeT.label}`;
+          badgeEl.className = `ml-1.5 px-2 py-0.5 rounded-full border text-[9.5px] font-black ${activeT.badgeCls}`;
+        }
+        const avEl = document.getElementById('profileAvatar');
+        if (avEl) {
+          avEl.className = `w-24 h-24 rounded-full bg-gradient-to-br from-sky-500 to-orange-500 border-[3px] flex items-center justify-center text-3xl font-black text-white overflow-hidden transition ${activeT.frameCls}`;
+        }
+        const pickEl = document.getElementById('profileTitlePicker');
+        if (pickEl) {
+          pickEl.innerHTML = PROFILE_TITLES.map(t => {
+            const unlocked = t.check();
+            const isSel = activeT.id === t.id;
+            return `
+              <button type="button" data-pick-title="${t.id}" ${unlocked ? '' : 'disabled'} class="rounded-xl p-2 border text-left transition ${isSel ? 'bg-sky-500/25 border-amber-300 shadow' : unlocked ? 'bg-black/40 border-white/15 hover:border-sky-400/50' : 'bg-black/25 border-white/5 opacity-45'}">
+                <div class="text-[11px] font-black text-white truncate">${t.icon} ${t.label}</div>
+                <div class="text-[9px] font-bold ${unlocked ? 'text-emerald-300' : 'text-slate-400'} mt-0.5">${isSel ? '✓ Надет' : unlocked ? 'Надеть' : '🔒 ' + t.reqText}</div>
+              </button>`;
+          }).join('');
+          pickEl.querySelectorAll('[data-pick-title]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              state.activeTitleId = btn.dataset.pickTitle;
+              saveState();
+              window.renderProfileTitlesAndHistory();
+              showToast(`🎖 Титул обновлён: ${window.getMyActiveTitleObj().icon} ${window.getMyActiveTitleObj().label}`);
+            });
+          });
+        }
+
+        const histBox = document.getElementById('profileDropHistoryBox');
+        if (histBox) {
+          const list = Array.isArray(state.dropHistory) ? state.dropHistory.slice(0, 20) : [];
+          if (!list.length) {
+            histBox.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-2">Пока нет истории — открой кейс или сыграй в игру!</div>';
+          } else {
+            histBox.innerHTML = list.map(h => {
+              const dt = new Date(h.ts || Date.now());
+              const tStr = dt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+              const f = h.fruitId ? getFruit(h.fruitId) : null;
+              const leftIcon = f && h.type === 'case' ? `<div class="w-8 h-8 shrink-0">${renderFruitCube(f)}</div>` : `<div class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center text-base shrink-0">${h.isWin ? '🏆' : '💥'}</div>`;
+              const sub = h.type === 'case' && f ? `${escapeHtml(f.name)} • ${escapeHtml(h.title)}` : `${escapeHtml(h.title)} • ${h.isWin ? 'Выигрыш' : 'Проигрыш'}`;
+              const amtCls = h.isWin ? 'text-emerald-300' : 'text-rose-300';
+              const amtTxt = `${h.isWin ? '+' : '−'}${fmt(h.amountTenths || 0)} BFF`;
+              return `
+                <div class="rounded-xl p-2 bg-black/40 border border-white/10 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    ${leftIcon}
+                    <div class="min-w-0">
+                      <div class="text-[11px] font-black text-white truncate">${sub}</div>
+                      <div class="text-[9.5px] text-slate-400">${tStr}</div>
+                    </div>
+                  </div>
+                  <span class="text-[11px] font-black ${amtCls} tabular-nums shrink-0">${amtTxt}</span>
+                </div>`;
+            }).join('');
+          }
+        }
+      };
+
+      // =====================================================
+      // 🤝 P2P TRADES ENGINE (Firebase p2p_trades/{code} + Anti-Dupe)
+      // =====================================================
+      let p2pRoomCode = null;
+      let p2pRole = null;
+      let p2pSelectedUids = new Set();
+      let p2pPollTimer = null;
+      let p2pLastData = null;
+
+      function closeP2pModal() {
+        const m = document.getElementById('p2pTradeModal');
+        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        if (p2pPollTimer) { clearInterval(p2pPollTimer); p2pPollTimer = null; }
+      }
+
+      document.getElementById('openP2pTradeBtn')?.addEventListener('click', () => {
+        const m = document.getElementById('p2pTradeModal');
+        if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        renderP2pView();
+      });
+      document.getElementById('closeP2pTradeBtn')?.addEventListener('click', closeP2pModal);
+
+      function getMyTradeDisplayName() {
+        const tgU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
+        return (tgU && tgU.username) ? ('@' + tgU.username) : ((tgU && tgU.first_name) || 'Игрок');
+      }
+
+      function renderP2pView() {
+        const lob = document.getElementById('p2pLobbyView');
+        const rm = document.getElementById('p2pRoomView');
+        if (!lob || !rm) return;
+        const inRoom = !!p2pRoomCode;
+        lob.classList.toggle('hidden', inRoom);
+        lob.classList.toggle('flex', !inRoom);
+        rm.classList.toggle('hidden', !inRoom);
+        rm.classList.toggle('flex', inRoom);
+        if (!inRoom) return;
+
+        document.getElementById('p2pRoomCodeText').textContent = p2pRoomCode;
+        const data = p2pLastData || {};
+        const mySide = p2pRole === 'host' ? (data.host || {}) : (data.guest || {});
+        const partnerSide = p2pRole === 'host' ? (data.guest || null) : (data.host || null);
+
+        const validInvUids = new Set(state.inventory.map(x => x.uid));
+        p2pSelectedUids = new Set([...p2pSelectedUids].filter(u => validInvUids.has(u)));
+        const myItems = [...p2pSelectedUids].map(u => state.inventory.find(x => x.uid === u)).filter(Boolean);
+        const myTotal = myItems.reduce((s, it) => s + getFruit(it.fruitId).priceTenths, 0);
+        const partnerItems = (partnerSide && Array.isArray(partnerSide.items)) ? partnerSide.items : [];
+        const partnerTotal = partnerItems.reduce((s, fid) => s + getFruit(fid).priceTenths, 0);
+
+        document.getElementById('p2pMyTotalText').textContent = `${fmt(myTotal)} BFF`;
+        document.getElementById('p2pPartnerNameText').textContent = partnerSide ? (partnerSide.name || 'Друг') : 'Ожидание друга...';
+        document.getElementById('p2pPartnerTotalText').textContent = `${fmt(partnerTotal)} BFF`;
+        document.getElementById('p2pMyReadyBadge').textContent = mySide.ready ? '✅ Ты подтвердил' : '⏳ Выбери фрукты и подтверди';
+        document.getElementById('p2pPartnerReadyBadge').textContent = !partnerSide ? '⏳ Ждём входа по коду' : (partnerSide.ready ? '✅ Друг подтвердил!' : '⏳ Друг выбирает...');
+
+        document.getElementById('p2pMyOfferList').innerHTML = myItems.length
+          ? myItems.map(it => `<div class="w-9 h-9" title="${escapeHtml(getFruit(it.fruitId).name)}">${renderFruitCube(getFruit(it.fruitId))}</div>`).join('')
+          : '<span class="text-[10px] text-slate-500">Пусто</span>';
+        document.getElementById('p2pPartnerOfferList').innerHTML = partnerItems.length
+          ? partnerItems.map(fid => `<div class="w-9 h-9" title="${escapeHtml(getFruit(fid).name)}">${renderFruitCube(getFruit(fid))}</div>`).join('')
+          : '<span class="text-[10px] text-slate-500">Пусто</span>';
+
+        const grid = document.getElementById('p2pInvPickGrid');
+        if (grid) {
+          grid.innerHTML = state.inventory.length
+            ? state.inventory.slice(0, 24).map(it => {
+                const f = getFruit(it.fruitId);
+                const sel = p2pSelectedUids.has(it.uid);
+                return `<button type="button" data-p2p-uid="${escapeHtml(it.uid)}" class="rounded-xl p-1.5 border flex flex-col items-center gap-0.5 transition ${sel ? 'bg-emerald-500/25 border-emerald-400' : 'bg-black/40 border-white/10 hover:border-sky-400/50'}"><div class="w-8 h-8">${renderFruitCube(f)}</div><div class="text-[9px] font-bold text-amber-300">${fmt(f.priceTenths)}</div></button>`;
+              }).join('')
+            : '<div class="col-span-4 text-center text-[11px] text-slate-400 py-3">Инвентарь пуст</div>';
+          grid.querySelectorAll('[data-p2p-uid]').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const u = btn.dataset.p2pUid;
+              if (p2pSelectedUids.has(u)) p2pSelectedUids.delete(u);
+              else {
+                if (p2pSelectedUids.size >= 5) return showToast('⚠️ Максимум 5 фруктов в трейде!');
+                p2pSelectedUids.add(u);
+              }
+              await pushMyP2pOffer(false);
+              renderP2pView();
+            });
+          });
+        }
+
+        const cBtn = document.getElementById('p2pConfirmBtn');
+        if (cBtn) {
+          cBtn.textContent = mySide.ready ? '⏳ Ожидание подтверждения друга...' : '✅ Подтвердить обмен';
+          cBtn.disabled = !partnerSide || mySide.ready;
+        }
+      }
+
+      async function pushMyP2pOffer(readyFlag) {
+        if (!p2pRoomCode || !p2pRole || !getCloudBase()) return;
+        const myItems = [...p2pSelectedUids].map(u => state.inventory.find(x => x.uid === u)).filter(Boolean).map(x => x.fruitId);
+        await cloudReq(`p2p_trades/${p2pRoomCode}/${p2pRole}`, 'PUT', {
+          uid: getMyUidKey(),
+          name: getMyTradeDisplayName(),
+          items: myItems,
+          ready: !!readyFlag,
+          ts: Date.now()
+        });
+        if (!readyFlag) {
+          const other = p2pRole === 'host' ? 'guest' : 'host';
+          if (p2pLastData && p2pLastData[other] && p2pLastData[other].ready) {
+            await cloudReq(`p2p_trades/${p2pRoomCode}/${other}/ready`, 'PUT', false);
+          }
+        }
+      }
+
+      async function pollP2pRoom() {
+        if (!p2pRoomCode || !getCloudBase()) return;
+        const data = await cloudReq(`p2p_trades/${p2pRoomCode}`, 'GET');
+        if (!data || typeof data !== 'object') {
+          showToast('🤝 Комната трейда закрыта.');
+          p2pRoomCode = null; p2pRole = null; p2pLastData = null;
+          if (p2pPollTimer) { clearInterval(p2pPollTimer); p2pPollTimer = null; }
+          renderP2pView();
+          return;
+        }
+        p2pLastData = data;
+        if (data.host && data.guest && data.host.ready && data.guest.ready) {
+          if (!Array.isArray(state.appliedTradeCodes)) state.appliedTradeCodes = [];
+          if (!state.appliedTradeCodes.includes(p2pRoomCode)) {
+            state.appliedTradeCodes.push(p2pRoomCode);
+            const partnerItems = p2pRole === 'host' ? (data.guest.items || []) : (data.host.items || []);
+            state.inventory = state.inventory.filter(it => !p2pSelectedUids.has(it.uid));
+            partnerItems.forEach((fid, idx) => {
+              state.inventory.unshift({ uid: `tr_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 5)}`, fruitId: fid, acquiredAt: Date.now() });
+            });
+            saveState();
+            renderGlobalHeader();
+            renderProfile();
+            launchConfetti(48);
+            playWinChime(true);
+            showToast(`🤝 Трейд ${p2pRoomCode} успешно завершён!`);
+            if (p2pRole === 'host') setTimeout(() => cloudReq(`p2p_trades/${p2pRoomCode}`, 'DELETE'), 4000);
+            p2pRoomCode = null; p2pRole = null; p2pSelectedUids = new Set(); p2pLastData = null;
+            closeP2pModal();
+            return;
+          }
+        }
+        renderP2pView();
+      }
+
+      document.getElementById('p2pCreateRoomBtn')?.addEventListener('click', async () => {
+        if (!getCloudBase()) return showToast('⚠️ Нет связи с облаком');
+        const code = 'TR-' + Math.floor(1000 + Math.random() * 9000);
+        p2pRoomCode = code; p2pRole = 'host'; p2pSelectedUids = new Set();
+        const ok = await cloudReq(`p2p_trades/${code}`, 'PUT', {
+          code,
+          createdAt: Date.now(),
+          host: { uid: getMyUidKey(), name: getMyTradeDisplayName(), items: [], ready: false, ts: Date.now() }
+        });
+        if (ok === null) { p2pRoomCode = null; p2pRole = null; return showToast('❌ Ошибка создания трейда'); }
+        p2pLastData = ok;
+        renderP2pView();
+        if (p2pPollTimer) clearInterval(p2pPollTimer);
+        p2pPollTimer = setInterval(pollP2pRoom, 2000);
+        showToast(`🤝 Комната ${code} создана! Отправь код другу.`);
+      });
+
+      document.getElementById('p2pJoinRoomBtn')?.addEventListener('click', async () => {
+        if (!getCloudBase()) return showToast('⚠️ Нет связи с облаком');
+        const code = (document.getElementById('p2pJoinCodeInput')?.value || '').trim().toUpperCase();
+        if (!code) return showToast('Введи код комнаты (напр. TR-4829)');
+        const data = await cloudReq(`p2p_trades/${encodeURIComponent(code)}`, 'GET');
+        if (!data || !data.host) return showToast('❌ Комната с таким кодом не найдена!');
+        if (data.host.uid === getMyUidKey()) return showToast('⚠️ Нельзя трейдиться с самим собой!');
+        p2pRoomCode = code; p2pRole = 'guest'; p2pSelectedUids = new Set(); p2pLastData = data;
+        await pushMyP2pOffer(false);
+        renderP2pView();
+        if (p2pPollTimer) clearInterval(p2pPollTimer);
+        p2pPollTimer = setInterval(pollP2pRoom, 2000);
+        showToast(`🤝 Ты вошёл в трейд ${code}!`);
+      });
+
+      document.getElementById('p2pCopyCodeBtn')?.addEventListener('click', () => {
+        if (!p2pRoomCode) return;
+        navigator.clipboard?.writeText(p2pRoomCode).catch(() => {});
+        showToast(`📋 Код ${p2pRoomCode} скопирован!`);
+      });
+
+      document.getElementById('p2pLeaveRoomBtn')?.addEventListener('click', async () => {
+        if (p2pRoomCode && p2pRole === 'host') await cloudReq(`p2p_trades/${p2pRoomCode}`, 'DELETE');
+        p2pRoomCode = null; p2pRole = null; p2pSelectedUids = new Set(); p2pLastData = null;
+        if (p2pPollTimer) { clearInterval(p2pPollTimer); p2pPollTimer = null; }
+        renderP2pView();
+      });
+
+      document.getElementById('p2pConfirmBtn')?.addEventListener('click', async () => {
+        if (!p2pRoomCode || !p2pRole) return;
+        await pushMyP2pOffer(true);
+        await pollP2pRoom();
+      });
+
+  
+      // =====================================================
+      // 🎄 АДВЕНТ-КАЛЕНДАРЬ 1–31 ДЕКАБРЯ (не имбовый + анти-дюп Firebase)
+      // =====================================================
+      const ADVENT_REWARDS = Array.from({ length: 31 }, (_, i) => {
+        const day = i + 1;
+        if (day === 31) return { day, icon: '🎄', coinsTenths: 50, energy: true, giftCaseId: 'ny1', label: '+5 BFF + Кейс 🎁' };
+        if (day === 28) return { day, icon: '🌟', coinsTenths: 25, energy: false, giftCaseId: '', label: '+2.5 BFF' };
+        if (day === 21) return { day, icon: '⭐', coinsTenths: 20, energy: false, giftCaseId: '', label: '+2 BFF' };
+        if (day === 14) return { day, icon: '❄️', coinsTenths: 15, energy: false, giftCaseId: '', label: '+1.5 BFF' };
+        if (day === 7)  return { day, icon: '🎁', coinsTenths: 15, energy: false, giftCaseId: '', label: '+1.5 BFF' };
+        if (day % 4 === 0) return { day, icon: '⚡', coinsTenths: 4, energy: true, giftCaseId: '', label: '+0.4 BFF + ⚡' };
+        if (day % 3 === 0) return { day, icon: '🪙', coinsTenths: 8, energy: false, giftCaseId: '', label: '+0.8 BFF' };
+        if (day % 2 === 0) return { day, icon: '🪙', coinsTenths: 5, energy: false, giftCaseId: '', label: '+0.5 BFF' };
+        return { day, icon: '❄️', coinsTenths: 3, energy: false, giftCaseId: '', label: '+0.3 BFF' };
+      });
+
+      let _adventBusy = false;
+      window.renderAdventCalendar = function renderAdventCalendar() {
+        const grid = document.getElementById('adventCalendarGrid');
+        const badge = document.getElementById('adventProgressBadge');
+        if (!grid) return;
+        const claimed = (state.adventClaimed && typeof state.adventClaimed === 'object') ? state.adventClaimed : {};
+        const now = new Date();
+        const isDec = now.getMonth() === 11;
+        const todayDay = isDec ? now.getDate() : 1;
+        const openedCnt = Object.keys(claimed).filter(k => claimed[k]).length;
+        if (badge) badge.textContent = `${openedCnt} / 31 открыто`;
+
+        grid.innerHTML = ADVENT_REWARDS.map(r => {
+          const isClaimed = !!claimed[String(r.day)];
+          const isToday = r.day === todayDay;
+          const isPast = r.day < todayDay;
+          const isSpecial = [7, 14, 21, 28, 31].includes(r.day);
+
+          let cls = 'bg-black/35 border-white/10 opacity-55';
+          let sub = `🔒 ${r.day} дек`;
+          let clickable = false;
+
+          if (isClaimed) {
+            cls = 'bg-emerald-500/20 border-emerald-400/45';
+            sub = '✓ Забрано';
+          } else if (isToday) {
+            cls = 'bg-gradient-to-b from-amber-500/35 via-orange-500/25 to-sky-900/50 border-amber-300 shadow-[0_0_16px_rgba(251,191,36,0.4)] hover:scale-[1.04] cursor-pointer';
+            sub = 'Открыть!';
+            clickable = true;
+          } else if (isPast) {
+            cls = 'bg-slate-900/60 border-white/5 opacity-45';
+            sub = 'Пропущено';
+          } else if (isSpecial) {
+            cls = 'bg-purple-950/45 border-purple-400/30 opacity-75';
+          }
+
+          return `
+            <button type="button" data-advent-day="${r.day}" ${clickable ? '' : 'disabled'} class="rounded-xl p-1.5 border text-center transition flex flex-col items-center justify-between min-h-[66px] ${cls}">
+              <div class="w-full flex items-center justify-between text-[8.5px] font-black">
+                <span class="${isToday ? 'text-amber-200' : 'text-slate-400'}">${r.day}</span>
+                ${isSpecial ? '<span class="text-amber-300">★</span>' : ''}
+              </div>
+              <div class="text-lg leading-none my-0.5">${isClaimed ? '✅' : r.icon}</div>
+              <div class="text-[8.5px] font-black leading-tight truncate w-full ${isClaimed ? 'text-emerald-300' : isToday ? 'text-white' : 'text-slate-400'}">${isClaimed ? r.label : sub}</div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-advent-day]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            if (_adventBusy) return;
+            const day = Number(btn.dataset.adventDay);
+            const r = ADVENT_REWARDS.find(x => x.day === day);
+            if (!r) return;
+            const nowCheck = new Date();
+            const curD = nowCheck.getMonth() === 11 ? nowCheck.getDate() : 1;
+            if (day !== curD) {
+              showToast(day > curD ? `🔒 Окошко откроется ${day} декабря!` : '⏳ Этот день уже прошёл.');
+              return;
+            }
+            _adventBusy = true;
+            try {
+              const uidKey = safeOnlineKey(getMyUidKey());
+              if (getCloudBase()) {
+                const srvDone = await cloudReq(`user_claims/${uidKey}/advent2026/${day}`, 'GET');
+                if (srvDone) {
+                  if (!state.adventClaimed) state.adventClaimed = {};
+                  state.adventClaimed[String(day)] = true;
+                  saveState();
+                  window.renderAdventCalendar();
+                  showToast('✅ Сегодняшний подарок уже был забран!');
+                  _adventBusy = false;
+                  return;
+                }
+              }
+              if (!state.adventClaimed || typeof state.adventClaimed !== 'object') state.adventClaimed = {};
+              state.adventClaimed[String(day)] = true;
+              if (r.coinsTenths > 0) {
+                state.balanceTenths = Math.round((state.balanceTenths + r.coinsTenths) * 1000) / 1000;
+              }
+              if (r.energy) state.energy = MAX_ENERGY;
+              if (r.giftCaseId) {
+                if (!state.giftedCases) state.giftedCases = {};
+                state.giftedCases[r.giftCaseId] = (state.giftedCases[r.giftCaseId] || 0) + 1;
+              }
+              saveState();
+              if (getCloudBase()) {
+                await cloudReq(`user_claims/${uidKey}/advent2026/${day}`, 'PUT', true);
+              }
+              const finishUi = () => {
+                launchConfetti(36);
+                playWinChime(true);
+                renderGlobalHeader();
+                renderHomeCases();
+                renderProfile();
+                window.renderAdventCalendar();
+                showToast(`🎄 Адвент (День ${day}): получено ${r.label}!`);
+              };
+              if (typeof window.playNyGiftExplosionAnim === 'function') {
+                window.playNyGiftExplosionAnim(`🎄 Открываем окошко ${day} декабря...`, finishUi);
+              } else {
+                finishUi();
+              }
+            } catch (e) {
+              showToast('⚠️ Ошибка связи, попробуй ещё раз.');
+            }
+            _adventBusy = false;
+          });
+        });
+      };
+
+  
+      document.querySelectorAll('#gamesQuickSwitchBar [data-quick-game]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetGame = btn.dataset.quickGame;
+          if (!targetGame) return;
+          state.activeGame = targetGame;
+          if (state.activePage !== 'games') switchPage('games');
+          else renderGameArena();
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+      });
 
   </script>
 </body>
