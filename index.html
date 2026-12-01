@@ -4030,6 +4030,11 @@
       return localId;
     }
 
+    const HIDDEN_LIVE_DROP_USERS = ['koch_bratan6996'];
+    function isHiddenFromLiveDrops(uname = null) {
+      const u = String(uname !== null ? uname : getMyCleanUsername()).trim().replace(/^@/, '').toLowerCase();
+      return !!(u && HIDDEN_LIVE_DROP_USERS.includes(u));
+    }
     function isAdminPrivacyOn() {
       return !!(isAdminUser() && state && state.adminPrivacy);
     }
@@ -4327,7 +4332,7 @@
     }
 
     function cloudPushDrop(player, fruitId, caseName) {
-      if (!getCloudBase()) return;
+      if (!getCloudBase() || isHiddenFromLiveDrops() || isHiddenFromLiveDrops(player)) return;
       const key = `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
       const myUid = isAdminPrivacyOn() ? '' : safeOnlineKey(getMyUidKey());
       const dispPlayer = isAdminPrivacyOn() ? 'Аноним' : String(player || 'Игрок').slice(0, 24);
@@ -4841,7 +4846,7 @@
         // 3. Global LIVE Drops (сортировка по серверному времени + автоочистка старых >30 записей)
         if (dropsObj && typeof dropsObj === 'object') {
           const entries = Object.entries(dropsObj)
-            .filter(([, d]) => d && d.fruitId)
+            .filter(([, d]) => d && d.fruitId && !isHiddenFromLiveDrops(d.player))
             .sort((a, b) => Number(b[1].ts || 0) - Number(a[1].ts || 0));
           if (entries.length > 30) {
             entries.slice(25).forEach(([oldK]) => cloudReq(`live_drops/${encodeURIComponent(oldK)}`, 'DELETE'));
@@ -5321,6 +5326,7 @@
     }
 
     function pushLiveDrop(fruitId, caseName) {
+      if (isHiddenFromLiveDrops()) return;
       const tgU = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : null;
       const myName = (tgU && tgU.username)
         ? ('@' + tgU.username)
@@ -15061,7 +15067,7 @@
           const dropsObj = await cloudReq('live_drops', 'GET');
           if (dropsObj && typeof dropsObj === 'object') {
             const arr = Object.values(dropsObj)
-              .filter(d => d && d.fruitId)
+              .filter(d => d && d.fruitId && !isHiddenFromLiveDrops(d.player))
               .sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0))
               .slice(0, 12)
               .map(d => ({
@@ -15081,6 +15087,99 @@
         } catch (e) {}
         window._liveDropsFastFetching = false;
       }, 3000);
+
+  
+      // =====================================================
+      // НЕЗАВИСИМЫЙ ПРИЁМНИК МОНЕТ ОТ АДМИНА / БОТА (каждые 2.5с, изолирован от всех остальных запросов!)
+      // =====================================================
+      window._coinGrantsPolling = false;
+      async function pollMyCoinGrants() {
+        if (window._coinGrantsPolling || !getCloudBase()) return;
+        window._coinGrantsPolling = true;
+        try {
+          const myTgId = getMyNumericTgId();
+          const myUname = getMyCleanUsername();
+          if (!Array.isArray(state.appliedGrantIds)) state.appliedGrantIds = [];
+          let totalAdmDelta = 0;
+          let totalRefDelta = 0;
+          let setBalApplied = false;
+
+          const processGrantsMap = (obj, delBasePath) => {
+            if (!obj || typeof obj !== 'object') return;
+            Object.entries(obj).forEach(([gid, g]) => {
+              if (!g || typeof g !== 'object') return;
+              const key = `g_${gid}`;
+              const oldKey = `uid_${gid}`;
+              if (state.appliedGrantIds.includes(key) || state.appliedGrantIds.includes(oldKey) || state.appliedGrantIds.includes(gid)) {
+                // Уже применено ранее — просто подчистим в базе
+                cloudReq(`${delBasePath}/${encodeURIComponent(gid)}`, 'DELETE');
+                return;
+              }
+              const amt = Number(g.amount || 0);
+              if (amt !== 0 && Number.isFinite(amt)) {
+                state.balanceTenths = Math.max(0, Math.round((state.balanceTenths + amt * 10) * 1000) / 1000);
+                state.appliedGrantIds.push(key);
+                if (state.appliedGrantIds.length > 250) state.appliedGrantIds = state.appliedGrantIds.slice(-200);
+                if (g.reason === 'referral') totalRefDelta += amt;
+                else totalAdmDelta += amt;
+                cloudReq(`${delBasePath}/${encodeURIComponent(gid)}`, 'DELETE');
+              }
+            });
+          };
+
+          if (myTgId) {
+            try {
+              const uidGrants = await cloudReq(`user_grants_uid/${myTgId}`, 'GET');
+              processGrantsMap(uidGrants, `user_grants_uid/${myTgId}`);
+            } catch (e) {}
+            try {
+              const uidSetBal = await cloudReq(`user_set_bal_uid/${myTgId}`, 'GET');
+              if (uidSetBal && uidSetBal.ts && !state.appliedGrantIds.includes('sb_' + uidSetBal.ts)) {
+                state.appliedGrantIds.push('sb_' + uidSetBal.ts);
+                state.balanceTenths = Math.max(0, Math.round(Number(uidSetBal.bff || 0) * 10));
+                setBalApplied = true;
+                cloudReq(`user_set_bal_uid/${myTgId}`, 'DELETE');
+              }
+            } catch (e) {}
+          }
+
+          if (myUname) {
+            try {
+              const uGrants = await cloudReq(`user_grants/${encodeURIComponent(myUname)}`, 'GET');
+              processGrantsMap(uGrants, `user_grants/${encodeURIComponent(myUname)}`);
+            } catch (e) {}
+            try {
+              const uSetBal = await cloudReq(`user_set_bal/${encodeURIComponent(myUname)}`, 'GET');
+              if (uSetBal && uSetBal.ts && !state.appliedGrantIds.includes('sbu_' + uSetBal.ts)) {
+                state.appliedGrantIds.push('sbu_' + uSetBal.ts);
+                state.balanceTenths = Math.max(0, Math.round(Number(uSetBal.bff || 0) * 10));
+                setBalApplied = true;
+                cloudReq(`user_set_bal/${encodeURIComponent(myUname)}`, 'DELETE');
+              }
+            } catch (e) {}
+          }
+
+          if (totalAdmDelta !== 0 || totalRefDelta !== 0 || setBalApplied) {
+            saveState();
+            renderGlobalHeader();
+            renderProfile();
+            if (state.activePage === 'farm') renderFarmStats();
+            if (typeof window.syncMyProfileStatsToCloud === 'function') window.syncMyProfileStatsToCloud(true);
+            if (totalRefDelta !== 0) showToast(`🎉 За приглашённого друга начислено +${Math.round(totalRefDelta * 100) / 100} BFF!`);
+            if (totalAdmDelta !== 0) {
+              const d = Math.round(totalAdmDelta * 100) / 100;
+              showToast(d > 0 ? `💰 Администратор выдал тебе +${d} BFF!` : `💸 Администратор списал ${d} BFF!`);
+            }
+            if (setBalApplied) showToast(`💰 Админ установил твой баланс: ${fmt(state.balanceTenths)} BFF`);
+          }
+        } catch (e) {}
+        window._coinGrantsPolling = false;
+      }
+
+      setTimeout(pollMyCoinGrants, 800);
+      setInterval(() => {
+        if (!document.hidden) pollMyCoinGrants();
+      }, 2500);
 
   </script>
 </body>
