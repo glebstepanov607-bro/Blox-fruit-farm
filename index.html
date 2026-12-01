@@ -1848,12 +1848,6 @@
                 У кого больше всех кликов — забирает <b class="text-amber-300">300 <span class="bff-coin"></span></b>! Призы выдаются за 3 призовых места.
               </p>
 
-              <!-- Переключатель Лидерборда: Клики / Богачи BFF / Кейсы -->
-              <div class="grid grid-cols-3 gap-1.5 mb-2">
-                <button type="button" data-lb-tab="clicks" class="py-1.5 rounded-xl bg-sky-500/25 border border-sky-400/50 text-[10.5px] font-black text-sky-200 transition">👆 Клики</button>
-                <button type="button" data-lb-tab="coins" class="py-1.5 rounded-xl bg-white/5 border border-white/10 text-[10.5px] font-bold text-slate-300 transition">💰 По BFF</button>
-                <button type="button" data-lb-tab="cases" class="py-1.5 rounded-xl bg-white/5 border border-white/10 text-[10.5px] font-bold text-slate-300 transition">🎁 По кейсам</button>
-              </div>
               <!-- 3 Prize Places List -->
               <div id="topClickersList" class="flex flex-col gap-2"></div>
             </div>
@@ -2396,6 +2390,21 @@
             <button id="openP2pTradeBtn" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:brightness-110 text-slate-950 text-[10.5px] font-black uppercase shadow transition">🤝 P2P-Трейд</button>
           </div>
           <div id="profileTitlePicker" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+        </div>
+
+        <!-- 🏆 РЕЙТИНГ ИГРОКОВ (По BFF и По кейсам — отдельно от кликов!) -->
+        <div class="rounded-2xl p-4 bg-[#0b182d]/90 border border-amber-400/35 flex flex-col gap-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-black uppercase text-amber-300">🏆 Рейтинг игроков</div>
+            <button id="refreshRichLbBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-black text-amber-200">↻ Обновить</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" data-rich-lb-tab="coins" class="py-1.5 rounded-xl bg-amber-500/25 border border-amber-400/55 text-[11px] font-black text-amber-200 transition">💰 Топ по BFF</button>
+            <button type="button" data-rich-lb-tab="cases" class="py-1.5 rounded-xl bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300 transition">🎁 Топ по кейсам</button>
+          </div>
+          <div id="profileRichLeaderboardBox" class="flex flex-col gap-1.5 max-h-60 overflow-y-auto text-xs">
+            <div class="text-[11px] text-slate-400 text-center py-2">Загрузка рейтинга...</div>
+          </div>
         </div>
 
         <!-- 📜 ИСТОРИЯ ОТКРЫТИЙ И ИГР (последние 20) -->
@@ -4327,8 +4336,11 @@
     async function cloudReq(path, method = 'GET', bodyObj = undefined) {
       const base = getCloudBase();
       if (!base) return null;
+      const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 7000) : null;
       try {
-        const opts = { method };
+        const opts = { method, cache: 'no-store' };
+        if (ctrl) opts.signal = ctrl.signal;
         if (bodyObj !== undefined) {
           opts.headers = { 'Content-Type': 'application/json' };
           opts.body = JSON.stringify(bodyObj);
@@ -4338,6 +4350,8 @@
         return await res.json();
       } catch (e) {
         return null;
+      } finally {
+        if (timer) clearTimeout(timer);
       }
     }
 
@@ -4827,6 +4841,7 @@
         if (pubProfsObj && typeof pubProfsObj === 'object') {
           window._cloudLeaderboardProfiles = pubProfsObj;
           if (state.activePage === 'farm') renderTopClickers();
+          if (state.activePage === 'profile') renderProfileRichLeaderboard();
         }
 
         // 1. Global Reset Epoch, Extra Admins & Global Disco Mode
@@ -5056,6 +5071,12 @@
             if (Number(cloudClaims.usedRef || 0) > (state.usedReferralCases || 0)) { state.usedReferralCases = Number(cloudClaims.usedRef); claimsUpdated = true; }
             if (Number(cloudClaims.lastSubAt || 0) > (state.lastFreeCaseAt || 0)) { state.lastFreeCaseAt = Number(cloudClaims.lastSubAt); claimsUpdated = true; }
             if ((cloudClaims.subClicked || Number(cloudClaims.lastSubAt || 0) > 0) && !state.subChannelClicked) { state.subChannelClicked = true; claimsUpdated = true; }
+            const srvSharedAt = Number(cloudClaims.subSharedAt || 0);
+            const verifiedShare = srvSharedAt > Number(state.lastFreeCaseAt || 0);
+            if (!!state.subSharedDone !== verifiedShare) {
+              state.subSharedDone = verifiedShare;
+              claimsUpdated = true;
+            }
             if (Number(cloudClaims.lastNickAt || 0) > (state.lastNickCaseAt || 0)) { state.lastNickCaseAt = Number(cloudClaims.lastNickAt); claimsUpdated = true; }
             if (Number(cloudClaims.lastNyGiftAt || 0) > (state.lastNyGiftAt || 0)) { state.lastNyGiftAt = Number(cloudClaims.lastNyGiftAt); claimsUpdated = true; }
             if (Number(cloudClaims.usedWheelSpins || 0) > (state.usedWheelSpins || 0)) { state.usedWheelSpins = Number(cloudClaims.usedWheelSpins); claimsUpdated = true; }
@@ -5263,6 +5284,7 @@
             : [];
           botTopClickers = topArr;
           if (state.activePage === 'farm') renderTopClickers();
+          if (state.activePage === 'profile') renderProfileRichLeaderboard();
         }
 
         // 5. Global Waiting & Active Battles (real-time 2-4 player sync!)
@@ -6473,8 +6495,24 @@
         }
         if (activeCaseObj.freeType === 'sub') {
           if (getCloudBase()) {
-            const srvSubAt = Number(await cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/lastSubAt`, 'GET') || 0);
+            const uidK = safeOnlineKey(getMyUidKey());
+            const [srvSubAtRaw, srvSharedAtRaw] = await Promise.all([
+              cloudReq(`user_claims/${uidK}/lastSubAt`, 'GET'),
+              cloudReq(`user_claims/${uidK}/subSharedAt`, 'GET')
+            ]);
+            const srvSubAt = Number(srvSubAtRaw || 0);
+            const srvSharedAt = Number(srvSharedAtRaw || 0);
             if (srvSubAt > (state.lastFreeCaseAt || 0)) state.lastFreeCaseAt = srvSubAt;
+            state.subSharedDone = srvSharedAt > Number(state.lastFreeCaseAt || 0);
+          }
+          if (!state.subSharedDone) {
+            activeCaseObj.isFree = false;
+            saveState();
+            renderBonus();
+            window._caseSpinBusy = false;
+            showToast('🔒 Сначала реально отправь карточку-приглашение другу в чат!');
+            updateCaseSpinButton();
+            return;
           }
           if (((state.lastFreeCaseAt || 0) + FREE_CASE_COOLDOWN_MS) > Date.now()) {
             activeCaseObj.isFree = false;
@@ -6786,11 +6824,9 @@
       return false;
     }
 
-    window._activeLeaderboardTab = 'clicks';
     function renderTopClickers() {
       const box = document.getElementById('topClickersList');
       if (!box) return;
-      const tab = window._activeLeaderboardTab || 'clicks';
       const myName = (document.getElementById('headerUsername') && document.getElementById('headerUsername').textContent) || '@Farmer';
       const myClean = getMyCleanUsername();
       const myId = getMyNumericTgId();
@@ -6807,56 +6843,26 @@
         if (p.tgId) balByKey.set(String(p.tgId), b);
       });
 
-      let rows = [];
-      if (tab === 'clicks') {
-        const map = new Map();
-        (botTopClickers || []).forEach(p => {
-          if (!p || !p.name || !(p.clicks > 0)) return;
-          const k = norm(p.name);
-          const knownBal = balByKey.get(k) || 0;
-          if (isExcludedFromLeaderboard(p.name, '', knownBal)) return;
-          map.set(k, { name: p.name, val: Number(p.clicks || 0), unit: 'кликов', isMe: k === norm(myName) });
-        });
-        if (!myExcluded && (state.totalClicks || 0) > 0) {
-          map.set(norm(myName), { name: `${myName} (Ты)`, val: Number(state.totalClicks || 0), unit: 'кликов', isMe: true });
-        }
-        rows = Array.from(map.values()).sort((a, b) => b.val - a.val).slice(0, 10);
-      } else {
-        const map = new Map();
-        Object.entries(profsObj).forEach(([k, p]) => {
-          if (!p || typeof p !== 'object') return;
-          if (!String(k).startsWith('tg_') && !p.tgId) return;
-          const tid = String(p.tgId || k.replace(/^tg_/, ''));
-          const nm = p.username || p.name || ('ID ' + tid);
-          const balT = Number(p.balanceTenths || 0);
-          if (isExcludedFromLeaderboard(p.username || p.name, tid, balT)) return;
-          const val = tab === 'coins' ? balT : Number(p.casesOpened || 0);
-          if (val <= 0) return;
-          map.set(tid, {
-            name: nm,
-            val,
-            unit: tab === 'coins' ? 'BFF' : 'кейсов',
-            isMe: myId && tid === String(myId)
-          });
-        });
-        if (!myExcluded && myId) {
-          const myVal = tab === 'coins' ? Number(state.balanceTenths || 0) : Number(state.casesOpened || 0);
-          if (myVal > 0) {
-            map.set(String(myId), { name: `${myName} (Ты)`, val: myVal, unit: tab === 'coins' ? 'BFF' : 'кейсов', isMe: true });
-          }
-        }
-        rows = Array.from(map.values()).sort((a, b) => b.val - a.val).slice(0, 10);
+      const map = new Map();
+      (botTopClickers || []).forEach(p => {
+        if (!p || !p.name || !(p.clicks > 0)) return;
+        const k = norm(p.name);
+        const knownBal = balByKey.get(k) || 0;
+        if (isExcludedFromLeaderboard(p.name, '', knownBal)) return;
+        map.set(k, { name: p.name, val: Number(p.clicks || 0), isMe: k === norm(myName) });
+      });
+      if (!myExcluded && (state.totalClicks || 0) > 0) {
+        map.set(norm(myName), { name: `${myName} (Ты)`, val: Number(state.totalClicks || 0), isMe: true });
       }
+      const rows = Array.from(map.values()).sort((a, b) => b.val - a.val).slice(0, 10);
 
       if (!rows.length) {
-        box.innerHTML = '<div class="text-center text-xs text-slate-400 py-4">Пока никого нет в этом рейтинге — стань первым!</div>';
+        box.innerHTML = '<div class="text-center text-xs text-slate-400 py-4">Пока никого нет в топе кликеров — стань первым!</div>';
         return;
       }
-
       const medals = ['🥇', '🥈', '🥉'];
       box.innerHTML = rows.map((r, i) => {
         const badge = i < 3 ? `<span class="text-base">${medals[i]}</span>` : `<span class="w-5 text-center text-[11px] font-black text-slate-400">#${i + 1}</span>`;
-        const valText = tab === 'coins' ? `${fmt(r.val)} BFF` : `${Math.round(r.val).toLocaleString('ru-RU')} ${r.unit}`;
         const rowCls = i === 0
           ? 'bg-gradient-to-r from-amber-500/20 to-[#0d192e] border-amber-400/45'
           : i === 1
@@ -6870,7 +6876,63 @@
               ${badge}
               <span class="text-xs font-black ${r.isMe ? 'text-cyan-300' : 'text-white'} truncate">${escapeHtml(r.name)}</span>
             </div>
-            <span class="text-xs font-black ${tab === 'coins' ? 'text-amber-300' : 'text-sky-300'} tabular-nums shrink-0">${valText}</span>
+            <span class="text-xs font-black text-sky-300 tabular-nums shrink-0">${Math.round(r.val).toLocaleString('ru-RU')} кликов</span>
+          </div>`;
+      }).join('');
+    }
+
+    window._activeRichLbTab = 'coins';
+    function renderProfileRichLeaderboard() {
+      const box = document.getElementById('profileRichLeaderboardBox');
+      if (!box) return;
+      const tab = window._activeRichLbTab || 'coins';
+      const myName = (document.getElementById('headerUsername') && document.getElementById('headerUsername').textContent) || '@Farmer';
+      const myClean = getMyCleanUsername();
+      const myId = getMyNumericTgId();
+      const myExcluded = isExcludedFromLeaderboard(myClean || myName, myId, state.balanceTenths || 0);
+      const profsObj = window._cloudLeaderboardProfiles || {};
+
+      const map = new Map();
+      Object.entries(profsObj).forEach(([k, p]) => {
+        if (!p || typeof p !== 'object') return;
+        if (!String(k).startsWith('tg_') && !p.tgId) return;
+        const tid = String(p.tgId || k.replace(/^tg_/, ''));
+        const nm = p.username || p.name || ('ID ' + tid);
+        const balT = Number(p.balanceTenths || 0);
+        if (isExcludedFromLeaderboard(p.username || p.name, tid, balT)) return;
+        const val = tab === 'coins' ? balT : Number(p.casesOpened || 0);
+        if (val <= 0) return;
+        map.set(tid, { name: nm, val, isMe: myId && tid === String(myId) });
+      });
+      if (!myExcluded && myId) {
+        const myVal = tab === 'coins' ? Number(state.balanceTenths || 0) : Number(state.casesOpened || 0);
+        if (myVal > 0) {
+          map.set(String(myId), { name: `${myName} (Ты)`, val: myVal, isMe: true });
+        }
+      }
+      const rows = Array.from(map.values()).sort((a, b) => b.val - a.val).slice(0, 10);
+      if (!rows.length) {
+        box.innerHTML = '<div class="text-center text-xs text-slate-400 py-3">Пока никого нет в этом рейтинге!</div>';
+        return;
+      }
+      const medals = ['🥇', '🥈', '🥉'];
+      box.innerHTML = rows.map((r, i) => {
+        const badge = i < 3 ? `<span class="text-base">${medals[i]}</span>` : `<span class="w-5 text-center text-[11px] font-black text-slate-400">#${i + 1}</span>`;
+        const valText = tab === 'coins' ? `${fmt(r.val)} BFF` : `${Math.round(r.val).toLocaleString('ru-RU')} кейсов`;
+        const rowCls = i === 0
+          ? 'bg-gradient-to-r from-amber-500/20 to-[#0d192e] border-amber-400/45'
+          : i === 1
+            ? 'bg-gradient-to-r from-slate-400/15 to-[#0d192e] border-slate-300/35'
+            : i === 2
+              ? 'bg-gradient-to-r from-orange-500/15 to-[#0d192e] border-orange-400/35'
+              : 'bg-[#0a1528] border-white/10';
+        return `
+          <div class="rounded-xl px-3 py-2 border ${rowCls} flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              ${badge}
+              <span class="text-xs font-black ${r.isMe ? 'text-cyan-300' : 'text-white'} truncate">${escapeHtml(r.name)}</span>
+            </div>
+            <span class="text-xs font-black ${tab === 'coins' ? 'text-amber-300' : 'text-purple-300'} tabular-nums shrink-0">${valText}</span>
           </div>`;
       }).join('');
     }
@@ -11201,6 +11263,7 @@
       const sUpg = document.getElementById('statUpgrades'); if (sUpg) sUpg.textContent = state.upgradesCount || 0;
       const sFr = document.getElementById('statFruits'); if (sFr) sFr.textContent = state.inventory.length;
       if (typeof window.renderProfileTitlesAndHistory === 'function') window.renderProfileTitlesAndHistory();
+      if (typeof renderProfileRichLeaderboard === 'function') renderProfileRichLeaderboard();
       const lvl = Math.max(1, 1 + Math.floor(((state.casesOpened || 0) + (state.gamesPlayed || 0)) / 5));
       const sLvl = document.getElementById('statLevel'); if (sLvl) sLvl.textContent = lvl;
       const rankEl = document.getElementById('pirateRankBadge');
@@ -11529,8 +11592,8 @@
         liveAside.classList.toggle('hidden', page !== 'home');
         liveAside.classList.toggle('flex', page === 'home');
       }
-      if (page === 'home') renderHome();
-      if (page === 'farm') { renderFarmStats(); }
+      if (page === 'home') { renderHome(); if (typeof runCloudSyncPoll === 'function') runCloudSyncPoll(); }
+      if (page === 'farm') { renderFarmStats(); renderTopClickers(); if (typeof runCloudSyncPoll === 'function') runCloudSyncPoll(); }
       if (page === 'shop') renderShop();
       if (page === 'skinshop') renderSkinShop();
       if (page === 'games') renderGameArena();
@@ -12269,11 +12332,7 @@
       const botName = (state.botUsername || 'bloxfruitsfarm_bot').replace(/^@/, '').trim() || 'bloxfruitsfarm_bot';
       const refUrl = `https://t.me/${botName}?start=ref_${myId}`;
       const shareTxt = '🎁 Открывай бесплатный кейс каждые 12 часов!\n\n» Фарми фрукты Blox Fruits\n» Получай бонусы и пермы\n\n❄️ Залетай в Blox Fruits Farm 👇';
-      state.subSharedDone = true;
-      saveState();
-      cloudSaveUserClaims();
-      renderBonus();
-      showToast('📤 Выбери друга или чат и отправь карточку — кейс уже разблокирован!');
+      showToast('📤 Выбери друга и ОТПРАВЬ карточку в чат — кейс откроется только после отправки!');
       try {
         if (tg && typeof tg.switchInlineQuery === 'function') {
           tg.switchInlineQuery('case', ['users', 'groups', 'channels']);
@@ -12289,12 +12348,17 @@
 
     document.getElementById('freeCaseBtn').addEventListener('click', async () => {
       if (getCloudBase()) {
-        const srvSubAt = Number(await cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/lastSubAt`, 'GET') || 0);
-        if (srvSubAt > (state.lastFreeCaseAt || 0)) {
-          state.lastFreeCaseAt = srvSubAt;
-          saveState();
-          renderBonus();
-        }
+        const uidK = safeOnlineKey(getMyUidKey());
+        const [srvSubAtRaw, srvSharedAtRaw] = await Promise.all([
+          cloudReq(`user_claims/${uidK}/lastSubAt`, 'GET'),
+          cloudReq(`user_claims/${uidK}/subSharedAt`, 'GET')
+        ]);
+        const srvSubAt = Number(srvSubAtRaw || 0);
+        const srvSharedAt = Number(srvSharedAtRaw || 0);
+        if (srvSubAt > (state.lastFreeCaseAt || 0)) state.lastFreeCaseAt = srvSubAt;
+        state.subSharedDone = srvSharedAt > Number(state.lastFreeCaseAt || 0);
+        saveState();
+        renderBonus();
       }
       if (((state.lastFreeCaseAt || 0) + FREE_CASE_COOLDOWN_MS) > Date.now()) {
         showToast('⏳ Кейс за подписку доступен раз в 12 часов!');
@@ -16513,6 +16577,26 @@
           else renderGameArena();
           btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
         });
+      });
+
+  
+      document.querySelectorAll('[data-rich-lb-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window._activeRichLbTab = btn.dataset.richLbTab || 'coins';
+          document.querySelectorAll('[data-rich-lb-tab]').forEach(b => {
+            const act = b.dataset.richLbTab === window._activeRichLbTab;
+            b.className = act
+              ? 'py-1.5 rounded-xl bg-amber-500/25 border border-amber-400/55 text-[11px] font-black text-amber-200 transition'
+              : 'py-1.5 rounded-xl bg-white/5 border border-white/10 text-[11px] font-bold text-slate-300 transition';
+          });
+          renderProfileRichLeaderboard();
+        });
+      });
+      document.getElementById('refreshRichLbBtn')?.addEventListener('click', async () => {
+        const fresh = await cloudReq('public_profiles', 'GET');
+        if (fresh && typeof fresh === 'object') window._cloudLeaderboardProfiles = fresh;
+        renderProfileRichLeaderboard();
+        showToast('🏆 Рейтинг обновлён!');
       });
 
   </script>
