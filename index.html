@@ -4328,6 +4328,15 @@
     const CLOUD_DB_URL = 'https://blox-farm-15c64-default-rtdb.europe-west1.firebasedatabase.app';
     let activeCloudDbUrl = CLOUD_DB_URL;
 
+    function escapeHtml(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
     function getCloudBase() {
       const u = (activeCloudDbUrl || localStorage.getItem('bff_cloud_db_url') || '').trim().replace(/\/+$/, '');
       return /^https:\/\//.test(u) ? u : '';
@@ -12332,7 +12341,30 @@
       const botName = (state.botUsername || 'bloxfruitsfarm_bot').replace(/^@/, '').trim() || 'bloxfruitsfarm_bot';
       const refUrl = `https://t.me/${botName}?start=ref_${myId}`;
       const shareTxt = '🎁 Открывай бесплатный кейс каждые 12 часов!\n\n» Фарми фрукты Blox Fruits\n» Получай бонусы и пермы\n\n❄️ Залетай в Blox Fruits Farm 👇';
-      showToast('📤 Выбери друга и ОТПРАВЬ карточку в чат — кейс откроется только после отправки!');
+
+      // 1) Мгновенная отправка без выбора картинки (Telegram.WebApp.shareMessage — как у топовых ботов!)
+      const prepId = window._preparedShareMsgId || '';
+      if (prepId && tg && typeof tg.shareMessage === 'function') {
+        try {
+          tg.shareMessage(prepId, (isSent) => {
+            if (isSent) {
+              state.subSharedDone = true;
+              saveState();
+              if (getCloudBase()) {
+                cloudReq(`user_claims/${safeOnlineKey(getMyUidKey())}/subSharedAt`, 'PUT', Date.now());
+              }
+              renderBonus();
+              showToast('✅ Карточка отправлена! Кейс за подписку разблокирован!');
+            } else {
+              showToast('⚠️ Отправка отменена — выбери друга и нажми «Отправить».');
+            }
+          });
+          return;
+        } catch (e) {}
+      }
+
+      // 2) Запасной вариант (если старый Telegram или истёк prepId)
+      showToast('📤 Выбери друга, нажми на картинку и отправь — кейс сразу откроется!');
       try {
         if (tg && typeof tg.switchInlineQuery === 'function') {
           tg.switchInlineQuery('case', ['users', 'groups', 'channels']);
@@ -12611,6 +12643,8 @@
           cloudReq(`referrals/${refIdParam}/${myNumId}`, 'PUT', { uid: Number(myNumId), name: String(myDisp).slice(0, 32), ts: Date.now() });
           cloudReq(`user_grants_uid/${refIdParam}/ref_${myNumId}`, 'PUT', { amount: 2.0, reason: 'referral', ts: Date.now() });
         }
+        const urlPrep = (params.get('prep') || '').trim();
+        if (urlPrep) window._preparedShareMsgId = urlPrep;
         const urlBot = (params.get('bot') || '').replace(/^@/, '').trim();
         if (urlBot) {
           state.botUsername = urlBot;
